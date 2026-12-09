@@ -126,7 +126,7 @@ Pour maintenir la cohérence et la lisibilité du code dans le système Engrenag
   - Exemple : `getData()`, `activateListeners()`, `_onSubmit()`, `render()`, `close()`
 
 - **Hooks et événements** : Toujours utiliser les noms originaux en anglais
-  - Exemple : `Hooks.on("renderActorSheet", ...)`, `Hooks.once("ready", ...)`
+  - Exemple : `Hooks.on("renderActorSheetV2", ...)`, `Hooks.once("ready", ...)`
 
 - **Propriétés des documents** : Conserver les noms originaux en anglais
   - Exemple : `actor.items`, `item.type`, `token.actor`, `game.actors`
@@ -146,7 +146,7 @@ Pour maintenir la cohérence et la lisibilité du code dans le système Engrenag
 | Catégorie | Exemples |
 |------------|----------|
 | Méthodes de l'API | `getData()`, `activateListeners()`, `_onSubmit()`, `render()` |
-| Hooks | `Hooks.on()`, `Hooks.once()`, `"renderActorSheet"`, `"ready"` |
+| Hooks | `Hooks.on()`, `Hooks.once()`, `"renderActorSheetV2"`, `"ready"` |
 | Documents | `Actor`, `Item`, `Token`, `Scene`, `Combat` |
 | Propriétés | `actor.items`, `item.type`, `token.actor`, `game.actors` |
 | Événements | `"click"`, `"change"`, `"submit"`, `"dragstart"` |

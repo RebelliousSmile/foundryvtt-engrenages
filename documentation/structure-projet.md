@@ -17,14 +17,14 @@ engrenages/
 │   │   └── data-models.js      # Modèles de données (TypeDataModel)
 │   ├── actors/                 # Classes d'acteurs
 │   │   ├── actor.js            # Classe de base des acteurs
-│   │   └── sheets/            # Feuilles d'acteurs
+│   │   └── sheets/            # Feuilles d'acteurs (ApplicationV2, base-actor-sheet.js)
 │   │       ├── character.js    # Feuille de personnage
 │   │       ├── npc.js          # Feuille de PNJ
 │   │       ├── vehicle.js      # Feuille de véhicule
 │   │       └── organization.js # Feuille d'organisation
 │   ├── items/                  # Classes d'objets
 │   │   ├── item.js             # Classe de base des objets
-│   │   └── sheets/            # Feuilles d'objets
+│   │   └── sheets/            # Feuilles d'objets (ApplicationV2, base-item-sheet.js)
 │   │       ├── equipment.js    # Équipement
 │   │       ├── skill.js        # Compétences
 │   │       └── trait.js        # Traits
