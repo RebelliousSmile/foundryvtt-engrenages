@@ -32,7 +32,7 @@
         
         {{!-- Section Compétences --}}
         <div class="tab {{tabs.competences.cssClass}}" data-group="primary" data-tab="competences">
-        <div class="competences-container">
+        <div class="competences-container{{#if occulteActif}} avec-occulte{{/if}}">
             {{!-- Compétences Physiques --}}
             <div class="competence-category">
                 <h2 class="category-title">
@@ -252,6 +252,7 @@
             </div>
             
             {{!-- Compétences Occultes --}}
+            {{#if occulteActif}}
             <div class="competence-category">
                 <h2 class="category-title">
                     <span class="category-name">{{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}</span>
@@ -298,6 +299,7 @@
                 {{!-- Spécialisations Occultes --}}
                 {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence=""}}
             </div>
+            {{/if}}
         </div>
         </div>
         

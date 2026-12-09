@@ -1,6 +1,11 @@
 
 # Changelog
 
+## v2.0.4
+
+- Fiche personnage : le domaine Occulte, lorsqu'il est activé, forme une quatrième colonne (la fiche passe à 860 px de large) au lieu de passer sous les trois autres ; désactivé, la section n'est plus affichée.
+- Une spécialisation affiche la valeur de sa compétence (formation comprise) + 2, comme au jet.
+
 ## v2.0.3
 - Fiches : tous les anciens gestionnaires d'événements sont convertis en actions ApplicationV2 (`data-action`) : jets, spécialisations, traits, capacités des PNJ, membres des organisations, équipements des véhicules
 - Spécialisations : rattachées à leur compétence et affichées en dessous ; le nom est sélectionné à l'ajout ; valeur affichée = celle de la compétence + 2, appliquée au jet via une fenêtre de choix quand la compétence en possède

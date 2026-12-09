@@ -13,7 +13,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
     /** @override */
     static DEFAULT_OPTIONS = {
         classes: ["engrenages", "sheet", "actor", "character"],
-        position: { width: 720, height: 680 },
+        position: { width: 860, height: 680 },
         actions: {
             rollCompetence: EngrenagesCharacterSheet.#onRollCompetence,
             editGauge: EngrenagesCharacterSheet.#onEditGauge,
@@ -43,6 +43,8 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
     /** @override */
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
+        // Le domaine occulte est une option du monde (réglage « skills.config »)
+        context.occulteActif = game.settings.get("engrenages", "skills.config")?.enableOcculte ?? true;
         // Valeur d'une spécialisation : celle de sa compétence (formation comprise) + bonus fixe
         for (const specialisation of Object.values(context.system.specialisations ?? {})) {
             if (!specialisation.competence) continue;

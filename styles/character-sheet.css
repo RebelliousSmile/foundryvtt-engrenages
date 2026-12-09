@@ -57,15 +57,19 @@
 
 /* Conteneur des compétences */
 .engrenages .competences-container {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
     margin-bottom: 15px;
 }
 
+/* Domaine occulte activé : une quatrième colonne */
+.engrenages .competences-container.avec-occulte {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .engrenages .competence-category {
-    flex: 1;
-    min-width: 200px;
+    min-width: 0;
     border: 1px solid #000;
     padding: 5px;
     border-radius: 5px;
