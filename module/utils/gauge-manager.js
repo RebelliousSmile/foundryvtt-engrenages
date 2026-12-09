@@ -102,7 +102,7 @@ export class GaugeManager {
     let hasUpdates = false;
     
     // Parcours toutes les jauges
-    Object.values(this.GAUGE_TYPES).forEach(gaugeType => {
+    Object.values(this.TYPES_JAUGE).forEach(gaugeType => {
       const gauge = actor.system.resources[gaugeType];
       if (!gauge) return;
       
@@ -265,16 +265,16 @@ export class GaugeManager {
     let consequence = "retiré du jeu";
     
     switch (gaugeType) {
-      case this.GAUGE_TYPES.HEALTH:
+      case this.TYPES_JAUGE.physical:
         consequence = "mort physique";
         break;
-      case this.GAUGE_TYPES.WILL:
+      case this.TYPES_JAUGE.mental:
         consequence = "folie";
         break;
-      case this.GAUGE_TYPES.SOCIAL:
+      case this.TYPES_JAUGE.social:
         consequence = "bannissement";
         break;
-      case this.GAUGE_TYPES.STAMINA:
+      case this.TYPES_JAUGE.occult:
         consequence = "épuisement total";
         break;
     }
@@ -307,7 +307,7 @@ export class GaugeManager {
     let highestMalus = 0;
     
     // Parcours toutes les jauges pour trouver le malus le plus élevé
-    Object.values(this.GAUGE_TYPES).forEach(gaugeType => {
+    Object.values(this.TYPES_JAUGE).forEach(gaugeType => {
       const gauge = actor.system.resources[gaugeType];
       if (!gauge) return;
       
@@ -342,10 +342,10 @@ export class GaugeManager {
    */
   static _getGaugeName(gaugeType) {
     const names = {
-      [this.GAUGE_TYPES.HEALTH]: "Santé",
-      [this.GAUGE_TYPES.WILL]: "Volonté",
-      [this.GAUGE_TYPES.SOCIAL]: "Social",
-      [this.GAUGE_TYPES.STAMINA]: "Endurance"
+      [this.TYPES_JAUGE.physical]: "Santé",
+      [this.TYPES_JAUGE.mental]: "Volonté",
+      [this.TYPES_JAUGE.social]: "Social",
+      [this.TYPES_JAUGE.occult]: "Endurance"
     };
     
     return names[gaugeType] || gaugeType;
@@ -359,7 +359,7 @@ export class GaugeManager {
    */
   static _getSequelaeNames(gaugeType) {
     switch (gaugeType) {
-      case this.GAUGE_TYPES.HEALTH:
+      case this.TYPES_JAUGE.physical:
         return [
           "Blessure",
           "Fracture",
@@ -369,7 +369,7 @@ export class GaugeManager {
           "Infection",
           "Cicatrice"
         ];
-      case this.GAUGE_TYPES.WILL:
+      case this.TYPES_JAUGE.mental:
         return [
           "Trauma",
           "Phobie",
@@ -379,7 +379,7 @@ export class GaugeManager {
           "Cauchemar",
           "Anxiété"
         ];
-      case this.GAUGE_TYPES.SOCIAL:
+      case this.TYPES_JAUGE.social:
         return [
           "Discrédit",
           "Rumeur",
@@ -389,7 +389,7 @@ export class GaugeManager {
           "Isolement",
           "Rejet"
         ];
-      case this.GAUGE_TYPES.STAMINA:
+      case this.TYPES_JAUGE.occult:
         return [
           "Épuisement",
           "Fatigue",
@@ -412,13 +412,13 @@ export class GaugeManager {
    */
   static _getSequelaeIcon(gaugeType) {
     switch (gaugeType) {
-      case this.GAUGE_TYPES.HEALTH:
+      case this.TYPES_JAUGE.physical:
         return "icons/svg/blood.svg";
-      case this.GAUGE_TYPES.WILL:
+      case this.TYPES_JAUGE.mental:
         return "icons/svg/brain.svg";
-      case this.GAUGE_TYPES.SOCIAL:
+      case this.TYPES_JAUGE.social:
         return "icons/svg/silenced.svg";
-      case this.GAUGE_TYPES.STAMINA:
+      case this.TYPES_JAUGE.occult:
         return "icons/svg/sleep.svg";
       default:
         return "icons/svg/skull.svg";

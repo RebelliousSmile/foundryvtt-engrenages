@@ -187,7 +187,7 @@ export class ConfigurationEngrenages {
       reader.onload = async (event) => {
         try {
           const configText = event.target.result;
-          const config = toml.parse(configText);
+          const config = window.toml.parse(configText);
           
           // Valider la configuration
           const validation = ConfigValidator.validerConfiguration(config);
@@ -241,7 +241,7 @@ export class ConfigurationEngrenages {
   static async mettreAJourConfiguration(tomlText) {
     try {
       // Vérifie que le TOML est valide
-      const config = toml.parse(tomlText);
+      const config = window.toml.parse(tomlText);
       
       // Valider la configuration
       const validation = ConfigValidator.validerConfiguration(config);

@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mettre à jour le manifeste avec la version publiée
+        run: |
+          TAG="${{ github.event.release.tag_name }}"
+          VERSION="${TAG#v}"
+          REPO="${{ github.repository }}"
+          jq --arg v "$VERSION" \
+             --arg manifest "https://github.com/${REPO}/releases/latest/download/system.json" \
+             --arg download "https://github.com/${REPO}/releases/download/${TAG}/engrenages.zip" \
+             '.version = $v | .manifest = $manifest | .download = $download' system.json > system.tmp
+          mv system.tmp system.json
+
+      - name: Construire l'archive
+        run: |
+          zip -r engrenages.zip system.json README.md CHANGELOG.md \
+            module lang templates styles assets config
+
+      - name: Publier les fichiers
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            engrenages.zip
+            system.json
