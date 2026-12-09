@@ -3,80 +3,15 @@
  * Permet d'appliquer les bonus et malus des traits lors des jets de dés
  */
 
+import { EngrenagesRoll } from "../dice/roll.js";
+
 export class TraitManager {
     /**
      * Initialise le gestionnaire de traits
      */
     static init() {
         // Enregistrement des hooks
-        Hooks.on("renderDialog", TraitManager._onRenderDialog);
         Hooks.on("preRollEngrenagesDice", TraitManager._onPreRollEngrenagesDice);
-    }
-
-    /**
-     * Modifie les dialogues de jet de dés pour inclure les traits pertinents
-     * @param {Dialog} dialog - Le dialogue de jet de dés
-     * @param {jQuery} html - Le contenu HTML du dialogue
-     * @private
-     */
-    static _onRenderDialog(dialog, html) {
-        // Vérifier si c'est un dialogue de jet de dés Engrenages
-        if (!dialog.data.title?.includes("ENGRENAGES")) return;
-        
-        // Récupérer l'acteur concerné
-        const actorId = dialog.data.actorId;
-        if (!actorId) return;
-        
-        const actor = game.actors.get(actorId);
-        if (!actor) return;
-        
-        // Récupérer les traits de l'acteur
-        const traits = actor.items.filter(i => i.type === "trait");
-        if (!traits.length) return;
-        
-        // Ajouter une section pour les traits dans le dialogue
-        const form = html.find("form");
-        if (!form.length) return;
-        
-        const traitsHTML = `
-            <div class="form-group traits-applicables">
-                <label>${game.i18n.localize("ENGRENAGES.Trait.ApplicableTraits")}</label>
-                <div class="traits-list">
-                    ${traits.map(trait => `
-                        <div class="trait-option" data-trait-id="${trait.id}">
-                            <input type="checkbox" name="trait-${trait.id}" id="trait-${trait.id}" data-trait-value="${trait.system.value}">
-                            <label for="trait-${trait.id}">
-                                ${trait.name} 
-                                <span class="trait-value">
-                                    ${Array(trait.system.value).fill('<i class="fas fa-star"></i>').join('')}
-                                </span>
-                            </label>
-                        </div>
-                    `).join('')}
-                </div>
-            </div>
-            <div class="form-group">
-                <label>${game.i18n.localize("ENGRENAGES.Trait.BonusMalus")}</label>
-                <div class="trait-bonus-malus">
-                    <input type="number" name="trait-bonus" value="0" disabled>
-                </div>
-                <p class="notes">${game.i18n.localize("ENGRENAGES.Trait.BonusMalusHint")}</p>
-            </div>
-        `;
-        
-        form.find("button[type=submit]").before(traitsHTML);
-        
-        // Ajouter les écouteurs d'événements
-        form.find(".trait-option input").on("change", (event) => {
-            const checked = form.find(".trait-option input:checked");
-            let bonus = 0;
-            
-            checked.each((_, el) => {
-                bonus += parseInt(el.dataset.traitValue) || 0;
-            });
-            
-            form.find("input[name=trait-bonus]").val(bonus);
-        });
     }
 
     /**
@@ -86,7 +21,7 @@ export class TraitManager {
      */
     static _onPreRollEngrenagesDice(data) {
         // Récupérer le bonus des traits depuis le formulaire
-        const traitBonus = parseInt($("input[name=trait-bonus]").val()) || 0;
+        const traitBonus = parseInt(document.querySelector("input[name=trait-bonus]")?.value) || 0;
         
         // Ajouter le bonus au jet
         if (traitBonus) {
@@ -158,15 +93,18 @@ export class TraitManager {
             </form>
         `;
         
-        new Dialog({
-            title,
+        foundry.applications.api.DialogV2.wait({
+            window: { title },
             content,
-            buttons: {
-                roll: {
-                    icon: '<i class="fas fa-dice"></i>',
+            rejectClose: false,
+            buttons: [
+                {
+                    action: "roll",
+                    icon: "fas fa-dice",
                     label: game.i18n.localize("ENGRENAGES.Roll"),
-                    callback: async (html) => {
-                        const competence = html.find("[name=competence]").val();
+                    default: true,
+                    callback: async (event, button) => {
+                        const competence = button.form.elements.competence.value;
                         if (!competence) return;
                         
                         // Déterminer la catégorie de la compétence
@@ -180,7 +118,7 @@ export class TraitManager {
                         
                         // Préparer les données pour le jet
                         const competenceData = actor.system[category][competence];
-                        const label = CONFIG.engrenages.config[`competences${category.charAt(0).toUpperCase() + category.slice(1)}s`][competence] || competence;
+                        const label = CONFIG.engrenages.config[`competences${category.charAt(0).toUpperCase() + category.slice(1)}s`]?.[competence] || competence;
                         
                         // Détermination du bonus basé sur la formation
                         const formationBonus = competenceData.trained ? 2 : 0;
@@ -201,12 +139,12 @@ export class TraitManager {
                         });
                     }
                 },
-                cancel: {
-                    icon: '<i class="fas fa-times"></i>',
+                {
+                    action: "cancel",
+                    icon: "fas fa-times",
                     label: game.i18n.localize("Cancel")
                 }
-            },
-            default: "roll"
-        }).render(true);
+            ]
+        });
     }
 }

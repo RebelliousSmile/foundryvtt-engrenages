@@ -6,6 +6,49 @@
 // Raccourci pour les champs de données Foundry
 const fields = foundry.data.fields;
 
+
+/**
+ * Convertit un tableau (ancienne forme) en objet indexé par identifiant
+ * @param {Array|Object} value - Tableau ou objet déjà indexé
+ * @param {Function} [mapEntry] - Transformation d'une entrée
+ * @returns {Object} Objet indexé
+ */
+function arrayToIndexed(value, mapEntry = e => e) {
+    if (!Array.isArray(value)) return value;
+    const indexed = {};
+    value.forEach((entry, i) => {
+        const id = (entry && typeof entry === "object" && entry.id) || `legacy${i}`;
+        indexed[id] = mapEntry(entry);
+    });
+    return indexed;
+}
+
+/**
+ * Migration commune aux acteurs : anciennes jauges `resources.*` et collections en tableau
+ * @param {Object} source - Données source de l'acteur
+ */
+function migrateActorSource(source) {
+    // Anciennes jauges (resources.physical / mental / social / occult) -> gauges
+    const legacyGauges = { physical: "physique", mental: "mental", social: "social", occult: "occulte" };
+    if (source.resources && !source.gauges) {
+        const gauges = {};
+        for (const [oldKey, newKey] of Object.entries(legacyGauges)) {
+            const g = source.resources[oldKey];
+            if (g && typeof g === "object") gauges[newKey] = { value: g.value, max: g.max };
+        }
+        if (Object.keys(gauges).length) source.gauges = gauges;
+    }
+    // Spécialisations : ancienne forme { list: [...] }
+    if (source.specialisations) {
+        if (Array.isArray(source.specialisations.list)) {
+            source.specialisations = arrayToIndexed(source.specialisations.list);
+        } else if (Array.isArray(source.specialisations)) {
+            source.specialisations = arrayToIndexed(source.specialisations);
+        }
+    }
+    return source;
+}
+
 /**
  * Classe de base pour tous les modèles de données d'acteurs
  * @extends {foundry.abstract.TypeDataModel}
@@ -25,6 +68,12 @@ export class BaseActorDataModel extends foundry.abstract.TypeDataModel {
                 initial: ""
             })
         };
+    }
+
+    /** @override */
+    static migrateData(source) {
+        migrateActorSource(source);
+        return super.migrateData(source);
     }
 
     /**
@@ -113,22 +162,14 @@ function defineCompetencesSchema() {
                 };
             });
             
-            // Mettre à jour la configuration
+            // Mettre à jour la configuration (lecture seule : aucun effet de bord dans defineSchema)
             skillsConfig = newConfig;
-            
-            // Enregistrer la configuration convertie pour les autres parties du système
-            if (useSystemSettings) {
-                try {
-                    game.settings.set("engrenages", "skills.config", newConfig);
-                } catch (error) {
-                    console.warn("Engrenages | Impossible d'enregistrer la configuration des compétences", error);
-                }
-            }
         }
     }
     
     // Utiliser la configuration ou les valeurs par défaut
-    const config = skillsConfig || defaultConfig;
+    // Un réglage d'une ancienne forme (sans « fields ») est ignoré au profit des valeurs par défaut
+    const config = skillsConfig?.fields ? skillsConfig : defaultConfig;
     
     // Parcourir les champs de compétences
     Object.entries(config.fields || {}).forEach(([fieldName, fieldConfig]) => {
@@ -145,8 +186,18 @@ function defineCompetencesSchema() {
             fieldConfig.skills.forEach(skillName => {
                 // Utiliser directement le nom de la compétence comme identifiant
                 // car les templates utilisent ces identifiants directement
-                fieldSkills[skillName] = new fields.SchemaField(createSkill());
+                const skillSchema = createSkill();
+                // La compétence libre porte un libellé saisi par le joueur
+                if (skillName === "custom") {
+                    skillSchema.name = new fields.StringField({ initial: "" });
+                }
+                fieldSkills[skillName] = new fields.SchemaField(skillSchema);
             });
+            
+            // Le champ occulte porte un libellé affiché sur la fiche
+            if (fieldName === "occulte") {
+                fieldSkills.nom = new fields.StringField({ initial: "" });
+            }
             
             // Ajouter le champ au schéma
             schema[fieldName] = new fields.SchemaField(fieldSkills);
@@ -160,22 +211,16 @@ function defineCompetencesSchema() {
  * Modèle de données pour les jauges
  */
 function defineGaugesSchema() {
+    const gauge = () => new fields.SchemaField({
+        value: new fields.NumberField({ initial: 10, min: 0 }),
+        max: new fields.NumberField({ initial: 10, min: 0 })
+    });
     return {
-        physique: new fields.SchemaField({
-            value: new fields.NumberField({ initial: 0, min: 0, max: 10 }),
-            max: new fields.NumberField({ initial: 10, min: 0 })
-        }),
-        mental: new fields.SchemaField({
-            value: new fields.NumberField({ initial: 0, min: 0, max: 10 }),
-            max: new fields.NumberField({ initial: 10, min: 0 })
-        }),
-        social: new fields.SchemaField({
-            value: new fields.NumberField({ initial: 0, min: 0, max: 10 }),
-            max: new fields.NumberField({ initial: 10, min: 0 })
-        }),
-        occulte: new fields.SchemaField({
-            value: new fields.NumberField({ initial: 0, min: 0, max: 10 }),
-            max: new fields.NumberField({ initial: 10, min: 0 })
+        gauges: new fields.SchemaField({
+            physique: gauge(),
+            mental: gauge(),
+            social: gauge(),
+            occulte: gauge()
         })
     };
 }
@@ -185,11 +230,11 @@ function defineGaugesSchema() {
  */
 function defineSpecialisationsSchema() {
     return {
-        list: new fields.ArrayField(new fields.SchemaField({
-            id: new fields.StringField({ required: true }),
-            name: new fields.StringField({ required: true }),
-            category: new fields.StringField({ required: true }),
-            value: new fields.NumberField({ initial: 0, min: 0, max: 10 })
+        // Indexées par identifiant : suppression par `system.specialisations.<id> = _del`
+        specialisations: new fields.TypedObjectField(new fields.SchemaField({
+            name: new fields.StringField({ initial: "" }),
+            category: new fields.StringField({ initial: "" }),
+            value: new fields.NumberField({ initial: 1, min: 0, max: 10 })
         }))
     };
 }
@@ -261,17 +306,31 @@ export class NpcDataModel extends BaseActorDataModel {
     /** @override */
     static defineSchema() {
         const baseSchema = super.defineSchema();
+        // La fiche de PNJ ne porte qu'une valeur par champ (pas de compétences détaillées)
+        const field = (extra = {}) => new fields.SchemaField({
+            value: new fields.NumberField({ initial: 0, min: 0, max: 10 }),
+            ...extra
+        });
         return {
             ...baseSchema,
-            ...defineCompetencesSchema(),
+            physique: field(),
+            mental: field(),
+            social: field(),
+            occulte: field({ nom: new fields.StringField({ initial: "" }) }),
             ...defineGaugesSchema(),
-            ...defineSpecialisationsSchema(),
-            ...defineTraitsSchema(),
             details: new fields.SchemaField({
+                nom: new fields.StringField({ initial: "" }),
+                type: new fields.StringField({ initial: "" }),
+                description: new fields.StringField({ initial: "" }),
                 faction: new fields.StringField({ initial: "" }),
                 role: new fields.StringField({ initial: "" }),
                 threat: new fields.NumberField({ initial: 1, min: 1, max: 10 })
             }),
+            // Capacités indexées par identifiant
+            abilities: new fields.TypedObjectField(new fields.SchemaField({
+                name: new fields.StringField({ initial: "" }),
+                description: new fields.StringField({ initial: "" })
+            })),
             gmNotes: new fields.StringField({ initial: "" })
         };
     }
@@ -307,8 +366,18 @@ export class VehicleDataModel extends BaseActorDataModel {
                 value: new fields.NumberField({ initial: 10, min: 0, max: 10 }),
                 max: new fields.NumberField({ initial: 10, min: 0 })
             }),
-            equipements: new fields.ObjectField({ initial: {} })
+            // Équipements indexés par identifiant
+            equipements: new fields.TypedObjectField(new fields.SchemaField({
+                name: new fields.StringField({ initial: "" }),
+                description: new fields.StringField({ initial: "" })
+            }))
         };
+    }
+
+    /** @override */
+    static migrateData(source) {
+        source.equipements = arrayToIndexed(source.equipements);
+        return super.migrateData(source);
     }
 
     /** @override */
@@ -344,36 +413,26 @@ export class OrganizationDataModel extends BaseActorDataModel {
                 personnel: new fields.NumberField({ initial: 5, min: 0, max: 10 }),
                 equipement: new fields.NumberField({ initial: 5, min: 0, max: 10 })
             }),
-            membres: new fields.ArrayField(new fields.StringField())
+            membres: new fields.ArrayField(new fields.SchemaField({
+                name: new fields.StringField({ initial: "" }),
+                role: new fields.StringField({ initial: "" })
+            }))
         };
+    }
+
+    /** @override */
+    static migrateData(source) {
+        // Anciens membres : simples chaînes
+        if (Array.isArray(source.membres)) {
+            source.membres = source.membres.map(m => typeof m === "string" ? { name: m, role: "" } : m);
+        }
+        return super.migrateData(source);
     }
 
     /** @override */
     prepareDerivedData() {
         super.prepareDerivedData();
         // Calculs spécifiques aux organisations
-    }
-}
-
-/**
- * Modèle de données pour les groupes
- * @extends {BaseActorDataModel}
- */
-export class GroupDataModel extends BaseActorDataModel {
-    /** @override */
-    static defineSchema() {
-        const baseSchema = super.defineSchema();
-        return {
-            ...baseSchema,
-            members: new fields.ArrayField(new fields.StringField()),
-            resources: new fields.ObjectField({ initial: {} })
-        };
-    }
-
-    /** @override */
-    prepareDerivedData() {
-        super.prepareDerivedData();
-        // Calculs spécifiques aux groupes
     }
 }
 
@@ -423,32 +482,29 @@ export class EquipmentDataModel extends BaseItemDataModel {
         const baseSchema = super.defineSchema();
         return {
             ...baseSchema,
-            type: new fields.StringField({
-                initial: "misc",
-                choices: ["weapon", "armor", "shield", "tool", "consumable", "misc"]
+            equipmentType: new fields.StringField({
+                initial: "gear",
+                choices: ["weapon", "armor", "gear", "consumable"]
             }),
-            weight: new fields.NumberField({ initial: 1 }),
-            price: new fields.NumberField({ initial: 0 }),
-            rarity: new fields.StringField({
-                initial: "common",
-                choices: ["common", "uncommon", "rare", "legendary"]
-            }),
-            durability: new fields.SchemaField({
-                value: new fields.NumberField({ initial: 10 }),
-                max: new fields.NumberField({ initial: 10 })
-            }),
-            effects: new fields.ArrayField(new fields.ObjectField()),
-            weapon: new fields.SchemaField({
-                damage: new fields.StringField({ initial: "1d6" }),
-                impact: new fields.NumberField({ initial: 1, min: 1, max: 5 }),
-                range: new fields.StringField({ initial: "melee" }),
-                properties: new fields.ArrayField(new fields.StringField())
-            }),
-            armor: new fields.SchemaField({
-                protection: new fields.NumberField({ initial: 0 }),
-                penalty: new fields.NumberField({ initial: 0 })
-            })
+            value: new fields.NumberField({ initial: 0, min: 0 }),
+            weight: new fields.NumberField({ initial: 0, min: 0 }),
+            quantity: new fields.NumberField({ initial: 1, min: 0, integer: true }),
+            damage: new fields.StringField({ initial: "" }),
+            protection: new fields.NumberField({ initial: 0, min: 0 })
         };
+    }
+
+    /** @override */
+    static migrateData(source) {
+        // Ancienne forme : type, price, weapon.damage, armor.protection
+        if (source.type && !source.equipmentType) {
+            const known = ["weapon", "armor", "consumable"];
+            source.equipmentType = known.includes(source.type) ? source.type : "gear";
+        }
+        if (source.price !== undefined && source.value === undefined) source.value = source.price;
+        if (source.weapon?.damage && source.damage === undefined) source.damage = source.weapon.damage;
+        if (source.armor?.protection !== undefined && source.protection === undefined) source.protection = source.armor.protection;
+        return super.migrateData(source);
     }
 
     /** @override */
@@ -468,21 +524,26 @@ export class SkillDataModel extends BaseItemDataModel {
         const baseSchema = super.defineSchema();
         return {
             ...baseSchema,
-            champ: new fields.StringField({
+            category: new fields.StringField({
                 initial: "physique",
                 choices: ["physique", "mental", "social", "occulte"]
             }),
-            rank: new fields.NumberField({ initial: 0, min: 0, max: 5 }),
-            specialties: new fields.ArrayField(new fields.StringField()),
-            uses: new fields.SchemaField({
-                value: new fields.NumberField({ initial: 0 }),
-                max: new fields.NumberField({ initial: 0 }),
-                per: new fields.StringField({
-                    initial: "day",
-                    choices: ["encounter", "day", "week", "never"]
-                })
-            })
+            value: new fields.NumberField({ initial: 0, min: 0, max: 10 }),
+            trained: new fields.BooleanField({ initial: false }),
+            // Spécialisations indexées par identifiant
+            specializations: new fields.TypedObjectField(new fields.SchemaField({
+                name: new fields.StringField({ initial: "" }),
+                value: new fields.NumberField({ initial: 1, min: 0, max: 10 })
+            }))
         };
+    }
+
+    /** @override */
+    static migrateData(source) {
+        // Ancienne forme : champ, rank
+        if (source.champ && !source.category) source.category = source.champ;
+        if (source.rank !== undefined && source.value === undefined) source.value = source.rank;
+        return super.migrateData(source);
     }
 
     /** @override */
@@ -504,7 +565,7 @@ export class TraitDataModel extends BaseItemDataModel {
             ...baseSchema,
             traitType: new fields.StringField({
                 initial: "personality",
-                choices: ["personality", "background", "physical", "social", "flaw", "bond"]
+                choices: ["personality", "background", "goal", "flaw", "bond"]
             }),
             value: new fields.NumberField({ initial: 1, min: 1, max: 3 }),
             effect: new fields.StringField({ initial: "" }),
@@ -514,8 +575,31 @@ export class TraitDataModel extends BaseItemDataModel {
     }
 
     /** @override */
+    static migrateData(source) {
+        // Anciens types retirés (physical, social) : rattachés à la personnalité
+        if (["physical", "social"].includes(source.traitType)) source.traitType = "personality";
+        return super.migrateData(source);
+    }
+
+    /** @override */
     prepareDerivedData() {
         super.prepareDerivedData();
         // Calculs spécifiques aux traits
+    }
+}
+
+/**
+ * Modèle de données pour les jauges (objet)
+ * @extends {BaseItemDataModel}
+ */
+export class GaugeDataModel extends BaseItemDataModel {
+    /** @override */
+    static defineSchema() {
+        const baseSchema = super.defineSchema();
+        return {
+            ...baseSchema,
+            value: new fields.NumberField({ initial: 10, min: 0 }),
+            max: new fields.NumberField({ initial: 10, min: 0 })
+        };
     }
 }

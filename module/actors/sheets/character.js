@@ -1,95 +1,72 @@
 /**
  * Feuille de personnage pour Engrenages
- * @extends {ActorSheet}
+ * @extends {BaseActorSheet}
  */
 import { EngrenagesRoll } from "../../dice/roll.js";
+import { BaseActorSheet } from "./base-actor-sheet.js";
 import { TraitManager } from "../../traits/traitManager.js";
 
-export class EngrenagesCharacterSheet extends ActorSheet {
+export class EngrenagesCharacterSheet extends BaseActorSheet {
     /** @override */
-    static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
-            classes: ["engrenages", "sheet", "actor", "character"],
-            template: "systems/engrenages/templates/actors/character-sheet.html",
-            width: 720,
-            height: 680,
-            tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "competences" }]
-        });
-    }
+    static DEFAULT_OPTIONS = {
+        classes: ["engrenages", "sheet", "actor", "character"],
+        position: { width: 720, height: 680 }
+    };
 
     /** @override */
-    getData() {
-        const context = super.getData();
-        const actorData = this.actor.toObject(false);
-        
-        // Ajout des données de configuration
-        context.config = CONFIG.engrenages.config;
-        
-        // Ajout des données de l'acteur
-        context.system = actorData.system;
-        context.flags = actorData.flags;
-        
-        // Préparation des données pour l'affichage
-        this._prepareCharacterData(context);
-        
-        return context;
-    }
-
-    /**
-     * Prépare les données spécifiques aux personnages
-     * @param {Object} context - Contexte de la feuille
-     * @private
-     */
-    _prepareCharacterData(context) {
-        // Vous pouvez ajouter ici des calculs spécifiques pour l'affichage
-        // Par exemple, calculer des modificateurs, des totaux, etc.
-    }
+    static PARTS = {
+        body: { template: "systems/engrenages/templates/actors/character-sheet.html" }
+    };
 
     /** @override */
-    activateListeners(html) {
-        super.activateListeners(html);
+    static TABS = {
+        primary: {
+            initial: "competences",
+            tabs: [{ id: "competences" }, { id: "traits" }, { id: "equipement" }]
+        }
+    };
 
-        // Tout ce qui suit nécessite que la feuille ne soit pas en mode édition verrouillée
+    /** @override */
+    async _onRender(context, options) {
+        await super._onRender(context, options);
+
+        // Tout ce qui suit nécessite que la feuille soit modifiable
         if (!this.isEditable) return;
 
-        // Gestion des clics sur les boutons et autres éléments interactifs
-        html.find('.affichage-niveau-competence').click(this._onCompetenceValueSelect.bind(this));
-        html.find('.option-valeur-competence').click(this._onCompetenceValueSelect.bind(this));
-        html.find('.element-competence').click(this._onRollCompetence.bind(this));
-        
+        const racine = this.element;
+        const lier = (selecteur, type, gestionnaire) => {
+            racine.querySelectorAll(selecteur).forEach(el => el.addEventListener(type, gestionnaire.bind(this)));
+        };
+
+        // Compétences : sélection de la valeur et lancer de dés
+        lier('.affichage-niveau-competence', 'click', this._onCompetenceValueSelect);
+        lier('.option-valeur-competence', 'click', this._onCompetenceValueSelect);
+        lier('.element-competence', 'click', this._onRollCompetence);
+
         // Appliquer les couleurs de fond à partir des attributs data-color
-        this._appliquerCouleursNiveauxCompetence(html);
-        
-        // Gestion des clics sur les jauges pour les modifier
-        html.find('.gauge-box input').change(this._onGaugeChange.bind(this));
-        
-        // Gestion du clic sur le nom pour éditer les détails
-        html.find('.info-field input').change(this._onInfoChange.bind(this));
-        
-        // Gestion des cases à cocher pour les compétences formées
-        html.find('.competence-trained input').change(this._onTrainedChange.bind(this));
-        
-        // Gestion des spécialisations
-        html.find('.add-specialisation').click(this._onAddSpecialisation.bind(this));
-        html.find('.specialisation-delete').click(this._onDeleteSpecialisation.bind(this));
-        html.find('.specialisation-name').on('blur', this._onSpecialisationNameChange.bind(this));
-        
-        // Gestion des traits
-        html.find('.ajouter-trait').click(this._onAddTrait.bind(this));
-        html.find('.editer-trait').click(this._onEditTrait.bind(this));
-        html.find('.supprimer-trait').click(this._onDeleteTrait.bind(this));
-        html.find('.appliquer-bonus').click(this._onApplyTraitBonus.bind(this));
-        html.find('.appliquer-malus').click(this._onApplyTraitMalus.bind(this));
+        this._appliquerCouleursNiveauxCompetence(racine);
+
+        // Spécialisations
+        lier('.add-specialisation', 'click', this._onAddSpecialisation);
+        lier('.specialisation-delete', 'click', this._onDeleteSpecialisation);
+        lier('.specialisation-name', 'blur', this._onSpecialisationNameChange);
+
+        // Traits
+        lier('.ajouter-trait', 'click', this._onAddTrait);
+        lier('.editer-trait', 'click', this._onEditTrait);
+        lier('.supprimer-trait', 'click', this._onDeleteTrait);
+        lier('.appliquer-bonus', 'click', this._onApplyTraitBonus);
+        lier('.appliquer-malus', 'click', this._onApplyTraitMalus);
     }
 
     /**
      * Applique les couleurs de fond aux éléments d'affichage des niveaux de compétence
-     * @param {JQuery} html - L'élément HTML de la feuille
+     * @param {HTMLElement} racine - L'élément HTML de la feuille
      * @private
      */
-    _appliquerCouleursNiveauxCompetence(html) {
-        const elementsNiveaux = html.find('.affichage-niveau-competence');
-        elementsNiveaux.each((_, element) => {
+    _appliquerCouleursNiveauxCompetence(racine) {
+        const elementsNiveaux = racine.querySelectorAll('.affichage-niveau-competence');
+        elementsNiveaux.forEach(element => {
             const couleur = element.dataset.color;
             if (couleur) {
                 element.style.backgroundColor = couleur;
@@ -129,7 +106,7 @@ export class EngrenagesCharacterSheet extends ActorSheet {
         if (!competence) return;
         
         // Préparation des données pour le lancer
-        const etiquette = CONFIG.engrenages.config[`competences${categorie.charAt(0).toUpperCase() + categorie.slice(1)}s`][nomCompetence] || nomCompetence;
+        const etiquette = CONFIG.engrenages.config[`competences${categorie.charAt(0).toUpperCase() + categorie.slice(1)}s`]?.[nomCompetence] || nomCompetence;
         
         // Détermination du bonus basé sur la formation
         const formationBonus = competence.trained ? 2 : 0;
@@ -145,35 +122,6 @@ export class EngrenagesCharacterSheet extends ActorSheet {
         });
     }
 
-    /**
-     * Gère le changement de valeur d'une jauge
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onGaugeChange(event) {
-        event.preventDefault();
-        // Logique de mise à jour des jauges si nécessaire
-    }
-
-    /**
-     * Gère le changement des informations du personnage
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onInfoChange(event) {
-        event.preventDefault();
-        // Logique de mise à jour des informations si nécessaire
-    }
-
-    /**
-     * Gère le changement de l'état de formation d'une compétence
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onTrainedChange(event) {
-        event.preventDefault();
-        // Logique de mise à jour de l'état de formation si nécessaire
-    }
     
     /**
      * Gère la sélection d'une valeur de compétence (pair/impair)
@@ -219,7 +167,7 @@ export class EngrenagesCharacterSheet extends ActorSheet {
         }
         
         // Enregistrer la modification dans l'acteur
-        await this._onSubmit(evenement);
+        await this.submit();
     }
     
     /**
@@ -280,19 +228,13 @@ export class EngrenagesCharacterSheet extends ActorSheet {
         if (!specialisationId) return;
         
         // Confirmation de la suppression
-        const confirmDelete = await Dialog.confirm({
-            title: game.i18n.localize("ENGRENAGES.Specialisations.Delete"),
-            content: `<p>${game.i18n.localize("ENGRENAGES.Specialisations.DeleteConfirm")}</p>`,
-            yes: () => true,
-            no: () => false,
-            defaultYes: false
-        });
+        const confirmDelete = await this._confirm(game.i18n.localize("ENGRENAGES.Specialisations.Delete"), game.i18n.localize("ENGRENAGES.Specialisations.DeleteConfirm"));
         
         if (!confirmDelete) return;
         
         // Préparation des données de mise à jour
         const updateData = {};
-        updateData[`system.specialisations.-=${specialisationId}`] = null;
+        updateData[`system.specialisations.${specialisationId}`] = _del;
         
         // Mise à jour de l'acteur
         await this.actor.update(updateData);
@@ -385,13 +327,7 @@ export class EngrenagesCharacterSheet extends ActorSheet {
         if (!traitId) return;
         
         // Confirmation de la suppression
-        const confirmDelete = await Dialog.confirm({
-            title: game.i18n.localize("ENGRENAGES.Trait.Delete"),
-            content: `<p>${game.i18n.localize("ENGRENAGES.Trait.DeleteConfirm")}</p>`,
-            yes: () => true,
-            no: () => false,
-            defaultYes: false
-        });
+        const confirmDelete = await this._confirm(game.i18n.localize("ENGRENAGES.Trait.Delete"), game.i18n.localize("ENGRENAGES.Trait.DeleteConfirm"));
         
         if (!confirmDelete) return;
         

@@ -42,9 +42,6 @@ export class OrganizationsModule extends EngrenagesModule {
   onEnable() {
     console.log(`Module ${this.id} activé`);
     
-    // Ajouter le type d'acteur "organization" au système
-    CONFIG.Actor.types.push("organization");
-    
     // Enregistrer les paramètres spécifiques aux organisations
     game.settings.register("engrenages", "organizations.showHierarchy", {
       name: "Afficher la hiérarchie",
@@ -61,11 +58,5 @@ export class OrganizationsModule extends EngrenagesModule {
    */
   onDisable() {
     console.log(`Module ${this.id} désactivé`);
-    
-    // Supprimer le type d'acteur "organization" du système
-    const index = CONFIG.Actor.types.indexOf("organization");
-    if (index > -1) {
-      CONFIG.Actor.types.splice(index, 1);
-    }
   }
 }

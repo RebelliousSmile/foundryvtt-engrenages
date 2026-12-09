@@ -68,7 +68,7 @@ export class CombatModule extends EngrenagesModule {
     
     // Enregistrer les hooks de combat
     Hooks.on("updateCombat", this._onUpdateCombat.bind(this));
-    Hooks.on("getCombatTrackerEntryContext", this._addCombatTrackerContextOptions.bind(this));
+    Hooks.on("getCombatTrackerContextOptions", this._addCombatTrackerContextOptions.bind(this));
   }
   
   /**
@@ -97,19 +97,22 @@ export class CombatModule extends EngrenagesModule {
   }
   
   /**
-   * Ajoute des options au menu contextuel du tracker de combat
+   * Ajoute des options au menu contextuel du tracker de combat (ApplicationV2)
+   * @param {CombatTracker} app - Le tracker de combat
+   * @param {Array<Object>} options - Les entrées du menu contextuel
    * @private
    */
-  _addCombatTrackerContextOptions(html, options) {
+  _addCombatTrackerContextOptions(app, options) {
+    const getCombatant = li => game.combat?.combatants.get(li.dataset.combatantId);
     options.push({
-      name: "Coup spécial",
-      icon: '<i class="fas fa-fist-raised"></i>',
-      condition: li => {
-        const combatant = game.combat.combatants.get(li.data("combatant-id"));
-        return combatant && combatant.isOwner;
+      label: "Coup spécial",
+      icon: "fa-solid fa-fist-raised",
+      visible: li => {
+        const combatant = getCombatant(li);
+        return !!combatant && combatant.isOwner;
       },
-      callback: li => {
-        const combatant = game.combat.combatants.get(li.data("combatant-id"));
+      onClick: (event, li) => {
+        const combatant = getCombatant(li);
         if (combatant && combatant.actor) {
           // Logique pour effectuer un coup spécial
           ui.notifications.info(`${combatant.actor.name} prépare un coup spécial !`);

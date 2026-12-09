@@ -1,34 +1,25 @@
 /**
  * Feuille d'organisation pour Engrenages
- * @extends {ActorSheet}
+ * @extends {BaseActorSheet}
  */
-export class EngrenagesOrganizationSheet extends ActorSheet {
+import { BaseActorSheet } from "./base-actor-sheet.js";
+
+export class EngrenagesOrganizationSheet extends BaseActorSheet {
     /** @override */
-    static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
-            classes: ["engrenages", "sheet", "actor", "organization"],
-            template: "systems/engrenages/templates/actors/organization-sheet.html",
-            width: 600,
-            height: 650,
-            tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "influence" }]
-        });
-    }
+    static DEFAULT_OPTIONS = {
+        classes: ["engrenages", "sheet", "actor", "organization"],
+        position: { width: 600, height: 650 }
+    };
 
     /** @override */
-    getData() {
-        const context = super.getData();
-        const actorData = this.actor.toObject(false);
-        
-        // Ajout des données de configuration
-        context.config = CONFIG.engrenages.config;
-        
-        // Ajout des données de l'acteur
-        context.system = actorData.system;
-        context.flags = actorData.flags;
-        
-        // Préparation des données pour l'affichage
+    static PARTS = {
+        body: { template: "systems/engrenages/templates/actors/organization-sheet.html" }
+    };
+
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
         this._prepareOrganizationData(context);
-        
         return context;
     }
 
@@ -48,55 +39,18 @@ export class EngrenagesOrganizationSheet extends ActorSheet {
     }
 
     /** @override */
-    activateListeners(html) {
-        super.activateListeners(html);
+    async _onRender(context, options) {
+        await super._onRender(context, options);
 
-        // Tout ce qui suit nécessite que la feuille ne soit pas en mode édition verrouillée
+        // Tout ce qui suit nécessite que la feuille soit modifiable
         if (!this.isEditable) return;
 
-        // Gestion des clics sur les valeurs d'influence
-        html.find('.influence-section .stat-value input').change(this._onInfluenceChange.bind(this));
-        
-        // Gestion des clics sur les valeurs de ressources
-        html.find('.ressources-section .stat-value input').change(this._onRessourceChange.bind(this));
-        
-        // Gestion du clic sur le nom pour éditer les détails
-        html.find('.info-field input, .info-field textarea').change(this._onInfoChange.bind(this));
-        
-        // Gestion des membres
-        html.find('.add-membre').click(this._onAddMembre.bind(this));
-        html.find('.membre-delete').click(this._onDeleteMembre.bind(this));
-        html.find('.membre-name input, .membre-role input').change(this._onMembreChange.bind(this));
-    }
+        const lier = (selecteur, type, gestionnaire) => {
+            this.element.querySelectorAll(selecteur).forEach(el => el.addEventListener(type, gestionnaire.bind(this)));
+        };
 
-    /**
-     * Gère le changement d'une valeur d'influence
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onInfluenceChange(event) {
-        event.preventDefault();
-        // Logique de mise à jour des valeurs d'influence si nécessaire
-    }
-
-    /**
-     * Gère le changement d'une valeur de ressource
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onRessourceChange(event) {
-        event.preventDefault();
-        // Logique de mise à jour des valeurs de ressources si nécessaire
-    }
-
-    /**
-     * Gère le changement des informations de l'organisation
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onInfoChange(event) {
-        event.preventDefault();
-        // Logique de mise à jour des informations si nécessaire
+        lier('.add-membre', 'click', this._onAddMembre);
+        lier('.membre-delete', 'click', this._onDeleteMembre);
     }
 
     /**
@@ -108,7 +62,7 @@ export class EngrenagesOrganizationSheet extends ActorSheet {
         event.preventDefault();
         
         // Récupération de la liste actuelle des membres
-        const membres = duplicate(this.actor.system.membres || []);
+        const membres = foundry.utils.deepClone(this.actor.system.membres || []);
         
         // Ajout d'un nouveau membre
         membres.push({
@@ -135,18 +89,12 @@ export class EngrenagesOrganizationSheet extends ActorSheet {
         if (index === undefined) return;
         
         // Confirmation de la suppression
-        const confirmDelete = await Dialog.confirm({
-            title: "Supprimer le membre",
-            content: "<p>Êtes-vous sûr de vouloir supprimer ce membre ?</p>",
-            yes: () => true,
-            no: () => false,
-            defaultYes: false
-        });
+        const confirmDelete = await this._confirm("Supprimer le membre", 'Êtes-vous sûr de vouloir supprimer ce membre ?');
         
         if (!confirmDelete) return;
         
         // Récupération de la liste actuelle des membres
-        const membres = duplicate(this.actor.system.membres || []);
+        const membres = foundry.utils.deepClone(this.actor.system.membres || []);
         
         // Suppression du membre
         membres.splice(index, 1);
@@ -155,13 +103,4 @@ export class EngrenagesOrganizationSheet extends ActorSheet {
         await this.actor.update({ "system.membres": membres });
     }
 
-    /**
-     * Gère le changement des informations d'un membre
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onMembreChange(event) {
-        event.preventDefault();
-        // La mise à jour est gérée automatiquement par Foundry VTT
-    }
 }

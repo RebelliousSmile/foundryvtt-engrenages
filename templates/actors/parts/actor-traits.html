@@ -15,9 +15,9 @@
                 <div class="trait-header">
                     <div class="nom-trait">{{item.name}}</div>
                     <div class="valeur-trait">
-                        {{#for 1 item.system.value}}
+                        {{#times item.system.value}}
                             <i class="fas fa-star"></i>
-                        {{/for}}
+                        {{/times}}
                     </div>
                     {{#if ../owner}}
                     <div class="controles-trait">

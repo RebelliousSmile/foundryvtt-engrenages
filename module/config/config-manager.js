@@ -74,7 +74,8 @@ export class ConfigurationEngrenages {
       }
       
       // Enregistre la configuration par défaut dans les paramètres
-      await game.settings.set("engrenages", this.CONFIG_SETTING_KEY, configText);
+      // Réglage de monde : seul le MJ peut l'écrire
+      if (game.user?.isGM) await game.settings.set("engrenages", this.CONFIG_SETTING_KEY, configText);
       
       console.log("Engrenages: Configuration par défaut chargée");
     } catch (error) {
@@ -145,31 +146,29 @@ export class ConfigurationEngrenages {
     
     // Mise à jour de la configuration des compétences
     if (this.configuration.competences && this.configuration.competences.domaines) {
-      const configCompetences = {
-        domaines: {}
-      };
-      
-      // Traite chaque domaine de compétence
+      // Forme attendue par defineCompetencesSchema (module/models/data-models.js) :
+      // { enableOcculte, skillsPerField, fields: { <domaine>: { enabled, skills } } }
+      const fields = {};
       Object.entries(this.configuration.competences.domaines).forEach(([key, domaine]) => {
-        configCompetences.domaines[key] = {
-          nom: domaine.nom || key,
-          competences: domaine.competences || []
+        fields[key] = {
+          enabled: true,
+          skills: domaine.competences || []
         };
       });
       
-      // Détermine si le domaine occulte est activé
-      const occulteActif = !!this.configuration.competences.domaines.occulte;
-      
-      // Met à jour la configuration du système
+      // Le domaine occulte est actif s'il est défini et que l'option ne le désactive pas
+      const optionOcculte = this.configuration.options?.occulteActif;
       const configSysteme = {
-        competences: configCompetences,
-        options: {
-          occulteActif: occulteActif
-        }
+        enableOcculte: !!fields.occulte && optionOcculte !== false,
+        skillsPerField: Math.max(0, ...Object.values(fields).map(f => f.skills.length)),
+        fields
       };
       
-      // Enregistre la configuration dans les paramètres du système
-      game.settings.set("engrenages", "skills.config", configSysteme);
+      // Réglage de monde : seul le MJ peut l'écrire, et seulement s'il change
+      // (le schéma d'acteur le lit au chargement suivant)
+      if (game.user?.isGM && !foundry.utils.objectsEqual(game.settings.get("engrenages", "skills.config"), configSysteme)) {
+        game.settings.set("engrenages", "skills.config", configSysteme);
+      }
       
       console.log("Engrenages: Configuration des compétences mise à jour", configSysteme);
     }
@@ -187,7 +186,7 @@ export class ConfigurationEngrenages {
       reader.onload = async (event) => {
         try {
           const configText = event.target.result;
-          const config = toml.parse(configText);
+          const config = window.toml.parse(configText);
           
           // Valider la configuration
           const validation = ConfigValidator.validerConfiguration(config);
@@ -241,7 +240,7 @@ export class ConfigurationEngrenages {
   static async mettreAJourConfiguration(tomlText) {
     try {
       // Vérifie que le TOML est valide
-      const config = toml.parse(tomlText);
+      const config = window.toml.parse(tomlText);
       
       // Valider la configuration
       const validation = ConfigValidator.validerConfiguration(config);

@@ -1,0 +1,32 @@
+{{!-- Feuille de jauge Engrenages --}}
+<section class="engrenages-sheet">
+    <header class="sheet-header">
+        <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}"/>
+        <div class="header-fields">
+            <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'TYPES.Item.gauge'}}"/></h1>
+        </div>
+    </header>
+
+    {{!-- Onglets de navigation --}}
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item {{tabs.description.cssClass}}" data-action="tab" data-group="primary" data-tab="description">{{localize "ENGRENAGES.Tabs.Description"}}</a>
+        <a class="item {{tabs.attributes.cssClass}}" data-action="tab" data-group="primary" data-tab="attributes">{{localize "ENGRENAGES.Tabs.Attributes"}}</a>
+    </nav>
+
+    <section class="sheet-body">
+        <div class="tab {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
+            {{editor system.description target="system.description" button=true owner=owner editable=editable}}
+        </div>
+
+        <div class="tab {{tabs.attributes.cssClass}}" data-group="primary" data-tab="attributes">
+            <div class="form-group">
+                <label>{{localize "ENGRENAGES.Gauge.Value"}}</label>
+                <input type="number" name="system.value" value="{{system.value}}" min="0" data-dtype="Number"/>
+            </div>
+            <div class="form-group">
+                <label>{{localize "ENGRENAGES.Gauge.Max"}}</label>
+                <input type="number" name="system.max" value="{{system.max}}" min="0" data-dtype="Number"/>
+            </div>
+        </div>
+    </section>
+</section>

@@ -8,21 +8,30 @@
       "discord": "vltima verba"
     }
   ],
-  "url": "https://github.com/tnntwister/foundry-engrenages",
-  "license": "LICENSE.txt",
+  "url": "https://github.com/RebelliousSmile/foundryvtt-engrenages",
   "readme": "README.md",
   "changelog": "CHANGELOG.md",
   "media": [
     {
       "type": "setup",
-      "url": "systems/engrenages/assets/anvil-impact.png",
-      "thumbnail": "systems/engrenages/assets/anvil-impact.png"
+      "url": "systems/engrenages/assets/engrenages-logo.png",
+      "thumbnail": "systems/engrenages/assets/engrenages-logo.png"
     }
   ],
   "version": "2.0.0",
-  "compatibility": { "minimum": 11, "verified": "12.331", "maximum": "12.331" },
-  "esmodules": ["module/engrenages.js"],
-  "styles": ["styles/engrenages.css"],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "esmodules": [
+    "module/engrenages.js"
+  ],
+  "scripts": [
+    "module/lib/toml.js"
+  ],
+  "styles": [
+    "styles/engrenages.css"
+  ],
   "languages": [
     {
       "lang": "en",
@@ -38,15 +47,61 @@
   "packs": [],
   "packFolders": [],
   "socket": false,
-  "manifest": "https://raw.githubusercontent.com/tnntwister/foundry-engrenages/main/system.json",
-  "download": "https://github.com/tnntwister/foundry-engrenages/archive/refs/heads/main.zip",
+  "manifest": "https://github.com/RebelliousSmile/foundryvtt-engrenages/releases/latest/download/system.json",
+  "download": "https://github.com/RebelliousSmile/foundryvtt-engrenages/releases/download/v2.0.0/engrenages.zip",
   "background": "systems/engrenages/assets/engrenages-logo.png",
   "grid": {
     "distance": 10,
     "units": "m",
-    "type": "square",
-    "diagonals": "equidistant"
+    "type": 1,
+    "diagonals": 0
   },
-  "primaryTokenAttribute": "resources.health.value",
-  "secondaryTokenAttribute": "resources.energy.value"
+  "primaryTokenAttribute": "gauges.physique",
+  "secondaryTokenAttribute": "gauges.mental",
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "vehicle": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "organization": {
+        "htmlFields": [
+          "biography"
+        ]
+      }
+    },
+    "Item": {
+      "skill": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "equipment": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gauge": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  }
 }

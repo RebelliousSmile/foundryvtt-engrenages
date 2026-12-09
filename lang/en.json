@@ -5,14 +5,12 @@
     "SheetNPC": "Engrenages NPC Sheet",
     "SheetVehicle": "Engrenages Vehicle Sheet",
     "SheetOrganization": "Engrenages Organization Sheet",
-    
     "Fields": {
       "Physique": "Physical",
       "Mental": "Mental",
       "Social": "Social",
       "Occulte": "Occult"
     },
-    
     "CompetencesPhysiques": {
       "athletisme": "Athletics",
       "conduite": "Driving",
@@ -20,7 +18,6 @@
       "pugilat": "Pugilism",
       "tir": "Shooting"
     },
-    
     "CompetencesMentales": {
       "citadin": "Urban",
       "milieuRural": "Rural",
@@ -28,7 +25,6 @@
       "traumatologie": "Traumatology",
       "custom": "Other"
     },
-    
     "CompetencesSociales": {
       "argutie": "Argument",
       "creativite": "Creativity",
@@ -36,13 +32,11 @@
       "maraude": "Stealth",
       "representation": "Performance"
     },
-    
     "CompetencesOccultes": {
       "rituel": "Ritual",
       "mystere": "Mystery",
       "artefact": "Artifact"
     },
-    
     "Specialisations": {
       "Title": "Specializations",
       "Add": "Add specialization",
@@ -51,26 +45,35 @@
       "Name": "Name",
       "Category": "Category"
     },
-    
     "Gauges": {
       "Physique": "Physical Gauge",
       "Mental": "Mental Gauge",
       "Social": "Social Gauge",
       "Occulte": "Occult Gauge"
     },
-    
     "Details": {
       "Nom": "Name",
       "Traits": "Traits",
       "Type": "Type",
       "Description": "Description"
     },
-    
     "Equipment": {
       "Title": "Equipment",
-      "Slot": "Slot"
+      "Slot": "Slot",
+      "Name": "Equipment name",
+      "Type": "Type",
+      "Value": "Value",
+      "Weight": "Weight",
+      "Quantity": "Quantity",
+      "Damage": "Damage",
+      "Protection": "Protection",
+      "Types": {
+        "Weapon": "Weapon",
+        "Armor": "Armor",
+        "Gear": "Gear",
+        "Consumable": "Consumable"
+      }
     },
-    
     "Abilities": {
       "Title": "Abilities",
       "New": "New ability",
@@ -78,7 +81,6 @@
       "Delete": "Delete ability",
       "DeleteConfirm": "Are you sure you want to delete this ability?"
     },
-    
     "Dice": {
       "Roll": "Roll",
       "Result": "Result",
@@ -87,7 +89,6 @@
       "Failure": "Failure",
       "Critical": "Critical"
     },
-    
     "Settings": {
       "Title": "Engrenages Settings",
       "UniversLabel": "Universe",
@@ -98,7 +99,6 @@
       "RulesHint": "Enable or disable optional rules",
       "RulesCombat": "Advanced combat"
     },
-    
     "Optional": {
       "Univers": {
         "Name": "Universe",
@@ -209,19 +209,16 @@
         "Description": "Gauge providing bonuses"
       }
     },
-    
     "Notifications": {
       "ModuleEnabled": "Module {module} enabled",
       "ModuleDisabled": "Module {module} disabled"
     },
-    
     "Univers": {
       "Generique": "Generic",
       "Steampunk": "Steampunk",
       "Cyberpunk": "Cyberpunk",
       "Fantasy": "Fantasy"
     },
-    
     "CompetenceLevel": {
       "Incompetent": "Incompetent",
       "Novice": "Novice",
@@ -230,7 +227,6 @@
       "Specialist": "Specialist",
       "Authority": "Authority"
     },
-    
     "CompetenceDescription": {
       "Lamentable": "Lamentable",
       "Poor": "Poor",
@@ -239,16 +235,41 @@
       "Remarkable": "Remarkable",
       "Exceptional": "Exceptional"
     },
-    
     "CompetenceRenown": {
       "Unknown": "Illustrious unknown",
       "Rumors": "Some hearsay",
       "Lodge": "Lodge member or renegade",
       "City": "Known in the city",
       "Beyond": "Known beyond the city"
-    }
+    },
+    "Tabs": {
+      "Attributes": "Attributes",
+      "Description": "Description"
+    },
+    "Description": "Description",
+    "Effects": "Effects",
+    "Skill": {
+      "Name": "Skill name",
+      "Category": "Category",
+      "Value": "Value",
+      "Trained": "Trained",
+      "Specializations": "Specializations",
+      "AddSpecialization": "Add specialization"
+    },
+    "Gauge": {
+      "Value": "Value",
+      "Max": "Maximum"
+    },
+    "Trait": {
+      "Type": {
+        "Goal": "Goal"
+      }
+    },
+    "SheetTrait": "Trait Sheet",
+    "SheetEquipment": "Equipment Sheet",
+    "SheetSkill": "Skill Sheet",
+    "SheetGauge": "Gauge Sheet"
   },
-  
   "TYPES": {
     "Actor": {
       "character": "Character",
@@ -259,7 +280,8 @@
     "Item": {
       "equipment": "Equipment",
       "skill": "Skill",
-      "trait": "Trait"
+      "trait": "Trait",
+      "gauge": "Gauge"
     }
   }
 }

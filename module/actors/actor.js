@@ -1,8 +1,19 @@
+import { EngrenagesConfig } from "../config.js";
+
 /**
  * Extension de la classe Actor pour le système Engrenages
  * @extends {Actor}
  */
 export class EngrenagesActor extends Actor {
+    /**
+     * Restreint la création aux types dont le module optionnel est activé
+     * @override
+     */
+    static async createDialog(data = {}, createOptions = {}, options = {}, renderOptions = {}) {
+        options = { ...options, types: options.types ?? EngrenagesConfig.getAvailableActorTypes() };
+        return super.createDialog(data, createOptions, options, renderOptions);
+    }
+    
     /**
      * Augmente les données de l'acteur avec des données dérivées
      * @override

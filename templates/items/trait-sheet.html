@@ -1,17 +1,17 @@
-<form class="{{cssClass}} flexcol" autocomplete="off">
+<section class="engrenages-sheet">
     <header class="sheet-header">
-        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+        <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}"/>
         <div class="header-fields">
             <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="Nom du trait"/></h1>
             <div class="trait-type">
                 <select name="system.traitType">
-                    {{#select system.traitType}}
-                    <option value="personality">{{localize "ENGRENAGES.Trait.Type.Personality"}}</option>
-                    <option value="background">{{localize "ENGRENAGES.Trait.Type.Background"}}</option>
-                    <option value="goal">{{localize "ENGRENAGES.Trait.Type.Goal"}}</option>
-                    <option value="flaw">{{localize "ENGRENAGES.Trait.Type.Flaw"}}</option>
-                    <option value="bond">{{localize "ENGRENAGES.Trait.Type.Bond"}}</option>
-                    {{/select}}
+                    
+                    <option value="personality" {{engSelected system.traitType "personality"}}>{{localize "ENGRENAGES.Trait.Type.Personality"}}</option>
+                    <option value="background" {{engSelected system.traitType "background"}}>{{localize "ENGRENAGES.Trait.Type.Background"}}</option>
+                    <option value="goal" {{engSelected system.traitType "goal"}}>{{localize "ENGRENAGES.Trait.Type.Goal"}}</option>
+                    <option value="flaw" {{engSelected system.traitType "flaw"}}>{{localize "ENGRENAGES.Trait.Type.Flaw"}}</option>
+                    <option value="bond" {{engSelected system.traitType "bond"}}>{{localize "ENGRENAGES.Trait.Type.Bond"}}</option>
+                    
                 </select>
             </div>
         </div>
@@ -19,14 +19,14 @@
 
     {{!-- Sheet Tab Navigation --}}
     <nav class="sheet-tabs tabs" data-group="primary">
-        <a class="item" data-tab="description">{{localize "ENGRENAGES.Description"}}</a>
-        <a class="item" data-tab="effects">{{localize "ENGRENAGES.Effects"}}</a>
+        <a class="item {{tabs.description.cssClass}}" data-action="tab" data-group="primary" data-tab="description">{{localize "ENGRENAGES.Description"}}</a>
+        <a class="item {{tabs.effects.cssClass}}" data-action="tab" data-group="primary" data-tab="effects">{{localize "ENGRENAGES.Effects"}}</a>
     </nav>
 
     {{!-- Sheet Body --}}
     <section class="sheet-body">
         {{!-- Description Tab --}}
-        <div class="tab" data-group="primary" data-tab="description">
+        <div class="tab {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
             <div class="trait-description">
                 <div class="form-group">
                     <label>{{localize "ENGRENAGES.Description"}}</label>
@@ -36,17 +36,17 @@
         </div>
 
         {{!-- Effects Tab --}}
-        <div class="tab" data-group="primary" data-tab="effects">
+        <div class="tab {{tabs.effects.cssClass}}" data-group="primary" data-tab="effects">
             <div class="trait-effects">
                 <div class="form-group">
                     <label>{{localize "ENGRENAGES.Trait.Value"}}</label>
                     <div class="trait-value-selector">
                         <select name="system.value">
-                            {{#select system.value}}
-                            <option value="1">1 - {{localize "ENGRENAGES.Trait.ValueMinor"}}</option>
-                            <option value="2">2 - {{localize "ENGRENAGES.Trait.ValueModerate"}}</option>
-                            <option value="3">3 - {{localize "ENGRENAGES.Trait.ValueMajor"}}</option>
-                            {{/select}}
+                            
+                            <option value="1" {{engSelected system.value "1"}}>1 - {{localize "ENGRENAGES.Trait.ValueMinor"}}</option>
+                            <option value="2" {{engSelected system.value "2"}}>2 - {{localize "ENGRENAGES.Trait.ValueModerate"}}</option>
+                            <option value="3" {{engSelected system.value "3"}}>3 - {{localize "ENGRENAGES.Trait.ValueMajor"}}</option>
+                            
                         </select>
                     </div>
                     <p class="notes">{{localize "ENGRENAGES.Trait.ValueHint"}}</p>
@@ -73,4 +73,4 @@
             </div>
         </div>
     </section>
-</form>
+</section>

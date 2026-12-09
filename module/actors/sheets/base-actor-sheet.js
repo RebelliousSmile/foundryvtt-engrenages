@@ -1,0 +1,60 @@
+/**
+ * Fiche d'acteur de base pour Engrenages (ApplicationV2).
+ * Toutes les fiches d'acteur héritent de cette classe.
+ */
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+const { ActorSheetV2 } = foundry.applications.sheets;
+
+export class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
+    /** @override */
+    static DEFAULT_OPTIONS = {
+        classes: ["engrenages", "sheet", "actor"],
+        position: { width: 720, height: 680 },
+        window: { resizable: true },
+        form: { submitOnChange: true },
+        actions: {}
+    };
+
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        const actorData = this.actor.toObject(false);
+
+        return Object.assign(context, {
+            actor: this.actor,
+            owner: this.actor.isOwner,
+            config: CONFIG.engrenages?.config,
+            system: actorData.system,
+            flags: actorData.flags,
+            items: this.actor.items.map(item => Object.assign(item.toObject(false), { id: item.id })),
+            tabs: this._prepareTabs("primary")
+        });
+    }
+
+    /**
+     * Remonte jusqu'à l'élément portant `data-<clé>` depuis la cible d'une action.
+     * @param {HTMLElement} target - L'élément déclencheur
+     * @param {string} selector - Sélecteur de l'ancêtre
+     * @returns {HTMLElement|null}
+     * @protected
+     */
+    _closest(target, selector) {
+        return target.closest(selector);
+    }
+
+    /**
+     * Demande une confirmation à l'utilisateur.
+     * @param {string} title - Titre de la fenêtre
+     * @param {string} message - Message affiché
+     * @returns {Promise<boolean>}
+     * @protected
+     */
+    async _confirm(title, message) {
+        return foundry.applications.api.DialogV2.confirm({
+            window: { title },
+            content: `<p>${message}</p>`,
+            rejectClose: false,
+            modal: true
+        });
+    }
+}

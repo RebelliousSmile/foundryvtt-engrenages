@@ -1,5 +1,5 @@
 {{!-- Feuille de personnage Engrenages --}}
-<form class="{{cssClass}} engrenages" autocomplete="off">
+<section class="engrenages-sheet">
     <header class="sheet-header">
         <div class="header-title">
             <h1 class="title">Engrenages</h1>
@@ -8,9 +8,9 @@
     
     {{!-- Onglets de navigation --}}
     <nav class="sheet-tabs tabs" data-group="primary">
-        <a class="item" data-tab="competences">{{localize "ENGRENAGES.Tabs.Competences"}}</a>
-        <a class="item" data-tab="traits">{{localize "ENGRENAGES.Tabs.Traits"}}</a>
-        <a class="item" data-tab="equipement">{{localize "ENGRENAGES.Tabs.Equipement"}}</a>
+        <a class="item {{tabs.competences.cssClass}}" data-action="tab" data-group="primary" data-tab="competences">{{localize "ENGRENAGES.Tabs.Competences"}}</a>
+        <a class="item {{tabs.traits.cssClass}}" data-action="tab" data-group="primary" data-tab="traits">{{localize "ENGRENAGES.Tabs.Traits"}}</a>
+        <a class="item {{tabs.equipement.cssClass}}" data-action="tab" data-group="primary" data-tab="equipement">{{localize "ENGRENAGES.Tabs.Equipement"}}</a>
     </nav>
     
     <section class="sheet-body">
@@ -36,7 +36,7 @@
         </div>
         
         {{!-- Section Compétences --}}
-        <div class="tab" data-group="primary" data-tab="competences">
+        <div class="tab {{tabs.competences.cssClass}}" data-group="primary" data-tab="competences">
         <div class="competences-container">
             {{!-- Compétences Physiques --}}
             <div class="competence-category">
@@ -460,12 +460,12 @@
         </div>
         
         {{!-- Section Traits --}}
-        <div class="tab" data-group="primary" data-tab="traits">
+        <div class="tab {{tabs.traits.cssClass}}" data-group="primary" data-tab="traits">
             {{> "systems/engrenages/templates/actors/parts/actor-traits.html"}}
         </div>
         
         {{!-- Section Équipement --}}
-        <div class="tab" data-group="primary" data-tab="equipement">
+        <div class="tab {{tabs.equipement.cssClass}}" data-group="primary" data-tab="equipement">
         <div class="equipment-section">
             <h2 class="section-title">
                 <i class="fas fa-cog"></i> Équipement
@@ -511,4 +511,4 @@
         </div>
         </div>
     </section>
-</form>
+</section>

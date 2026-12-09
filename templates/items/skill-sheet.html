@@ -1,7 +1,7 @@
 {{!-- Feuille de compétence Engrenages --}}
-<form class="{{cssClass}} engrenages" autocomplete="off">
+<section class="engrenages-sheet">
     <header class="sheet-header">
-        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+        <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}"/>
         <div class="header-fields">
             <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'ENGRENAGES.Skill.Name'}}"/></h1>
         </div>
@@ -9,28 +9,28 @@
 
     {{!-- Onglets de navigation --}}
     <nav class="sheet-tabs tabs" data-group="primary">
-        <a class="item" data-tab="description">{{localize "ENGRENAGES.Tabs.Description"}}</a>
-        <a class="item" data-tab="attributes">{{localize "ENGRENAGES.Tabs.Attributes"}}</a>
+        <a class="item {{tabs.description.cssClass}}" data-action="tab" data-group="primary" data-tab="description">{{localize "ENGRENAGES.Tabs.Description"}}</a>
+        <a class="item {{tabs.attributes.cssClass}}" data-action="tab" data-group="primary" data-tab="attributes">{{localize "ENGRENAGES.Tabs.Attributes"}}</a>
     </nav>
 
     {{!-- Contenu des onglets --}}
     <section class="sheet-body">
         {{!-- Onglet Description --}}
-        <div class="tab" data-group="primary" data-tab="description">
+        <div class="tab {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
             {{editor system.description target="system.description" button=true owner=owner editable=editable}}
         </div>
 
         {{!-- Onglet Attributs --}}
-        <div class="tab" data-group="primary" data-tab="attributes">
+        <div class="tab {{tabs.attributes.cssClass}}" data-group="primary" data-tab="attributes">
             <div class="form-group">
                 <label>{{localize "ENGRENAGES.Skill.Category"}}</label>
                 <select name="system.category">
-                    {{#select system.category}}
-                    <option value="physique">{{localize "ENGRENAGES.Fields.Physique"}}</option>
-                    <option value="mental">{{localize "ENGRENAGES.Fields.Mental"}}</option>
-                    <option value="social">{{localize "ENGRENAGES.Fields.Social"}}</option>
-                    <option value="occulte">{{localize "ENGRENAGES.Fields.Occulte"}}</option>
-                    {{/select}}
+                    
+                    <option value="physique" {{engSelected system.category "physique"}}>{{localize "ENGRENAGES.Fields.Physique"}}</option>
+                    <option value="mental" {{engSelected system.category "mental"}}>{{localize "ENGRENAGES.Fields.Mental"}}</option>
+                    <option value="social" {{engSelected system.category "social"}}>{{localize "ENGRENAGES.Fields.Social"}}</option>
+                    <option value="occulte" {{engSelected system.category "occulte"}}>{{localize "ENGRENAGES.Fields.Occulte"}}</option>
+                    
                 </select>
             </div>
             
@@ -61,4 +61,4 @@
             </div>
         </div>
     </section>
-</form>
+</section>

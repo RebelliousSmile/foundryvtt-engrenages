@@ -1,7 +1,7 @@
 {{!-- Feuille d'équipement Engrenages --}}
-<form class="{{cssClass}} engrenages" autocomplete="off">
+<section class="engrenages-sheet">
     <header class="sheet-header">
-        <img class="profile-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+        <img class="profile-img" src="{{item.img}}" data-action="editImage" data-edit="img" title="{{item.name}}"/>
         <div class="header-fields">
             <h1 class="charname"><input name="name" type="text" value="{{item.name}}" placeholder="{{localize 'ENGRENAGES.Equipment.Name'}}"/></h1>
         </div>
@@ -9,28 +9,28 @@
 
     {{!-- Onglets de navigation --}}
     <nav class="sheet-tabs tabs" data-group="primary">
-        <a class="item" data-tab="description">{{localize "ENGRENAGES.Tabs.Description"}}</a>
-        <a class="item" data-tab="attributes">{{localize "ENGRENAGES.Tabs.Attributes"}}</a>
+        <a class="item {{tabs.description.cssClass}}" data-action="tab" data-group="primary" data-tab="description">{{localize "ENGRENAGES.Tabs.Description"}}</a>
+        <a class="item {{tabs.attributes.cssClass}}" data-action="tab" data-group="primary" data-tab="attributes">{{localize "ENGRENAGES.Tabs.Attributes"}}</a>
     </nav>
 
     {{!-- Contenu des onglets --}}
     <section class="sheet-body">
         {{!-- Onglet Description --}}
-        <div class="tab" data-group="primary" data-tab="description">
+        <div class="tab {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
             {{editor system.description target="system.description" button=true owner=owner editable=editable}}
         </div>
 
         {{!-- Onglet Attributs --}}
-        <div class="tab" data-group="primary" data-tab="attributes">
+        <div class="tab {{tabs.attributes.cssClass}}" data-group="primary" data-tab="attributes">
             <div class="form-group">
                 <label>{{localize "ENGRENAGES.Equipment.Type"}}</label>
                 <select name="system.equipmentType">
-                    {{#select system.equipmentType}}
-                    <option value="weapon">{{localize "ENGRENAGES.Equipment.Types.Weapon"}}</option>
-                    <option value="armor">{{localize "ENGRENAGES.Equipment.Types.Armor"}}</option>
-                    <option value="gear">{{localize "ENGRENAGES.Equipment.Types.Gear"}}</option>
-                    <option value="consumable">{{localize "ENGRENAGES.Equipment.Types.Consumable"}}</option>
-                    {{/select}}
+                    
+                    <option value="weapon" {{engSelected system.equipmentType "weapon"}}>{{localize "ENGRENAGES.Equipment.Types.Weapon"}}</option>
+                    <option value="armor" {{engSelected system.equipmentType "armor"}}>{{localize "ENGRENAGES.Equipment.Types.Armor"}}</option>
+                    <option value="gear" {{engSelected system.equipmentType "gear"}}>{{localize "ENGRENAGES.Equipment.Types.Gear"}}</option>
+                    <option value="consumable" {{engSelected system.equipmentType "consumable"}}>{{localize "ENGRENAGES.Equipment.Types.Consumable"}}</option>
+                    
                 </select>
             </div>
             
@@ -64,4 +64,4 @@
             {{/if}}
         </div>
     </section>
-</form>
+</section>
