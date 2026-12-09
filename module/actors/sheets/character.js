@@ -103,17 +103,18 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const category = target.dataset.category;
         if (!category) return;
 
-        // Nom par défaut basé sur la catégorie
-        const nomsParDefaut = {
-            physique: "ENGRENAGES.CompetencesPhysiques.athletisme",
-            mental: "ENGRENAGES.CompetencesMentales.sciences",
-            social: "ENGRENAGES.CompetencesSociales.creativite"
-        };
-        const name = game.i18n.localize(nomsParDefaut[category] ?? "ENGRENAGES.Specialisations.New");
-
+        const id = foundry.utils.randomID(16);
         await this.actor.update({
-            [`system.specialisations.${foundry.utils.randomID(16)}`]: { name, category, value: 1 }
+            [`system.specialisations.${id}`]: {
+                name: game.i18n.localize("ENGRENAGES.Specialisations.New"),
+                category,
+                value: 1
+            }
         });
+
+        // Le nom est sélectionné : il suffit de taper pour le remplacer
+        await this.render();
+        this.element.querySelector(`[name="system.specialisations.${id}.name"]`)?.select();
     }
 
     /**

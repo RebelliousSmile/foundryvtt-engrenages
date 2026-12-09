@@ -172,7 +172,7 @@
                         {{#each system.specialisations as |specialisation id|}}
                             {{#if (eq specialisation.category "physique")}}
                             <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
+                                <input type="text" class="specialisation-name" placeholder="Nom de la spécialisation" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
                                 <div class="specialisation-value">
                                     <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
                                 </div>
@@ -270,7 +270,7 @@
                         {{#each system.specialisations as |specialisation id|}}
                             {{#if (eq specialisation.category "mental")}}
                             <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
+                                <input type="text" class="specialisation-name" placeholder="Nom de la spécialisation" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
                                 <div class="specialisation-value">
                                     <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
                                 </div>
@@ -366,7 +366,7 @@
                         {{#each system.specialisations as |specialisation id|}}
                             {{#if (eq specialisation.category "social")}}
                             <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
+                                <input type="text" class="specialisation-name" placeholder="Nom de la spécialisation" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
                                 <div class="specialisation-value">
                                     <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
                                 </div>
@@ -440,7 +440,7 @@
                         {{#each system.specialisations as |specialisation id|}}
                             {{#if (eq specialisation.category "occulte")}}
                             <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
+                                <input type="text" class="specialisation-name" placeholder="Nom de la spécialisation" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
                                 <div class="specialisation-value">
                                     <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
                                 </div>

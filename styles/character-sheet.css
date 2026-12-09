@@ -503,11 +503,57 @@
     background: rgba(255, 255, 255, 0.25);
 }
 
-/* Champs de nom des spécialisations et des équipements (anciennes zones de texte non éditables) */
-.engrenages input.specialisation-name {
+/* Spécialisations : le nom se lit comme du texte et se modifie sur place (Entrée ou clic ailleurs pour valider) */
+.engrenages .specialisation-item {
+    gap: 4px;
+    padding: 3px 4px;
+}
+
+.engrenages input.specialisation-name[type="text"] {
     flex: 1;
     min-width: 0;
     box-sizing: border-box;
+    height: 24px;
+    padding: 0 4px;
+    font-size: 12px;
+    font-weight: normal;
+    text-overflow: ellipsis;
+    color: #2b2b2b;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px dashed #b5a67a;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.engrenages input.specialisation-name[type="text"]:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.engrenages input.specialisation-name[type="text"]:focus {
+    background: #fff;
+    border-bottom: 1px solid #8a7d55;
+    outline: none;
+}
+
+.engrenages .specialisation-controls {
+    display: flex;
+    justify-content: center;
+}
+
+.engrenages button.add-specialisation {
+    width: 100%;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: #fff;
+    background: #8a7d55;
+    border: 1px solid #6b6040;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.engrenages button.add-specialisation:hover {
+    background: #6b6040;
 }
 
 .engrenages .equipement-name input,
