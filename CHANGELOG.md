@@ -16,6 +16,7 @@
 - Traits : les boutons « appliquer comme bonus / malus » disparaissent de l'onglet Traits. Le choix se fait à la préparation du jet, dans la fenêtre qui propose déjà la spécialisation : chaque trait du personnage peut y être pris en bonus (+valeur) ou en malus (−valeur) ; les traits retenus sont rappelés dans le message de chat.
 - Message de chat d'un jet : affiche enfin le libellé de la compétence, la formule, le total et le niveau de résultat (critique, réussite, partielle, échec) ; le gabarit attendait d'autres variables que celles transmises.
 - Fiche personnage : troisième ligne « Règles optionnelles » sous « Univers de jeu », qui liste les règles optionnelles activées dans les réglages du monde.
+- Compétences : le nom n'est plus cliquable ; un picto de dé (d6) placé après la valeur lance le jet, ce qui est plus intuitif. Le jet de la compétence personnalisée fonctionne de nouveau et le message de chat reprend le nom saisi ; les libellés de compétences sont localisés dans le message.
 
 ## v2.0.5
 

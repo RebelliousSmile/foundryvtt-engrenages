@@ -108,7 +108,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
      */
     static async #onRollCompetence(event, target) {
         // Le champ de la ligne donne la catégorie et la compétence : system.<catégorie>.<compétence>.value
-        const champ = target.closest(".element-competence")?.querySelector('input[name$=".value"]');
+        const champ = target.closest(".element-competence, .competence-item")?.querySelector('input[name$=".value"]');
         const parties = champ?.getAttribute("name")?.split(".");
         if (!parties || parties.length < 4) return;
 
@@ -118,7 +118,9 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
 
         const groupe = { physique: "Physiques", mental: "Mentales", social: "Sociales", occulte: "Occultes" }[categorie];
         const cleLangue = `ENGRENAGES.Competences${groupe}.${nomCompetence}`;
-        const etiquette = game.i18n.has(cleLangue) ? game.i18n.localize(cleLangue) : nomCompetence;
+        const etiquette = nomCompetence === "custom" && competence.name
+            ? competence.name
+            : (game.i18n.has(cleLangue) ? game.i18n.localize(cleLangue) : nomCompetence);
 
         const total = this.#totalCompetence(categorie, nomCompetence);
 

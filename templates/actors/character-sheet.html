@@ -53,45 +53,50 @@
                 <div class="liste-competences">
                     {{!-- Athlétisme --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Athlétisme</div>
+                        <div class="nom-competence">Athlétisme</div>
                         <div class="competence-value">
                             <input type="text" name="system.physique.athletisme.value" value="{{system.physique.athletisme.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="athletisme"}}
                     
                     {{!-- Conduite --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Conduite</div>
+                        <div class="nom-competence">Conduite</div>
                         <div class="competence-value">
                             <input type="text" name="system.physique.conduite.value" value="{{system.physique.conduite.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="conduite"}}
                     
                     {{!-- Escrime --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Escrime</div>
+                        <div class="nom-competence">Escrime</div>
                         <div class="competence-value">
                             <input type="text" name="system.physique.escrime.value" value="{{system.physique.escrime.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="escrime"}}
                     
                     {{!-- Pugilat --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Pugilat</div>
+                        <div class="nom-competence">Pugilat</div>
                         <div class="competence-value">
                             <input type="text" name="system.physique.pugilat.value" value="{{system.physique.pugilat.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="pugilat"}}
                     
                     {{!-- Tir --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Tir</div>
+                        <div class="nom-competence">Tir</div>
                         <div class="competence-value">
                             <input type="text" name="system.physique.tir.value" value="{{system.physique.tir.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="tir"}}
@@ -110,47 +115,52 @@
                 <div class="liste-competences">
                     {{!-- Citadin --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Citadin</div>
+                        <div class="nom-competence">Citadin</div>
                         <div class="competence-value">
                             <input type="text" name="system.mental.citadin.value" value="{{system.mental.citadin.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="citadin"}}
                     
                     {{!-- Milieu rural --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Milieu rural</div>
+                        <div class="nom-competence">Milieu rural</div>
                         <div class="competence-value">
                             <input type="text" name="system.mental.milieuRural.value" value="{{system.mental.milieuRural.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="milieuRural"}}
                     
                     {{!-- Sciences --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Sciences</div>
+                        <div class="nom-competence">Sciences</div>
                         <div class="competence-value">
                             <input type="text" name="system.mental.sciences.value" value="{{system.mental.sciences.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="sciences"}}
                     
                     {{!-- Traumatologie --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Traumatologie</div>
+                        <div class="nom-competence">Traumatologie</div>
                         <div class="competence-value">
                             <input type="text" name="system.mental.traumatologie.value" value="{{system.mental.traumatologie.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="traumatologie"}}
                     
                     {{!-- Compétence personnalisée --}}
                     <div class="competence-item custom-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">
+                        <div class="nom-competence">
                             <input type="text" name="system.mental.custom.name" value="{{system.mental.custom.name}}" placeholder="Autre compétence"/>
                         </div>
                         <div class="competence-value">
                             <input type="text" name="system.mental.custom.value" value="{{system.mental.custom.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="custom"}}
@@ -169,45 +179,50 @@
                 <div class="liste-competences">
                     {{!-- Argutie --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Argutie</div>
+                        <div class="nom-competence">Argutie</div>
                         <div class="competence-value">
                             <input type="text" name="system.social.argutie.value" value="{{system.social.argutie.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="argutie"}}
                     
                     {{!-- Créativité --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Créativité</div>
+                        <div class="nom-competence">Créativité</div>
                         <div class="competence-value">
                             <input type="text" name="system.social.creativite.value" value="{{system.social.creativite.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="creativite"}}
                     
                     {{!-- Faconde --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Faconde</div>
+                        <div class="nom-competence">Faconde</div>
                         <div class="competence-value">
                             <input type="text" name="system.social.faconde.value" value="{{system.social.faconde.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="faconde"}}
                     
                     {{!-- Maraude --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Maraude</div>
+                        <div class="nom-competence">Maraude</div>
                         <div class="competence-value">
                             <input type="text" name="system.social.maraude.value" value="{{system.social.maraude.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="maraude"}}
                     
                     {{!-- Représentation --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Représentation</div>
+                        <div class="nom-competence">Représentation</div>
                         <div class="competence-value">
                             <input type="text" name="system.social.representation.value" value="{{system.social.representation.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="representation"}}
@@ -227,27 +242,30 @@
                 <div class="liste-competences">
                     {{!-- Rituel --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Rituel</div>
+                        <div class="nom-competence">Rituel</div>
                         <div class="competence-value">
                             <input type="text" name="system.occulte.rituel.value" value="{{system.occulte.rituel.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence="rituel"}}
                     
                     {{!-- Mystère --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Mystère</div>
+                        <div class="nom-competence">Mystère</div>
                         <div class="competence-value">
                             <input type="text" name="system.occulte.mystere.value" value="{{system.occulte.mystere.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence="mystere"}}
                     
                     {{!-- Artefact --}}
                     <div class="element-competence">
-                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Artefact</div>
+                        <div class="nom-competence">Artefact</div>
                         <div class="competence-value">
                             <input type="text" name="system.occulte.artefact.value" value="{{system.occulte.artefact.value}}" data-dtype="Number"/>
+                            <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence="artefact"}}
