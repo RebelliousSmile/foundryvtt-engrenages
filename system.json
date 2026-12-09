@@ -15,8 +15,8 @@
   "media": [
     {
       "type": "setup",
-      "url": "systems/engrenages/assets/anvil-impact.png",
-      "thumbnail": "systems/engrenages/assets/anvil-impact.png"
+      "url": "systems/engrenages/assets/engrenages-logo.png",
+      "thumbnail": "systems/engrenages/assets/engrenages-logo.png"
     }
   ],
   "version": "2.0.0",
