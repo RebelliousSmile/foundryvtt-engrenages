@@ -1,10 +1,5 @@
 {{!-- Feuille de personnage Engrenages --}}
 <section class="engrenages-sheet">
-    <header class="sheet-header">
-        <div class="header-title">
-            <h1 class="title">Engrenages</h1>
-        </div>
-    </header>
     
     {{!-- Onglets de navigation --}}
     <nav class="sheet-tabs tabs" data-group="primary">
@@ -19,7 +14,7 @@
             <div class="info-row">
                 <div class="info-field">
                     <label class="info-label">
-                        <i class="fas fa-cog"></i> Nom
+                        Nom
                     </label>
                     <input type="text" name="system.details.nom" value="{{system.details.nom}}" placeholder="Nom du personnage"/>
                 </div>
@@ -28,7 +23,7 @@
             <div class="info-row">
                 <div class="info-field">
                     <label class="info-label">
-                        <i class="fas fa-cog"></i> Traits
+                        Traits
                     </label>
                     <input type="text" name="system.details.traits" value="{{system.details.traits}}" placeholder="Traits du personnage"/>
                 </div>
@@ -41,7 +36,7 @@
             {{!-- Compétences Physiques --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <i class="fas fa-cog"></i> Physique
+                    Physique
                 </h2>
                 <div class="liste-competences">
                     {{!-- Athlétisme --}}
@@ -192,7 +187,7 @@
             {{!-- Compétences Mentales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <i class="fas fa-cog"></i> Mental
+                    Mental
                 </h2>
                 <div class="liste-competences">
                     {{!-- Citadin --}}
@@ -290,7 +285,7 @@
             {{!-- Compétences Sociales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <i class="fas fa-cog"></i> Social
+                    Social
                 </h2>
                 <div class="liste-competences">
                     {{!-- Argutie --}}
@@ -386,7 +381,7 @@
             {{!-- Compétences Occultes --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <i class="fas fa-cog"></i> {{system.occulte.nom}}
+                    {{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}
                 </h2>
                 <div class="liste-competences">
                     {{!-- Rituel --}}
@@ -468,7 +463,7 @@
         <div class="tab {{tabs.equipement.cssClass}}" data-group="primary" data-tab="equipement">
         <div class="equipment-section">
             <h2 class="section-title">
-                <i class="fas fa-cog"></i> Équipement
+                Équipement
             </h2>
             <div class="equipment-grid">
                 <div class="equipment-item">

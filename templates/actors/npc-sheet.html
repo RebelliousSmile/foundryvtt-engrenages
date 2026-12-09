@@ -1,10 +1,5 @@
 {{!-- Feuille de PNJ Engrenages --}}
 <section class="engrenages-sheet">
-    <header class="sheet-header">
-        <div class="header-title">
-            <h1 class="title">Engrenages - PNJ</h1>
-        </div>
-    </header>
     
     <section class="sheet-body">
         {{!-- Section Informations --}}
@@ -12,7 +7,7 @@
             <div class="info-row">
                 <div class="info-field">
                     <label class="info-label">
-                        <i class="fas fa-cog"></i> Nom
+                        Nom
                     </label>
                     <input type="text" name="system.details.nom" value="{{system.details.nom}}" placeholder="Nom du PNJ"/>
                 </div>
@@ -21,7 +16,7 @@
             <div class="info-row">
                 <div class="info-field">
                     <label class="info-label">
-                        <i class="fas fa-cog"></i> Type
+                        Type
                     </label>
                     <input type="text" name="system.details.type" value="{{system.details.type}}" placeholder="Type de PNJ"/>
                 </div>
@@ -30,7 +25,7 @@
             <div class="info-row">
                 <div class="info-field">
                     <label class="info-label">
-                        <i class="fas fa-cog"></i> Description
+                        Description
                     </label>
                     <textarea name="system.details.description">{{system.details.description}}</textarea>
                 </div>
@@ -42,7 +37,7 @@
             {{!-- Compétences Physiques --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <i class="fas fa-cog"></i> Physique
+                    Physique
                 </h2>
                 <div class="competence-list">
                     {{!-- Valeur générique pour physique --}}
@@ -68,7 +63,7 @@
             {{!-- Compétences Mentales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <i class="fas fa-cog"></i> Mental
+                    Mental
                 </h2>
                 <div class="competence-list">
                     {{!-- Valeur générique pour mental --}}
@@ -94,7 +89,7 @@
             {{!-- Compétences Sociales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <i class="fas fa-cog"></i> Social
+                    Social
                 </h2>
                 <div class="competence-list">
                     {{!-- Valeur générique pour social --}}
@@ -120,7 +115,7 @@
             {{!-- Compétences Occultes --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <i class="fas fa-cog"></i> {{system.occulte.nom}}
+                    {{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}
                 </h2>
                 <div class="competence-list">
                     {{!-- Valeur générique pour occulte --}}
@@ -147,7 +142,7 @@
         {{!-- Section Capacités --}}
         <div class="abilities-section">
             <h2 class="section-title">
-                <i class="fas fa-cog"></i> Capacités
+                Capacités
             </h2>
             <div class="abilities-list">
                 {{#each system.abilities}}
