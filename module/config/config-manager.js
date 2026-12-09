@@ -166,7 +166,7 @@ export class ConfigurationEngrenages {
       
       // Réglage de monde : seul le MJ peut l'écrire, et seulement s'il change
       // (le schéma d'acteur le lit au chargement suivant)
-      if (game.user?.isGM && !foundry.utils.objectsEqual(game.settings.get("engrenages", "skills.config"), configSysteme)) {
+      if (game.user?.isGM && !foundry.utils.equals(game.settings.get("engrenages", "skills.config"), configSysteme)) {
         game.settings.set("engrenages", "skills.config", configSysteme);
       }
       

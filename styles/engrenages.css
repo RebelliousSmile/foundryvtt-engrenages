@@ -247,7 +247,7 @@
 /* ------------------------------------ */
 
 .engrenages-roll {
-  background: url("../assets/images/layout/parchment.jpg") repeat !important;
+  background: url("../assets/images/layout/sheet_background.webp") center / cover no-repeat !important;
   color: var(--engrenages-dark);
   font-family: var(--engrenages-font-primary);
 }

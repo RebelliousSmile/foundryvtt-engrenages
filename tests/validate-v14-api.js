@@ -17,6 +17,7 @@ const EXCLUDED = [path.join(moduleDir, 'lib') + path.sep];
 
 const RULES = [
   { id: 'mergeObject', re: /(?<![.\w])mergeObject\(/ },
+  { id: 'objectsEqual', re: /\bobjectsEqual\(/ },
   { id: 'duplicate', re: /(?<![.\w])duplicate\(/ },
   { id: 'CHAT_MESSAGE_TYPES', re: /CHAT_MESSAGE_TYPES/ },
   { id: 'renderTemplate', re: /(?<!handlebars\.)(?<![\w])renderTemplate\(/ },

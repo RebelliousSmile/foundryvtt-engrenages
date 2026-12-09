@@ -415,3 +415,86 @@
     color: #f44336;
     background: rgba(244, 67, 54, 0.1);
 }
+
+/* ------------------------------------ */
+/* Lisibilité avec le thème de Foundry v14 */
+/* Le thème (sombre) impose fond et couleur de texte aux champs et aux onglets : on les fixe */
+/* ------------------------------------ */
+
+.engrenages.sheet {
+    color-scheme: light;
+}
+
+.engrenages input[type="text"],
+.engrenages input[type="number"] {
+    background: #fff;
+    color: #222;
+    border: 1px solid #8a7d55;
+    border-radius: 3px;
+    box-shadow: none;
+}
+
+.engrenages input[type="text"]::placeholder,
+.engrenages input[type="number"]::placeholder {
+    color: #888;
+}
+
+/* Les champs de la section d'informations n'ont qu'un trait en dessous */
+.engrenages .info-field input,
+.engrenages .custom-competence .competence-name input,
+.engrenages .gauge-box input {
+    background: transparent;
+    color: #222;
+}
+
+.engrenages .info-field input,
+.engrenages .custom-competence .competence-name input {
+    border: none;
+    border-bottom: 1px solid #000;
+    border-radius: 0;
+}
+
+.engrenages .gauge-box input {
+    border: none;
+}
+
+/* Valeur des compétences mentales et sociales */
+.engrenages .valeur-competence input[type="text"] {
+    width: 100%;
+    text-align: center;
+}
+
+.engrenages input[type="checkbox"] {
+    accent-color: #4b4a44;
+    background: #fff;
+}
+
+/* Onglets */
+.engrenages .sheet-tabs .item {
+    color: #4b4a44;
+    text-shadow: none;
+}
+
+.engrenages .sheet-tabs .item.active {
+    color: #fff;
+    text-shadow: none;
+    background: #8a7d55;
+}
+
+/* Fond de parchemin des fiches */
+.engrenages.sheet .window-content {
+    background: url("../assets/images/layout/sheet_background.webp") center / cover no-repeat;
+}
+
+.engrenages input[type="text"],
+.engrenages input[type="number"] {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.engrenages .gauge-box {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.engrenages .competence-category {
+    background: rgba(255, 255, 255, 0.25);
+}
