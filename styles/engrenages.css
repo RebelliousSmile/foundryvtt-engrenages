@@ -63,6 +63,22 @@
   background: var(--engrenages-light);
 }
 
+/* Barre de titre des fenêtres du système (fiches et fenêtre de jet) : fond opaque du thème et titre lisible */
+.engrenages .window-header {
+  background: var(--engrenages-primary);
+  color: var(--engrenages-light);
+}
+
+.engrenages .window-header .window-title {
+  margin: 0;
+  border: none;
+  color: var(--engrenages-light);
+}
+
+.engrenages .window-header .header-control {
+  color: var(--engrenages-light);
+}
+
 /* ------------------------------------ */
 /* Feuilles de personnage               */
 /* ------------------------------------ */
@@ -466,16 +482,6 @@
     border-color: var(--engrenages-failure);
 }
 
-.engrenages-jet .window-header {
-    background: var(--engrenages-primary);
-    color: var(--engrenages-light);
-}
-
-.engrenages-jet .window-title {
-    margin: 0;
-    border: none;
-    color: var(--engrenages-light);
-}
 
 .engrenages-jet input[type="radio"] {
     accent-color: var(--engrenages-secondary);
