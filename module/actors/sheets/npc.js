@@ -9,7 +9,7 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
     /** @override */
     static DEFAULT_OPTIONS = {
         classes: ["engrenages", "sheet", "actor", "npc"],
-        position: { width: 600, height: 600 },
+        position: { width: 860, height: 680 },
         actions: {
             rollCompetence: EngrenagesNpcSheet.#onRollCompetence,
             addAbility: EngrenagesNpcSheet.#onAddAbility,
@@ -23,8 +23,18 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
     };
 
     /** @override */
+    static TABS = {
+        primary: {
+            initial: "competences",
+            tabs: [{ id: "competences" }, { id: "capacites" }, { id: "background" }]
+        }
+    };
+
+    /** @override */
     async _prepareContext(options) {
         const context = await super._prepareContext(options);
+        // Le domaine occulte est une option du monde (réglage « skills.config »)
+        context.occulteActif = game.settings.get("engrenages", "skills.config")?.enableOcculte ?? true;
         this._prepareNpcData(context);
         return context;
     }

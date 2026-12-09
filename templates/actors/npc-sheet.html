@@ -1,6 +1,13 @@
 {{!-- Feuille de PNJ Engrenages --}}
 <section class="engrenages-sheet">
     
+    {{!-- Onglets de navigation --}}
+    <nav class="sheet-tabs tabs" data-group="primary">
+        <a class="item {{tabs.competences.cssClass}}" data-action="tab" data-group="primary" data-tab="competences">{{localize "ENGRENAGES.Tabs.Competences"}}</a>
+        <a class="item {{tabs.capacites.cssClass}}" data-action="tab" data-group="primary" data-tab="capacites">{{localize "ENGRENAGES.Tabs.Capacites"}}</a>
+        <a class="item {{tabs.background.cssClass}}" data-action="tab" data-group="primary" data-tab="background">{{localize "ENGRENAGES.Tabs.Background"}}</a>
+    </nav>
+
     <section class="sheet-body">
         {{!-- Section Informations --}}
         <div class="section info-section avec-avatar">
@@ -49,117 +56,75 @@
         </div>
         
         {{!-- Section Compétences --}}
-        <div class="competences-container npc">
-            {{!-- Compétences Physiques --}}
+        <div class="tab {{tabs.competences.cssClass}}" data-group="primary" data-tab="competences">
+        <div class="competences-container npc{{#if occulteActif}} avec-occulte{{/if}}">
             <div class="competence-category">
                 <h2 class="category-title">
-                    Physique
+                    <a class="gauge-badge" data-action="editGauge" data-gauge="physique" data-label="Physique" title="Jauge physique : cliquer pour modifier">{{system.gauges.physique.value}}/{{system.gauges.physique.max}}</a>
+                    <span class="category-name">Physique</span>
                 </h2>
-                <div class="competence-list">
-                    {{!-- Valeur générique pour physique --}}
-                    <div class="competence-item">
-                        <div class="competence-name">Valeur</div>
+                <div class="liste-competences">
+                    <div class="element-competence">
+                        <div class="nom-competence">Valeur</div>
                         <div class="competence-value">
                             <input type="text" name="system.physique.value" value="{{system.physique.value}}" data-dtype="Number"/>
                             <a class="lancer-competence" data-action="rollCompetence" data-category="physique" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                 </div>
-                
-                {{!-- Jauge Physique --}}
-                <div class="gauge-container">
-                    <div class="gauge-label">Jauge</div>
-                    <div class="gauge-box">
-                        <input type="number" name="system.gauges.physique.value" value="{{system.gauges.physique.value}}" min="0" max="{{system.gauges.physique.max}}"/>
-                        <span class="gauge-separator">/</span>
-                        <input type="number" name="system.gauges.physique.max" value="{{system.gauges.physique.max}}" min="0"/>
-                    </div>
-                </div>
             </div>
-            
-            {{!-- Compétences Mentales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    Mental
+                    <a class="gauge-badge" data-action="editGauge" data-gauge="mental" data-label="Mental" title="Jauge mental : cliquer pour modifier">{{system.gauges.mental.value}}/{{system.gauges.mental.max}}</a>
+                    <span class="category-name">Mental</span>
                 </h2>
-                <div class="competence-list">
-                    {{!-- Valeur générique pour mental --}}
-                    <div class="competence-item">
-                        <div class="competence-name">Valeur</div>
+                <div class="liste-competences">
+                    <div class="element-competence">
+                        <div class="nom-competence">Valeur</div>
                         <div class="competence-value">
                             <input type="text" name="system.mental.value" value="{{system.mental.value}}" data-dtype="Number"/>
                             <a class="lancer-competence" data-action="rollCompetence" data-category="mental" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                 </div>
-                
-                {{!-- Jauge Mentale --}}
-                <div class="gauge-container">
-                    <div class="gauge-label">Jauge</div>
-                    <div class="gauge-box">
-                        <input type="number" name="system.gauges.mental.value" value="{{system.gauges.mental.value}}" min="0" max="{{system.gauges.mental.max}}"/>
-                        <span class="gauge-separator">/</span>
-                        <input type="number" name="system.gauges.mental.max" value="{{system.gauges.mental.max}}" min="0"/>
-                    </div>
-                </div>
             </div>
-            
-            {{!-- Compétences Sociales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    Social
+                    <a class="gauge-badge" data-action="editGauge" data-gauge="social" data-label="Social" title="Jauge social : cliquer pour modifier">{{system.gauges.social.value}}/{{system.gauges.social.max}}</a>
+                    <span class="category-name">Social</span>
                 </h2>
-                <div class="competence-list">
-                    {{!-- Valeur générique pour social --}}
-                    <div class="competence-item">
-                        <div class="competence-name">Valeur</div>
+                <div class="liste-competences">
+                    <div class="element-competence">
+                        <div class="nom-competence">Valeur</div>
                         <div class="competence-value">
                             <input type="text" name="system.social.value" value="{{system.social.value}}" data-dtype="Number"/>
                             <a class="lancer-competence" data-action="rollCompetence" data-category="social" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                 </div>
-                
-                {{!-- Jauge Sociale --}}
-                <div class="gauge-container">
-                    <div class="gauge-label">Jauge</div>
-                    <div class="gauge-box">
-                        <input type="number" name="system.gauges.social.value" value="{{system.gauges.social.value}}" min="0" max="{{system.gauges.social.max}}"/>
-                        <span class="gauge-separator">/</span>
-                        <input type="number" name="system.gauges.social.max" value="{{system.gauges.social.max}}" min="0"/>
-                    </div>
-                </div>
             </div>
-            
-            {{!-- Compétences Occultes --}}
+            {{#if occulteActif}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    {{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}
+                    <a class="gauge-badge" data-action="editGauge" data-gauge="occulte" data-label="Occulte" title="Jauge occulte : cliquer pour modifier">{{system.gauges.occulte.value}}/{{system.gauges.occulte.max}}</a>
+                    <span class="category-name">{{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}</span>
                 </h2>
-                <div class="competence-list">
-                    {{!-- Valeur générique pour occulte --}}
-                    <div class="competence-item">
-                        <div class="competence-name">Valeur</div>
+                <div class="liste-competences">
+                    <div class="element-competence">
+                        <div class="nom-competence">Valeur</div>
                         <div class="competence-value">
                             <input type="text" name="system.occulte.value" value="{{system.occulte.value}}" data-dtype="Number"/>
                             <a class="lancer-competence" data-action="rollCompetence" data-category="occulte" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
                         </div>
                     </div>
                 </div>
-                
-                {{!-- Jauge Occulte --}}
-                <div class="gauge-container">
-                    <div class="gauge-label">Jauge</div>
-                    <div class="gauge-box">
-                        <input type="number" name="system.gauges.occulte.value" value="{{system.gauges.occulte.value}}" min="0" max="{{system.gauges.occulte.max}}"/>
-                        <span class="gauge-separator">/</span>
-                        <input type="number" name="system.gauges.occulte.max" value="{{system.gauges.occulte.max}}" min="0"/>
-                    </div>
-                </div>
             </div>
+            {{/if}}
+        </div>
         </div>
         
         {{!-- Section Capacités --}}
+        <div class="tab {{tabs.capacites.cssClass}}" data-group="primary" data-tab="capacites">
         <div class="abilities-section">
             <h2 class="section-title">
                 Capacités
@@ -182,7 +147,10 @@
             </div>
         </div>
 
-        {{!-- Notes du MJ --}}
+        </div>
+
+        {{!-- Background et notes du MJ --}}
+        <div class="tab {{tabs.background.cssClass}}" data-group="primary" data-tab="background">
         {{#if isGM}}
         <div class="gm-notes-section">
             <h2 class="section-title">{{localize "ENGRENAGES.Background.GmNotes"}}</h2>
@@ -190,12 +158,12 @@
         </div>
         {{/if}}
 
-        {{!-- Background et notes --}}
         <div class="background-section">
             <h2 class="section-title">{{localize "ENGRENAGES.Background.Title"}}</h2>
             <prose-mirror name="system.biography" value="{{system.biography}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedBiography}}}</prose-mirror>
             <h2 class="section-title">{{localize "ENGRENAGES.Background.Notes"}}</h2>
             <prose-mirror name="system.notes" value="{{system.notes}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedNotes}}}</prose-mirror>
+        </div>
         </div>
     </section>
 </section>

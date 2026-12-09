@@ -14,7 +14,9 @@ export class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         position: { width: 720, height: 680 },
         window: { resizable: true },
         form: { submitOnChange: true },
-        actions: {}
+        actions: {
+            editGauge: BaseActorSheet.onEditGauge
+        }
     };
 
     /** @override */
@@ -51,6 +53,37 @@ export class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             items: this.actor.items.map(item => Object.assign(item.toObject(false), { id: item.id })),
             tabs: this._prepareTabs("primary")
         });
+    }
+
+    /**
+     * Modifie la jauge d'une catégorie (valeur actuelle et maximum).
+     * @this {BaseActorSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
+     */
+    static async onEditGauge(event, target) {
+        const { gauge, label } = target.dataset;
+        const jauge = this.actor.system.gauges?.[gauge];
+        if (!jauge) return;
+
+        const resultat = await foundry.applications.api.DialogV2.prompt({
+            window: { title: `Jauge ${label}` },
+            content: `<div class="form-group"><label>Valeur actuelle</label>
+                    <input type="number" name="value" value="${jauge.value}" min="0" autofocus></div>
+                <div class="form-group"><label>Maximum</label>
+                    <input type="number" name="max" value="${jauge.max}" min="0"></div>`,
+            ok: {
+                label: "Valider",
+                callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
+            },
+            rejectClose: false,
+            modal: true
+        });
+        if (!resultat) return;
+
+        const max = Math.max(0, Math.trunc(Number(resultat.max)) || 0);
+        const value = Math.min(max, Math.max(0, Math.trunc(Number(resultat.value)) || 0));
+        await this.actor.update({ [`system.gauges.${gauge}`]: { value, max } });
     }
 
     /**

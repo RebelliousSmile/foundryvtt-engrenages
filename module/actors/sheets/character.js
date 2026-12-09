@@ -24,7 +24,6 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         position: { width: 860, height: 680 },
         actions: {
             rollCompetence: EngrenagesCharacterSheet.#onRollCompetence,
-            editGauge: EngrenagesCharacterSheet.#onEditGauge,
             addSpecialisation: EngrenagesCharacterSheet.#onAddSpecialisation,
             deleteSpecialisation: EngrenagesCharacterSheet.#onDeleteSpecialisation,
             addCompetenceLibre: EngrenagesCharacterSheet.#onAddCompetenceLibre,
@@ -256,37 +255,6 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
                 .map(trait => ({ trait, modificateur: ((choix[`plus.${trait.id}`] ? 1 : 0) - (choix[`moins.${trait.id}`] ? 1 : 0)) * trait.system.value }))
                 .filter(t => t.modificateur !== 0)
         };
-    }
-
-    /**
-     * Modifie la jauge d'une catégorie (valeur actuelle et maximum).
-     * @this {EngrenagesCharacterSheet}
-     * @param {PointerEvent} event - L'événement de clic
-     * @param {HTMLElement} target - L'élément portant le `data-action`
-     */
-    static async #onEditGauge(event, target) {
-        const { gauge, label } = target.dataset;
-        const jauge = this.actor.system.gauges?.[gauge];
-        if (!jauge) return;
-
-        const resultat = await foundry.applications.api.DialogV2.prompt({
-            window: { title: `Jauge ${label}` },
-            content: `<div class="form-group"><label>Valeur actuelle</label>
-                    <input type="number" name="value" value="${jauge.value}" min="0" autofocus></div>
-                <div class="form-group"><label>Maximum</label>
-                    <input type="number" name="max" value="${jauge.max}" min="0"></div>`,
-            ok: {
-                label: "Valider",
-                callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
-            },
-            rejectClose: false,
-            modal: true
-        });
-        if (!resultat) return;
-
-        const max = Math.max(0, Math.trunc(Number(resultat.max)) || 0);
-        const value = Math.min(max, Math.max(0, Math.trunc(Number(resultat.value)) || 0));
-        await this.actor.update({ [`system.gauges.${gauge}`]: { value, max } });
     }
 
     /**
