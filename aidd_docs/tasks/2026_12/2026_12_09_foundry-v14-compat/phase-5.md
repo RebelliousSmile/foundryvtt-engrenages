@@ -11,7 +11,6 @@ status: pending
 ```txt
 .
 ├── system.json                          ✏️
-├── template.json                        ❌
 ├── module/
 │   ├── engrenages.js                    ✏️
 │   └── models/data-models.js            ✏️

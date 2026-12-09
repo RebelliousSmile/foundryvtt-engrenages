@@ -12,12 +12,6 @@ status: pending
 .
 ├── system.json                          ✏️
 ├── module/
-│   ├── engrenages.mjs                   ❌
-│   ├── register-models.js               ❌
-│   ├── helpers/                         ❌
-│   ├── items/sheets/
-│   │   ├── base-item-sheet.js           ❌
-│   │   └── index.js                     ❌
 │   ├── utils/gauge-manager.js           ✏️
 │   ├── utils/token-hud.js               ✏️
 │   ├── config/config-manager.js         ✏️
