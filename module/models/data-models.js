@@ -335,7 +335,7 @@ export class NpcDataModel extends BaseActorDataModel {
                 role: new fields.StringField({ initial: "" }),
                 threat: new fields.NumberField({ initial: 1, min: 1, max: 10 })
             }),
-            // Capacités indexées par identifiant
+            // Ancien champ « capacités » : remplacé par des traits (objets), converti par la migration
             abilities: new fields.TypedObjectField(new fields.SchemaField({
                 name: new fields.StringField({ initial: "" }),
                 description: new fields.StringField({ initial: "" })

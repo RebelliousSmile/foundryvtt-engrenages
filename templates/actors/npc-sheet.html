@@ -4,7 +4,7 @@
     {{!-- Onglets de navigation --}}
     <nav class="sheet-tabs tabs" data-group="primary">
         <a class="item {{tabs.competences.cssClass}}" data-action="tab" data-group="primary" data-tab="competences">{{localize "ENGRENAGES.Tabs.Competences"}}</a>
-        <a class="item {{tabs.capacites.cssClass}}" data-action="tab" data-group="primary" data-tab="capacites">{{localize "ENGRENAGES.Tabs.Capacites"}}</a>
+        <a class="item {{tabs.traits.cssClass}}" data-action="tab" data-group="primary" data-tab="traits">{{localize "ENGRENAGES.Tabs.Traits"}}</a>
         <a class="item {{tabs.background.cssClass}}" data-action="tab" data-group="primary" data-tab="background">{{localize "ENGRENAGES.Tabs.Background"}}</a>
     </nav>
 
@@ -123,28 +123,9 @@
         </div>
         </div>
         
-        {{!-- Section Capacités --}}
-        <div class="tab {{tabs.capacites.cssClass}}" data-group="primary" data-tab="capacites">
-        <div class="abilities-section">
-            <h2 class="section-title abilities-title">
-                <span>{{localize "ENGRENAGES.Tabs.Capacites"}}</span>
-                {{#if owner}}<a class="ajouter-capacite" data-action="addAbility" title="{{localize "ENGRENAGES.Abilities.Add"}}"><i class="fas fa-plus"></i></a>{{/if}}
-            </h2>
-            <div class="abilities-list">
-                {{#each system.abilities}}
-                <div class="ability-item" data-ability-id="{{@key}}">
-                    <div class="ability-header">
-                        <input type="text" name="system.abilities.{{@key}}.name" value="{{this.name}}" placeholder="Nom de la capacité"/>
-                        <a class="ability-delete" data-action="deleteAbility"><i class="fas fa-trash"></i></a>
-                    </div>
-                    <div class="ability-description">
-                        <textarea name="system.abilities.{{@key}}.description">{{this.description}}</textarea>
-                    </div>
-                </div>
-                {{/each}}
-            </div>
-        </div>
-
+        {{!-- Traits : les mêmes que ceux du personnage --}}
+        <div class="tab {{tabs.traits.cssClass}}" data-group="primary" data-tab="traits">
+            {{> "systems/engrenages/templates/actors/parts/actor-traits.html"}}
         </div>
 
         {{!-- Background et notes du MJ --}}

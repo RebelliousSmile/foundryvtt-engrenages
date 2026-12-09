@@ -69,6 +69,32 @@ export class EngrenajesMigration {
     }
     
     /**
+     * Convertit en traits (objets) les anciennes « capacités » des PNJ, puis vide le champ.
+     * Idempotent : sans capacité restante, ne fait rien. Réservé au MJ.
+     */
+    static async migrerCapacitesPnj() {
+        if (!game.user.isGM) return;
+        for (const actor of game.actors.contents) {
+            if (actor.type !== "npc") continue;
+            const capacites = Object.entries(actor.system.abilities ?? {});
+            if (!capacites.length) continue;
+
+            const traits = capacites.map(([, capacite]) => ({
+                name: capacite.name || game.i18n.localize("ENGRENAGES.Trait.New"),
+                type: "trait",
+                system: {
+                    description: capacite.description ? `<p>${foundry.utils.escapeHTML(capacite.description)}</p>` : "",
+                    traitType: "personality",
+                    value: 1
+                }
+            }));
+            await actor.createEmbeddedDocuments("Item", traits);
+            await actor.update(Object.fromEntries(capacites.map(([id]) => [`system.abilities.-=${id}`, null])));
+            console.log(`Engrenages | Capacités converties en traits : ${actor.name}`);
+        }
+    }
+
+    /**
      * Convertit une chaîne de version en nombre pour comparaison
      * @param {string} version - Chaîne de version (ex: "0.1.0")
      * @returns {number} Valeur numérique de la version

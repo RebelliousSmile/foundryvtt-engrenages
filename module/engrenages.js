@@ -154,6 +154,7 @@ Hooks.once("init", async function() {
 Hooks.once("ready", async function() {
     // Vérification des migrations
     await EngrenajesMigration.checkMigration();
+    await EngrenajesMigration.migrerCapacitesPnj();
     
     // Initialisation de la configuration TOML
     await ConfigurationEngrenages.init();

@@ -15,7 +15,10 @@ export class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         window: { resizable: true },
         form: { submitOnChange: true },
         actions: {
-            editGauge: BaseActorSheet.onEditGauge
+            editGauge: BaseActorSheet.onEditGauge,
+            addTrait: BaseActorSheet.onAddTrait,
+            editTrait: BaseActorSheet.onEditTrait,
+            deleteTrait: BaseActorSheet.onDeleteTrait
         }
     };
 
@@ -84,6 +87,56 @@ export class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         const max = Math.max(0, Math.trunc(Number(resultat.max)) || 0);
         const value = Math.min(max, Math.max(0, Math.trunc(Number(resultat.value)) || 0));
         await this.actor.update({ [`system.gauges.${gauge}`]: { value, max } });
+    }
+
+    /**
+     * Ajoute un trait à l'acteur.
+     * @this {BaseActorSheet}
+     */
+    static async onAddTrait() {
+        await this.actor.createEmbeddedDocuments("Item", [{
+            name: game.i18n.localize("ENGRENAGES.Trait.New"),
+            type: "trait",
+            system: {
+                description: "",
+                traitType: "personality",
+                value: 1,
+                effect: "",
+                bonusExamples: "",
+                malusExamples: "",
+                notes: ""
+            }
+        }]);
+    }
+
+    /**
+     * Ouvre la fiche du trait.
+     * @this {BaseActorSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
+     */
+    static async onEditTrait(event, target) {
+        const trait = this.actor.items.get(target.closest(".element-trait")?.dataset.itemId);
+        trait?.sheet.render(true);
+    }
+
+    /**
+     * Supprime le trait, après confirmation.
+     * @this {BaseActorSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
+     */
+    static async onDeleteTrait(event, target) {
+        const traitId = target.closest(".element-trait")?.dataset.itemId;
+        if (!traitId) return;
+
+        const confirme = await this._confirm(
+            game.i18n.localize("ENGRENAGES.Trait.Delete"),
+            game.i18n.localize("ENGRENAGES.Trait.DeleteConfirm")
+        );
+        if (!confirme) return;
+
+        await this.actor.deleteEmbeddedDocuments("Item", [traitId]);
     }
 
     /**

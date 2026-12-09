@@ -11,9 +11,7 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
         classes: ["engrenages", "sheet", "actor", "npc"],
         position: { width: 860, height: 680 },
         actions: {
-            rollCompetence: EngrenagesNpcSheet.#onRollCompetence,
-            addAbility: EngrenagesNpcSheet.#onAddAbility,
-            deleteAbility: EngrenagesNpcSheet.#onDeleteAbility
+            rollCompetence: EngrenagesNpcSheet.#onRollCompetence
         }
     };
 
@@ -26,7 +24,7 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
     static TABS = {
         primary: {
             initial: "competences",
-            tabs: [{ id: "competences" }, { id: "capacites" }, { id: "background" }]
+            tabs: [{ id: "competences" }, { id: "traits" }, { id: "background" }]
         }
     };
 
@@ -35,23 +33,7 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
         const context = await super._prepareContext(options);
         // Le domaine occulte est une option du monde (réglage « skills.config »)
         context.occulteActif = game.settings.get("engrenages", "skills.config")?.enableOcculte ?? true;
-        this._prepareNpcData(context);
         return context;
-    }
-
-    /**
-     * Prépare les données spécifiques aux PNJ
-     * @param {Object} context - Contexte de la feuille
-     * @private
-     */
-    _prepareNpcData(context) {
-        // Vous pouvez ajouter ici des calculs spécifiques pour l'affichage
-        // Par exemple, calculer des modificateurs, des totaux, etc.
-        
-        // S'assurer que la structure des capacités existe
-        if (!context.system.abilities) {
-            context.system.abilities = {};
-        }
     }
 
     /**
@@ -69,31 +51,5 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
             label: game.i18n.localize(`ENGRENAGES.Fields.${category.charAt(0).toUpperCase()}${category.slice(1)}`),
             value: parseInt(this.actor.system[category]?.value) || 0
         });
-    }
-
-    /**
-     * Ajoute une capacité au PNJ.
-     * @this {EngrenagesNpcSheet}
-     */
-    static async #onAddAbility() {
-        await this.actor.update({
-            [`system.abilities.${foundry.utils.randomID(16)}`]: { name: "Nouvelle capacité", description: "" }
-        });
-    }
-
-    /**
-     * Supprime la capacité de la ligne, après confirmation.
-     * @this {EngrenagesNpcSheet}
-     * @param {PointerEvent} event - L'événement de clic
-     * @param {HTMLElement} target - L'élément portant le `data-action`
-     */
-    static async #onDeleteAbility(event, target) {
-        const id = target.closest(".ability-item")?.dataset.abilityId;
-        if (!id) return;
-
-        const confirme = await this._confirm("Supprimer la capacité", "Êtes-vous sûr de vouloir supprimer cette capacité ?");
-        if (!confirme) return;
-
-        await this.actor.update({ [`system.abilities.${id}`]: _del });
     }
 }

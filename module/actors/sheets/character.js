@@ -28,9 +28,6 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             deleteSpecialisation: EngrenagesCharacterSheet.#onDeleteSpecialisation,
             addCompetenceLibre: EngrenagesCharacterSheet.#onAddCompetenceLibre,
             deleteCompetenceLibre: EngrenagesCharacterSheet.#onDeleteCompetenceLibre,
-            addTrait: EngrenagesCharacterSheet.#onAddTrait,
-            editTrait: EngrenagesCharacterSheet.#onEditTrait,
-            deleteTrait: EngrenagesCharacterSheet.#onDeleteTrait,
             addEquipment: EngrenagesCharacterSheet.#onAddEquipment,
             editEquipment: EngrenagesCharacterSheet.#onEditEquipment,
             deleteEquipment: EngrenagesCharacterSheet.#onDeleteEquipment,
@@ -346,56 +343,6 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             if (specialisation.competence === `libre-${id}`) miseAJour[`system.specialisations.${idSpecialisation}`] = _del;
         }
         await this.actor.update(miseAJour);
-    }
-
-    /**
-     * Ajoute un trait à l'acteur.
-     * @this {EngrenagesCharacterSheet}
-     */
-    static async #onAddTrait() {
-        await this.actor.createEmbeddedDocuments("Item", [{
-            name: game.i18n.localize("ENGRENAGES.Trait.New"),
-            type: "trait",
-            system: {
-                description: "",
-                traitType: "personality",
-                value: 1,
-                effect: "",
-                bonusExamples: "",
-                malusExamples: "",
-                notes: ""
-            }
-        }]);
-    }
-
-    /**
-     * Ouvre la fiche du trait.
-     * @this {EngrenagesCharacterSheet}
-     * @param {PointerEvent} event - L'événement de clic
-     * @param {HTMLElement} target - L'élément portant le `data-action`
-     */
-    static async #onEditTrait(event, target) {
-        const trait = this.actor.items.get(target.closest(".element-trait")?.dataset.itemId);
-        trait?.sheet.render(true);
-    }
-
-    /**
-     * Supprime le trait, après confirmation.
-     * @this {EngrenagesCharacterSheet}
-     * @param {PointerEvent} event - L'événement de clic
-     * @param {HTMLElement} target - L'élément portant le `data-action`
-     */
-    static async #onDeleteTrait(event, target) {
-        const traitId = target.closest(".element-trait")?.dataset.itemId;
-        if (!traitId) return;
-
-        const confirme = await this._confirm(
-            game.i18n.localize("ENGRENAGES.Trait.Delete"),
-            game.i18n.localize("ENGRENAGES.Trait.DeleteConfirm")
-        );
-        if (!confirme) return;
-
-        await this.actor.deleteEmbeddedDocuments("Item", [traitId]);
     }
 
     /**

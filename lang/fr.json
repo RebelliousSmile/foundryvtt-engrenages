@@ -19,13 +19,6 @@
     "SheetNPC": "Feuille de PNJ",
     "SheetVehicle": "Feuille de Véhicule",
     "SheetOrganization": "Feuille d'Organisation",
-    "Abilities": {
-      "Title": "Capacités",
-      "New": "Nouvelle capacité",
-      "Add": "Ajouter une capacité",
-      "Delete": "Supprimer la capacité",
-      "DeleteConfirm": "Êtes-vous sûr de vouloir supprimer cette capacité ?"
-    },
     "Tabs": {
       "Competences": "Compétences",
       "Traits": "Traits",
@@ -33,8 +26,7 @@
       "Attributes": "Attributs",
       "Description": "Description",
       "Background": "Background",
-      "Informations": "Informations",
-      "Capacites": "Capacités"
+      "Informations": "Informations"
     },
     "Fields": {
       "Physique": "Physique",
