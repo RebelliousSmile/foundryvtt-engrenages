@@ -56,7 +56,7 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
 
         await EngrenagesRoll.rollCompetence(this.actor, {
             category,
-            label: CONFIG.engrenages.config.fields?.[category] || category,
+            label: game.i18n.localize(`ENGRENAGES.Fields.${category.charAt(0).toUpperCase()}${category.slice(1)}`),
             value: parseInt(this.actor.system[category]?.value) || 0
         });
     }

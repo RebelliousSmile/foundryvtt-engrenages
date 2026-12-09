@@ -839,3 +839,43 @@
     border-color: #000;
 }
 
+/* Fiche de PNJ : étiquettes de largeur fixe pour que les champs commencent au même endroit */
+.engrenages.npc .info-row {
+    gap: 12px;
+}
+
+.engrenages.npc .info-field .info-label {
+    width: 6.5em;
+}
+
+.engrenages.npc .info-field + .info-field .info-label {
+    width: auto;
+}
+
+.engrenages.npc .info-field:first-child:not(:last-child) {
+    flex: 1.4;
+}
+
+.engrenages.npc .info-field:has(input[type="number"]) {
+    flex: 0 0 8em;
+}
+
+.engrenages.npc .info-field:has(textarea) {
+    align-items: flex-start;
+}
+
+/* Zones de texte lisibles : texte sombre sur fond clair (le thème Foundry met un fond foncé) */
+.engrenages.npc textarea {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    padding: 4px 6px;
+    color: #222;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--engrenages-tertiary);
+    border-radius: var(--engrenages-border-radius);
+    font-family: var(--engrenages-font-primary);
+    resize: vertical;
+    box-sizing: border-box;
+}
