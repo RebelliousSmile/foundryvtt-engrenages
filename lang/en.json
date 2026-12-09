@@ -281,7 +281,6 @@
       "Name": "Skill name",
       "Category": "Category",
       "Value": "Value",
-      "Trained": "Trained",
       "Specializations": "Specializations",
       "AddSpecialization": "Add specialization"
     },

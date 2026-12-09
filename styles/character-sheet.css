@@ -125,11 +125,6 @@
     font-size: 14px;
 }
 
-.engrenages .formation-competence {
-    flex: 0 0 30px;
-    text-align: center;
-}
-
 .engrenages .valeur-competence {
     flex: 0 0 120px;
     position: relative;
@@ -730,24 +725,3 @@
     border-color: #000;
 }
 
-/* Case « formé » : visible sur le parchemin */
-.engrenages .formation-competence input[type="checkbox"] {
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    border: 1px solid #6b6040;
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.7);
-    cursor: pointer;
-}
-
-.engrenages .formation-competence input[type="checkbox"]:checked {
-    background: #6b6040 radial-gradient(circle, #fff 0 30%, transparent 35%);
-}
-
-/* Le thème de Foundry dessine sa propre case par-dessus : on masque la sienne */
-.engrenages .formation-competence input[type="checkbox"]::before,
-.engrenages .formation-competence input[type="checkbox"]::after {
-    display: none;
-}

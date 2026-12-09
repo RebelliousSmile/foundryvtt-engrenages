@@ -120,10 +120,7 @@ export class TraitManager {
                         const competenceData = actor.system[category][competence];
                         const label = CONFIG.engrenages.config[`competences${category.charAt(0).toUpperCase() + category.slice(1)}s`]?.[competence] || competence;
                         
-                        // Détermination du bonus basé sur la formation
-                        const formationBonus = competenceData.trained ? 2 : 0;
-                        const valeur = parseInt(competenceData.value) || 0;
-                        const total = valeur + formationBonus;
+                        const total = parseInt(competenceData.value) || 0;
                         
                         // Ajouter le bonus ou malus du trait
                         const traitModifier = isBonus ? value : -value;

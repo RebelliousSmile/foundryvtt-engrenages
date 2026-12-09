@@ -98,7 +98,6 @@ export class BaseActorDataModel extends foundry.abstract.TypeDataModel {
 function defineCompetencesSchema() {
     // Fonction helper pour créer une compétence
     const createSkill = () => ({
-        trained: new fields.BooleanField({ initial: false }),
         value: new fields.NumberField({ initial: 0, min: 0, max: 10 })
     });
     
@@ -277,7 +276,9 @@ export class CharacterDataModel extends BaseActorDataModel {
             ...defineTraitsSchema(),
             details: new fields.SchemaField({
                 nom: new fields.StringField({ initial: "" }),
-                joueur: new fields.StringField({ initial: "" })
+                joueur: new fields.StringField({ initial: "" }),
+                univers: new fields.StringField({ initial: "" }),
+                partie: new fields.StringField({ initial: "" })
             }),
             equipment: new fields.SchemaField({
                 slot1: new fields.StringField({ initial: "" }),
@@ -531,7 +532,6 @@ export class SkillDataModel extends BaseItemDataModel {
                 choices: ["physique", "mental", "social", "occulte"]
             }),
             value: new fields.NumberField({ initial: 0, min: 0, max: 10 }),
-            trained: new fields.BooleanField({ initial: false }),
             // Spécialisations indexées par identifiant
             specializations: new fields.TypedObjectField(new fields.SchemaField({
                 name: new fields.StringField({ initial: "" }),

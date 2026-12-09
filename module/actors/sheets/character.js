@@ -49,7 +49,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const context = await super._prepareContext(options);
         // Le domaine occulte est une option du monde (réglage « skills.config »)
         context.occulteActif = game.settings.get("engrenages", "skills.config")?.enableOcculte ?? true;
-        // Valeur d'une spécialisation : celle de sa compétence (formation comprise) + bonus fixe
+        // Valeur d'une spécialisation : celle de sa compétence + bonus fixe
         for (const specialisation of Object.values(context.system.specialisations ?? {})) {
             if (!specialisation.competence) continue;
             specialisation.total = this.#totalCompetence(specialisation.category, specialisation.competence) + SPECIALISATION_BONUS;
@@ -77,14 +77,14 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
     }
 
     /**
-     * Valeur d'une compétence aux jets : sa valeur, plus 2 si elle est formée.
+     * Valeur d'une compétence aux jets.
      * @param {string} categorie - Catégorie de la compétence
      * @param {string} competence - Clé de la compétence
      * @returns {number}
      */
     #totalCompetence(categorie, competence) {
         const donnees = this.actor.system[categorie]?.[competence];
-        return (parseInt(donnees?.value) || 0) + (donnees?.trained ? 2 : 0);
+        return parseInt(donnees?.value) || 0;
     }
 
     /**
@@ -106,7 +106,6 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const cleEtiquette = `competences${categorie.charAt(0).toUpperCase() + categorie.slice(1)}s`;
         const etiquette = CONFIG.engrenages.config[cleEtiquette]?.[nomCompetence] || nomCompetence;
 
-        // Le bonus de formation s'ajoute à la valeur
         const total = this.#totalCompetence(categorie, nomCompetence);
 
         // Une spécialisation rattachée à la compétence ajoute un bonus fixe, au choix du joueur

@@ -11,6 +11,8 @@
 - Éditeurs de texte riche : remplacement de l'ancien éditeur, inopérant dans ApplicationV2, par l'élément `<prose-mirror>` (description des objets comprise).
 - Enregistrer un éditeur de texte riche ne referme plus les autres éditeurs ouverts de la fiche (background et notes, description et notes d'un objet).
 - Valeur des compétences : champ sans bordure, pas plus haut que la ligne de texte.
+- Fiche personnage : deux champs « Univers de jeu » et « Partie » (scénario ou campagne) sous « Nom » et « Joueur ».
+- Suppression de la case « Formé » des compétences : elle ajoutait +2 aux jets en doublon de la spécialisation (le seul bonus de +2 prévu par les règles). Les jets valent maintenant la valeur de la compétence, plus 2 si une spécialisation est choisie.
 
 ## v2.0.5
 

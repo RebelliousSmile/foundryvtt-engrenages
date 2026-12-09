@@ -6,14 +6,23 @@
  */
 
 /**
+ * Indique si l'événement vient directement d'un éditeur riche (et non d'un secret qu'il contient).
+ * Doit se tester de façon synchrone : après un `await`, l'événement a perdu sa cible courante.
+ * @param {Event} event - L'événement `change` du formulaire
+ * @returns {boolean}
+ */
+export function estEditeurRiche(event) {
+    return event.target?.localName === "prose-mirror" && Boolean(event.target.name);
+}
+
+/**
  * Traite le changement d'un `<prose-mirror>` d'une fiche.
  * @param {foundry.applications.api.DocumentSheetV2} feuille - La fiche qui contient l'éditeur
  * @param {Event} event - L'événement `change` de l'éditeur
- * @returns {Promise<boolean>} `true` si l'événement concernait un éditeur riche et a été traité
+ * @returns {Promise<void>}
  */
 export async function enregistrerEditeurRiche(feuille, event) {
-    const editeur = event.target?.closest?.("prose-mirror");
-    if (!editeur?.name) return false;
+    const editeur = event.target;
     event.stopPropagation();
 
     // Mise à jour du document sans re-rendu de la fiche
@@ -27,5 +36,4 @@ export async function enregistrerEditeurRiche(feuille, event) {
     );
     const contenu = editeur.querySelector(".editor-content");
     if (contenu && !editeur.classList.contains("active")) contenu.innerHTML = enrichi;
-    return true;
 }

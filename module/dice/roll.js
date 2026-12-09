@@ -137,7 +137,7 @@ export class EngrenagesRoll {
      * @param {string} [options.category] - Catégorie de la compétence
      * @param {string} [options.competence] - Clé de la compétence
      * @param {string} [options.label] - Libellé affiché
-     * @param {number} [options.value=0] - Valeur de la compétence (formation incluse)
+     * @param {number} [options.value=0] - Valeur de la compétence
      * @param {number} [options.bonus=0] - Bonus ou malus additionnel (ex. trait)
      * @param {string} [options.flavor] - Texte additionnel du message
      * @returns {Promise<Roll>} Le lancer de dés
