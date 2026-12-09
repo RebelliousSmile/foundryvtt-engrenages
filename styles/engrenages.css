@@ -496,3 +496,100 @@
 .engrenages-jet .form-footer button:hover {
     background: var(--engrenages-secondary);
 }
+
+/* Confrontation : répartition des 4d6 entre Accomplissement et Préservation */
+.engrenages-confrontation .aide {
+    margin: 0 0 8px;
+    font-size: 0.85em;
+    opacity: 0.8;
+}
+
+.engrenages-confrontation .colonnes,
+.confrontation-result .colonnes {
+    display: flex;
+    gap: 12px;
+}
+
+.engrenages-confrontation .colonne,
+.confrontation-result .colonne {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid rgba(0, 0, 0, 0.35);
+    border-radius: 4px;
+    text-align: center;
+}
+
+.engrenages-confrontation .colonne h3,
+.confrontation-result .colonne h3 {
+    margin: 0 0 6px;
+    font-size: 1em;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.engrenages-confrontation .des,
+.confrontation-result .des {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.engrenages-confrontation .de,
+.confrontation-result .de {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 1.3em;
+    font-weight: bold;
+    line-height: 1;
+    border: 2px solid #4b4a44;
+    border-radius: 6px;
+    background: #f4efe3;
+    color: #1b1a17;
+}
+
+.engrenages-confrontation button.de {
+    cursor: pointer;
+}
+
+.engrenages-confrontation button.de:hover,
+.engrenages-confrontation button.de.choisi {
+    border-color: #000;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.55);
+    background: #e6dcc2;
+}
+
+.engrenages-confrontation .opposition {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 0.9em;
+}
+
+.engrenages-confrontation .opposition input {
+    width: 56px;
+    text-align: center;
+}
+
+.engrenages-confrontation .marge,
+.confrontation-result .marge {
+    margin-top: 6px;
+    font-weight: bold;
+}
+
+.engrenages-confrontation .marge.positive { color: #2d6a2d; }
+.engrenages-confrontation .marge.negative { color: #8a2a2a; }
+
+.confrontation-result .interpretation {
+    margin-top: 4px;
+    font-size: 0.9em;
+}
+
+.confrontation-result .interpretation.reussite { color: #2d6a2d; }
+.confrontation-result .interpretation.echec { color: #8a2a2a; }

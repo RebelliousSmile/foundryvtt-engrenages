@@ -3,6 +3,7 @@
  * @extends {BaseActorSheet}
  */
 import { EngrenagesRoll } from "../../dice/roll.js";
+import { EngrenagesConfrontation } from "../../dice/confrontation.js";
 import { EngrenagesConfig } from "../../config.js";
 import { BaseActorSheet } from "./base-actor-sheet.js";
 
@@ -170,14 +171,17 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const modificateurTraits = traits.reduce((somme, t) => somme + t.modificateur, 0);
         const details = traits.map(t => `${t.trait.name} (${t.modificateur > 0 ? "+" : "−"}${Math.abs(t.modificateur)})`);
 
-        await EngrenagesRoll.rollCompetence(this.actor, {
+        const jet = {
             category: categorie,
             competence: nomCompetence,
             label: specialisation ? `${etiquette} (${specialisation.name})` : etiquette,
             value: total,
             bonus: (specialisation ? SPECIALISATION_BONUS : 0) + modificateurTraits,
             flavor: details.length ? `${game.i18n.localize("ENGRENAGES.Trait.RollTitle")} : ${details.join(", ")}` : undefined
-        });
+        };
+        // Confrontation (4d6 répartis entre Accomplissement et Préservation) ou jet simple
+        if (EngrenagesConfrontation.actif) await EngrenagesConfrontation.lancer(this.actor, jet);
+        else await EngrenagesRoll.rollCompetence(this.actor, jet);
     }
 
     /**

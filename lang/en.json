@@ -356,6 +356,22 @@
       "CriticalSuccess": "Critical success",
       "CriticalFailure": "Critical failure"
     },
+    "Confrontation": {
+      "Titre": "Confrontation",
+      "Accomplissement": "Accomplishment",
+      "Preservation": "Preservation",
+      "Aide": "Click a die, then a die in the other column to swap them. Closing the window confirms the suggested split.",
+      "Opposition": "Difficulty or opposition",
+      "Score": "Score",
+      "Marge": "Margin",
+      "Valider": "Confirm",
+      "EffetRealise": "Action carried out, margin of {marge}",
+      "AucunEffet": "Action not carried out",
+      "BonusSuivant": "+{bonus} bonus next turn",
+      "AucunBonus": "No bonus",
+      "ImpactSubi": "Impact suffered: {marge}",
+      "RienASubir": "Nothing to suffer"
+    },
     "Background": {
       "Title": "Background",
       "Notes": "Notes",

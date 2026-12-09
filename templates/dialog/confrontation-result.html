@@ -1,0 +1,21 @@
+{{!-- Message de chat d'une Confrontation --}}
+<div class="engrenages-roll confrontation-result">
+    <h2 class="result-title">{{label}}</h2>
+    <div class="colonnes">
+        <section class="colonne">
+            <h3>{{localize "ENGRENAGES.Confrontation.Accomplissement"}}</h3>
+            <div class="des">{{#each accomplissement}}<span class="de">{{this}}</span>{{/each}}</div>
+            <div class="score">{{localize "ENGRENAGES.Confrontation.Score"}} : {{scoreA}}{{#if oppositionA}} ({{oppositionA}}){{/if}}</div>
+            <div class="marge">{{localize "ENGRENAGES.Confrontation.Marge"}} : {{margeA}}</div>
+            <div class="interpretation {{effet.classe}}">{{effet.texte}}</div>
+        </section>
+        <section class="colonne">
+            <h3>{{localize "ENGRENAGES.Confrontation.Preservation"}}</h3>
+            <div class="des">{{#each preservation}}<span class="de">{{this}}</span>{{/each}}</div>
+            <div class="score">{{localize "ENGRENAGES.Confrontation.Score"}} : {{scoreP}}{{#if oppositionP}} ({{oppositionP}}){{/if}}</div>
+            <div class="marge">{{localize "ENGRENAGES.Confrontation.Marge"}} : {{margeP}}</div>
+            <div class="interpretation {{prudence.classe}}">{{prudence.texte}}</div>
+        </section>
+    </div>
+    {{#if flavor}}<div class="result-flavor"><span class="flavor-text">{{flavor}}</span></div>{{/if}}
+</div>

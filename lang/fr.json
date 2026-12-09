@@ -397,6 +397,22 @@
       "CriticalSuccess": "Réussite critique",
       "CriticalFailure": "Échec critique"
     },
+    "Confrontation": {
+      "Titre": "Confrontation",
+      "Accomplissement": "Accomplissement",
+      "Preservation": "Préservation",
+      "Aide": "Cliquez sur un dé, puis sur un dé de l'autre colonne pour les échanger. Fermer la fenêtre valide la répartition proposée.",
+      "Opposition": "Difficulté ou opposition",
+      "Score": "Score",
+      "Marge": "Marge",
+      "Valider": "Valider",
+      "EffetRealise": "Action réalisée, marge de {marge}",
+      "AucunEffet": "Action non réalisée",
+      "BonusSuivant": "Bonus de +{bonus} au prochain tour",
+      "AucunBonus": "Pas de bonus",
+      "ImpactSubi": "Impact subi : {marge}",
+      "RienASubir": "Rien à subir"
+    },
     "Background": {
       "Title": "Background",
       "Notes": "Notes",

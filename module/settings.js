@@ -7,7 +7,7 @@ import { localize } from "./engrenages.js";
 import { FormConfigurationEngrenages } from "./applications/config-form.js";
 
 /** Règles optionnelles réellement appliquées par le système (les autres sont à implémenter petit à petit). */
-const REGLES_IMPLEMENTEES = new Set(["vehicles", "organizations"]);
+const REGLES_IMPLEMENTEES = new Set(["vehicles", "organizations", "confrontations"]);
 
 export class EngrenagesSettings {
     /**
