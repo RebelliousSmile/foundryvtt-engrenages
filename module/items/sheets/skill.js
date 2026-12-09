@@ -6,7 +6,11 @@ import { BaseItemSheet } from "./base-item-sheet.js";
 export class EngrenagesSkillSheet extends BaseItemSheet {
     /** @override */
     static DEFAULT_OPTIONS = {
-        classes: ["engrenages", "sheet", "item", "skill"]
+        classes: ["engrenages", "sheet", "item", "skill"],
+        actions: {
+            addSpecialization: EngrenagesSkillSheet.#onAddSpecialization,
+            deleteSpecialization: EngrenagesSkillSheet.#onDeleteSpecialization
+        }
     };
 
     /** @override */
@@ -22,46 +26,35 @@ export class EngrenagesSkillSheet extends BaseItemSheet {
         }
     };
 
-    /** @override */
-    async _onRender(context, options) {
-        await super._onRender(context, options);
-        if (!this.isEditable) return;
-
-        this.element.querySelectorAll(".add-specialization")
-            .forEach(el => el.addEventListener("click", this._onAddSpecialization.bind(this)));
-        this.element.querySelectorAll(".specialization-delete")
-            .forEach(el => el.addEventListener("click", this._onDeleteSpecialization.bind(this)));
-    }
-
     /**
-     * Ajoute une spécialisation
-     * @param {Event} event - L'événement de clic
-     * @private
+     * Ajoute une spécialisation.
+     * @this {EngrenagesSkillSheet}
      */
-    async _onAddSpecialization(event) {
-        event.preventDefault();
-        const id = foundry.utils.randomID(16);
+    static async #onAddSpecialization() {
         await this.item.update({
-            [`system.specializations.${id}`]: { name: game.i18n.localize("ENGRENAGES.Specialisations.New"), value: 1 }
+            [`system.specializations.${foundry.utils.randomID(16)}`]: {
+                name: game.i18n.localize("ENGRENAGES.Specialisations.New"),
+                value: 1
+            }
         });
     }
 
     /**
-     * Supprime une spécialisation
-     * @param {Event} event - L'événement de clic
-     * @private
+     * Supprime la spécialisation de la ligne, après confirmation.
+     * @this {EngrenagesSkillSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
      */
-    async _onDeleteSpecialization(event) {
-        event.preventDefault();
-        const id = event.currentTarget.closest(".specialization-item")?.dataset.specializationId;
+    static async #onDeleteSpecialization(event, target) {
+        const id = target.closest(".specialization-item")?.dataset.specializationId;
         if (!id) return;
 
-        const confirmed = await foundry.applications.api.DialogV2.confirm({
+        const confirme = await foundry.applications.api.DialogV2.confirm({
             window: { title: game.i18n.localize("ENGRENAGES.Specialisations.Delete") },
             content: `<p>${game.i18n.localize("ENGRENAGES.Specialisations.DeleteConfirm")}</p>`,
             rejectClose: false
         });
-        if (!confirmed) return;
+        if (!confirme) return;
 
         await this.item.update({ [`system.specializations.${id}`]: _del });
     }

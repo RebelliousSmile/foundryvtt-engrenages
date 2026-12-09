@@ -111,11 +111,11 @@
                     <div class="membre-role">
                         <input type="text" name="system.membres.{{i}}.role" value="{{membre.role}}" placeholder="Rôle"/>
                     </div>
-                    <a class="membre-delete"><i class="fas fa-trash"></i></a>
+                    <a class="membre-delete" data-action="deleteMembre"><i class="fas fa-trash"></i></a>
                 </div>
                 {{/each}}
                 <div class="membre-controls">
-                    <button type="button" class="add-membre">
+                    <button type="button" class="add-membre" data-action="addMembre">
                         <i class="fas fa-plus"></i> Ajouter un membre
                     </button>
                 </div>

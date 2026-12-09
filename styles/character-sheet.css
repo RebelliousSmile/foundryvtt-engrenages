@@ -459,7 +459,11 @@
 }
 
 /* Valeur des compétences mentales et sociales */
-.engrenages .valeur-competence input[type="text"] {
+.engrenages .competence-value {
+    flex: 1;
+}
+
+.engrenages .competence-value input[type="text"] {
     width: 100%;
     text-align: center;
 }
@@ -497,4 +501,17 @@
 
 .engrenages .competence-category {
     background: rgba(255, 255, 255, 0.25);
+}
+
+/* Champs de nom des spécialisations et des équipements (anciennes zones de texte non éditables) */
+.engrenages input.specialisation-name {
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.engrenages .equipement-name input,
+.engrenages .equipement-description input {
+    width: 100%;
+    box-sizing: border-box;
 }

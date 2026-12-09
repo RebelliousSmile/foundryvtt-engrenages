@@ -47,7 +47,7 @@
                 <div class="competence-list">
                     {{!-- Valeur générique pour physique --}}
                     <div class="competence-item">
-                        <div class="competence-name">Valeur</div>
+                        <div class="competence-name" data-action="rollCompetence" data-category="physique" title="Lancer les dés">Valeur</div>
                         <div class="competence-value">
                             <input type="text" name="system.physique.value" value="{{system.physique.value}}" data-dtype="Number"/>
                         </div>
@@ -73,7 +73,7 @@
                 <div class="competence-list">
                     {{!-- Valeur générique pour mental --}}
                     <div class="competence-item">
-                        <div class="competence-name">Valeur</div>
+                        <div class="competence-name" data-action="rollCompetence" data-category="mental" title="Lancer les dés">Valeur</div>
                         <div class="competence-value">
                             <input type="text" name="system.mental.value" value="{{system.mental.value}}" data-dtype="Number"/>
                         </div>
@@ -99,7 +99,7 @@
                 <div class="competence-list">
                     {{!-- Valeur générique pour social --}}
                     <div class="competence-item">
-                        <div class="competence-name">Valeur</div>
+                        <div class="competence-name" data-action="rollCompetence" data-category="social" title="Lancer les dés">Valeur</div>
                         <div class="competence-value">
                             <input type="text" name="system.social.value" value="{{system.social.value}}" data-dtype="Number"/>
                         </div>
@@ -125,7 +125,7 @@
                 <div class="competence-list">
                     {{!-- Valeur générique pour occulte --}}
                     <div class="competence-item">
-                        <div class="competence-name">Valeur</div>
+                        <div class="competence-name" data-action="rollCompetence" data-category="occulte" title="Lancer les dés">Valeur</div>
                         <div class="competence-value">
                             <input type="text" name="system.occulte.value" value="{{system.occulte.value}}" data-dtype="Number"/>
                         </div>
@@ -154,7 +154,7 @@
                 <div class="ability-item" data-ability-id="{{@key}}">
                     <div class="ability-header">
                         <input type="text" name="system.abilities.{{@key}}.name" value="{{this.name}}" placeholder="Nom de la capacité"/>
-                        <a class="ability-delete"><i class="fas fa-trash"></i></a>
+                        <a class="ability-delete" data-action="deleteAbility"><i class="fas fa-trash"></i></a>
                     </div>
                     <div class="ability-description">
                         <textarea name="system.abilities.{{@key}}.description">{{this.description}}</textarea>
@@ -162,7 +162,7 @@
                 </div>
                 {{/each}}
                 <div class="ability-controls">
-                    <button type="button" class="add-ability"><i class="fas fa-plus"></i> Ajouter une capacité</button>
+                    <button type="button" class="add-ability" data-action="addAbility"><i class="fas fa-plus"></i> Ajouter une capacité</button>
                 </div>
             </div>
         </div>

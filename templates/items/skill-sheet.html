@@ -51,10 +51,10 @@
                     <div class="specialization-item" data-specialization-id="{{id}}">
                         <input type="text" name="system.specializations.{{id}}.name" value="{{specialization.name}}"/>
                         <input type="number" name="system.specializations.{{id}}.value" value="{{specialization.value}}" data-dtype="Number"/>
-                        <a class="specialization-delete"><i class="fas fa-trash"></i></a>
+                        <a class="specialization-delete" data-action="deleteSpecialization"><i class="fas fa-trash"></i></a>
                     </div>
                     {{/each}}
-                    <button type="button" class="add-specialization">
+                    <button type="button" class="add-specialization" data-action="addSpecialization">
                         <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Skill.AddSpecialization"}}
                     </button>
                 </div>

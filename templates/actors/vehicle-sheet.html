@@ -87,13 +87,13 @@
             <div class="equipements-list">
                 {{#each system.equipements as |equipement id|}}
                 <div class="equipement-item" data-equipement-id="{{id}}">
-                    <div class="equipement-name">{{equipement.name}}</div>
-                    <div class="equipement-description">{{equipement.description}}</div>
-                    <a class="equipement-delete"><i class="fas fa-trash"></i></a>
+                    <div class="equipement-name"><input type="text" name="system.equipements.{{id}}.name" value="{{equipement.name}}"/></div>
+                    <div class="equipement-description"><input type="text" name="system.equipements.{{id}}.description" value="{{equipement.description}}"/></div>
+                    <a class="equipement-delete" data-action="deleteEquipement"><i class="fas fa-trash"></i></a>
                 </div>
                 {{/each}}
                 <div class="equipement-controls">
-                    <button type="button" class="add-equipement">
+                    <button type="button" class="add-equipement" data-action="addEquipement">
                         <i class="fas fa-plus"></i> Ajouter un équipement
                     </button>
                 </div>

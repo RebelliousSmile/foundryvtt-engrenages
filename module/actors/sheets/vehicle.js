@@ -8,7 +8,11 @@ export class EngrenagesVehicleSheet extends BaseActorSheet {
     /** @override */
     static DEFAULT_OPTIONS = {
         classes: ["engrenages", "sheet", "actor", "vehicle"],
-        position: { width: 600, height: 600 }
+        position: { width: 600, height: 600 },
+        actions: {
+            addEquipement: EngrenagesVehicleSheet.#onAddEquipement,
+            deleteEquipement: EngrenagesVehicleSheet.#onDeleteEquipement
+        }
     };
 
     /** @override */
@@ -33,67 +37,29 @@ export class EngrenagesVehicleSheet extends BaseActorSheet {
         // Par exemple, calculer des modificateurs, des totaux, etc.
     }
 
-    /** @override */
-    async _onRender(context, options) {
-        await super._onRender(context, options);
-
-        // Tout ce qui suit nécessite que la feuille soit modifiable
-        if (!this.isEditable) return;
-
-        const lier = (selecteur, type, gestionnaire) => {
-            this.element.querySelectorAll(selecteur).forEach(el => el.addEventListener(type, gestionnaire.bind(this)));
-        };
-
-        lier('.add-equipement', 'click', this._onAddEquipement);
-        lier('.equipement-delete', 'click', this._onDeleteEquipement);
+    /**
+     * Ajoute un équipement au véhicule.
+     * @this {EngrenagesVehicleSheet}
+     */
+    static async #onAddEquipement() {
+        await this.actor.update({
+            [`system.equipements.${foundry.utils.randomID(16)}`]: { name: "Nouvel équipement", description: "" }
+        });
     }
 
     /**
-     * Ajoute un nouvel équipement au véhicule
-     * @param {Event} event - L'événement de clic
-     * @private
+     * Supprime l'équipement de la ligne, après confirmation.
+     * @this {EngrenagesVehicleSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
      */
-    async _onAddEquipement(event) {
-        event.preventDefault();
-        
-        // Création d'un ID unique pour le nouvel équipement
-        const id = foundry.utils.randomID(16);
-        
-        // Préparation des données de mise à jour
-        const updateData = {};
-        updateData[`system.equipements.${id}`] = {
-            name: "Nouvel équipement",
-            description: ""
-        };
-        
-        // Mise à jour de l'acteur
-        await this.actor.update(updateData);
-    }
+    static async #onDeleteEquipement(event, target) {
+        const id = target.closest(".equipement-item")?.dataset.equipementId;
+        if (!id) return;
 
-    /**
-     * Supprime un équipement du véhicule
-     * @param {Event} event - L'événement de clic
-     * @private
-     */
-    async _onDeleteEquipement(event) {
-        event.preventDefault();
-        
-        // Récupération de l'ID de l'équipement à supprimer
-        const equipementItem = event.currentTarget.closest(".equipement-item");
-        const equipementId = equipementItem.dataset.equipementId;
-        
-        if (!equipementId) return;
-        
-        // Confirmation de la suppression
-        const confirmDelete = await this._confirm("Supprimer l'équipement", 'Êtes-vous sûr de vouloir supprimer cet équipement ?');
-        
-        if (!confirmDelete) return;
-        
-        // Préparation des données de mise à jour
-        const updateData = {};
-        updateData[`system.equipements.${equipementId}`] = _del;
-        
-        // Mise à jour de l'acteur
-        await this.actor.update(updateData);
+        const confirme = await this._confirm("Supprimer l'équipement", "Êtes-vous sûr de vouloir supprimer cet équipement ?");
+        if (!confirme) return;
+
+        await this.actor.update({ [`system.equipements.${id}`]: _del });
     }
 }

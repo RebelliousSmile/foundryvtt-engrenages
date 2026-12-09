@@ -46,7 +46,7 @@
                 <div class="liste-competences">
                     {{!-- Athlétisme --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Athlétisme</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Athlétisme</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.athletisme.trained" {{checked system.physique.athletisme.trained}}/>
                         </div>
@@ -57,7 +57,7 @@
                             </div>
                             <div class="controles-valeur-competence">
                                 {{#each (obtenirPaireValeursNiveauCompetence system.physique.athletisme.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.athletisme.value valeur)}}selected{{/if}}" data-value="{{valeur}}">
+                                    <div class="option-valeur-competence {{#if (eq ../system.physique.athletisme.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
                                         {{valeur}}
                                     </div>
                                 {{/each}}
@@ -68,7 +68,7 @@
                     
                     {{!-- Conduite --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Conduite</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Conduite</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.conduite.trained" {{checked system.physique.conduite.trained}}/>
                         </div>
@@ -79,7 +79,7 @@
                             </div>
                             <div class="controles-valeur-competence">
                                 {{#each (obtenirPaireValeursNiveauCompetence system.physique.conduite.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.conduite.value valeur)}}selected{{/if}}" data-value="{{valeur}}">
+                                    <div class="option-valeur-competence {{#if (eq ../system.physique.conduite.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
                                         {{valeur}}
                                     </div>
                                 {{/each}}
@@ -90,7 +90,7 @@
                     
                     {{!-- Escrime --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Escrime</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Escrime</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.escrime.trained" {{checked system.physique.escrime.trained}}/>
                         </div>
@@ -101,7 +101,7 @@
                             </div>
                             <div class="controles-valeur-competence">
                                 {{#each (obtenirPaireValeursNiveauCompetence system.physique.escrime.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.escrime.value valeur)}}selected{{/if}}" data-value="{{valeur}}">
+                                    <div class="option-valeur-competence {{#if (eq ../system.physique.escrime.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
                                         {{valeur}}
                                     </div>
                                 {{/each}}
@@ -112,7 +112,7 @@
                     
                     {{!-- Pugilat --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Pugilat</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Pugilat</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.pugilat.trained" {{checked system.physique.pugilat.trained}}/>
                         </div>
@@ -123,7 +123,7 @@
                             </div>
                             <div class="controles-valeur-competence">
                                 {{#each (obtenirPaireValeursNiveauCompetence system.physique.pugilat.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.pugilat.value valeur)}}selected{{/if}}" data-value="{{valeur}}">
+                                    <div class="option-valeur-competence {{#if (eq ../system.physique.pugilat.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
                                         {{valeur}}
                                     </div>
                                 {{/each}}
@@ -134,7 +134,7 @@
                     
                     {{!-- Tir --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Tir</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Tir</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.tir.trained" {{checked system.physique.tir.trained}}/>
                         </div>
@@ -145,7 +145,7 @@
                             </div>
                             <div class="controles-valeur-competence">
                                 {{#each (obtenirPaireValeursNiveauCompetence system.physique.tir.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.tir.value valeur)}}selected{{/if}}" data-value="{{valeur}}">
+                                    <div class="option-valeur-competence {{#if (eq ../system.physique.tir.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
                                         {{valeur}}
                                     </div>
                                 {{/each}}
@@ -172,16 +172,16 @@
                         {{#each system.specialisations as |specialisation id|}}
                             {{#if (eq specialisation.category "physique")}}
                             <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <div class="specialisation-name">{{specialisation.name}}</div>
+                                <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
                                 <div class="specialisation-value">
                                     <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
                                 </div>
-                                <a class="specialisation-delete"><i class="fas fa-trash"></i></a>
+                                <a class="specialisation-delete" data-action="deleteSpecialisation"><i class="fas fa-trash"></i></a>
                             </div>
                             {{/if}}
                         {{/each}}
                         <div class="specialisation-controls">
-                            <button type="button" class="add-specialisation" data-category="physique">
+                            <button type="button" class="add-specialisation" data-action="addSpecialisation" data-category="physique">
                                 <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Specialisations.Add"}}
                             </button>
                         </div>
@@ -197,7 +197,7 @@
                 <div class="liste-competences">
                     {{!-- Citadin --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Citadin</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Citadin</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.mental.citadin.trained" {{checked system.mental.citadin.trained}}/>
                         </div>
@@ -208,7 +208,7 @@
                     
                     {{!-- Milieu rural --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Milieu rural</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Milieu rural</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.mental.milieuRural.trained" {{checked system.mental.milieuRural.trained}}/>
                         </div>
@@ -219,7 +219,7 @@
                     
                     {{!-- Sciences --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Sciences</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Sciences</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.mental.sciences.trained" {{checked system.mental.sciences.trained}}/>
                         </div>
@@ -230,7 +230,7 @@
                     
                     {{!-- Traumatologie --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Traumatologie</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Traumatologie</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.mental.traumatologie.trained" {{checked system.mental.traumatologie.trained}}/>
                         </div>
@@ -241,7 +241,7 @@
                     
                     {{!-- Compétence personnalisée --}}
                     <div class="competence-item custom-competence">
-                        <div class="nom-competence">
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">
                             <input type="text" name="system.mental.custom.name" value="{{system.mental.custom.name}}" placeholder="Autre compétence"/>
                         </div>
                         <div class="formation-competence">
@@ -270,16 +270,16 @@
                         {{#each system.specialisations as |specialisation id|}}
                             {{#if (eq specialisation.category "mental")}}
                             <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <div class="specialisation-name">{{specialisation.name}}</div>
+                                <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
                                 <div class="specialisation-value">
                                     <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
                                 </div>
-                                <a class="specialisation-delete"><i class="fas fa-trash"></i></a>
+                                <a class="specialisation-delete" data-action="deleteSpecialisation"><i class="fas fa-trash"></i></a>
                             </div>
                             {{/if}}
                         {{/each}}
                         <div class="specialisation-controls">
-                            <button type="button" class="add-specialisation" data-category="mental">
+                            <button type="button" class="add-specialisation" data-action="addSpecialisation" data-category="mental">
                                 <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Specialisations.Add"}}
                             </button>
                         </div>
@@ -295,7 +295,7 @@
                 <div class="liste-competences">
                     {{!-- Argutie --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Argutie</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Argutie</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.social.argutie.trained" {{checked system.social.argutie.trained}}/>
                         </div>
@@ -306,7 +306,7 @@
                     
                     {{!-- Créativité --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Créativité</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Créativité</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.social.creativite.trained" {{checked system.social.creativite.trained}}/>
                         </div>
@@ -317,7 +317,7 @@
                     
                     {{!-- Faconde --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Faconde</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Faconde</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.social.faconde.trained" {{checked system.social.faconde.trained}}/>
                         </div>
@@ -328,7 +328,7 @@
                     
                     {{!-- Maraude --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Maraude</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Maraude</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.social.maraude.trained" {{checked system.social.maraude.trained}}/>
                         </div>
@@ -339,7 +339,7 @@
                     
                     {{!-- Représentation --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Représentation</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Représentation</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.social.representation.trained" {{checked system.social.representation.trained}}/>
                         </div>
@@ -366,16 +366,16 @@
                         {{#each system.specialisations as |specialisation id|}}
                             {{#if (eq specialisation.category "social")}}
                             <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <div class="specialisation-name">{{specialisation.name}}</div>
+                                <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
                                 <div class="specialisation-value">
                                     <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
                                 </div>
-                                <a class="specialisation-delete"><i class="fas fa-trash"></i></a>
+                                <a class="specialisation-delete" data-action="deleteSpecialisation"><i class="fas fa-trash"></i></a>
                             </div>
                             {{/if}}
                         {{/each}}
                         <div class="specialisation-controls">
-                            <button type="button" class="add-specialisation" data-category="social">
+                            <button type="button" class="add-specialisation" data-action="addSpecialisation" data-category="social">
                                 <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Specialisations.Add"}}
                             </button>
                         </div>
@@ -391,7 +391,7 @@
                 <div class="liste-competences">
                     {{!-- Rituel --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Rituel</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Rituel</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.occulte.rituel.trained" {{checked system.occulte.rituel.trained}}/>
                         </div>
@@ -402,7 +402,7 @@
                     
                     {{!-- Mystère --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Mystère</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Mystère</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.occulte.mystere.trained" {{checked system.occulte.mystere.trained}}/>
                         </div>
@@ -413,7 +413,7 @@
                     
                     {{!-- Artefact --}}
                     <div class="element-competence">
-                        <div class="nom-competence">Artefact</div>
+                        <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Artefact</div>
                         <div class="formation-competence">
                             <input type="checkbox" name="system.occulte.artefact.trained" {{checked system.occulte.artefact.trained}}/>
                         </div>
@@ -440,16 +440,16 @@
                         {{#each system.specialisations as |specialisation id|}}
                             {{#if (eq specialisation.category "occulte")}}
                             <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <div class="specialisation-name">{{specialisation.name}}</div>
+                                <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
                                 <div class="specialisation-value">
                                     <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
                                 </div>
-                                <a class="specialisation-delete"><i class="fas fa-trash"></i></a>
+                                <a class="specialisation-delete" data-action="deleteSpecialisation"><i class="fas fa-trash"></i></a>
                             </div>
                             {{/if}}
                         {{/each}}
                         <div class="specialisation-controls">
-                            <button type="button" class="add-specialisation" data-category="occulte">
+                            <button type="button" class="add-specialisation" data-action="addSpecialisation" data-category="occulte">
                                 <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Specialisations.Add"}}
                             </button>
                         </div>

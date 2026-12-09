@@ -9,7 +9,12 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
     /** @override */
     static DEFAULT_OPTIONS = {
         classes: ["engrenages", "sheet", "actor", "npc"],
-        position: { width: 600, height: 600 }
+        position: { width: 600, height: 600 },
+        actions: {
+            rollCompetence: EngrenagesNpcSheet.#onRollCompetence,
+            addAbility: EngrenagesNpcSheet.#onAddAbility,
+            deleteAbility: EngrenagesNpcSheet.#onDeleteAbility
+        }
     };
 
     /** @override */
@@ -39,102 +44,46 @@ export class EngrenagesNpcSheet extends BaseActorSheet {
         }
     }
 
-    /** @override */
-    async _onRender(context, options) {
-        await super._onRender(context, options);
-
-        // Tout ce qui suit nécessite que la feuille soit modifiable
-        if (!this.isEditable) return;
-
-        const lier = (selecteur, type, gestionnaire) => {
-            this.element.querySelectorAll(selecteur).forEach(el => el.addEventListener(type, gestionnaire.bind(this)));
-        };
-
-        lier('.competence-value input', 'click', this._onRollCompetence);
-        lier('.add-ability', 'click', this._onAddAbility);
-        lier('.ability-delete', 'click', this._onDeleteAbility);
-    }
-
     /**
-     * Gère le lancer de dés pour une compétence
-     * @param {Event} event - L'événement de clic
-     * @private
+     * Lance les dés pour la catégorie de la ligne.
+     * @this {EngrenagesNpcSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
      */
-    async _onRollCompetence(event) {
-        event.preventDefault();
-        const element = event.currentTarget;
-        const dataset = element.dataset;
-        
-        // Récupération du nom de la compétence à partir du nom du champ
-        const inputName = element.getAttribute('name');
-        if (!inputName) return;
-        
-        // Format attendu: system.category.value
-        const parts = inputName.split('.');
-        if (parts.length < 3) return;
-        
-        const category = parts[1]; // physique, mental, social
-        
-        // Récupération de la valeur
-        const value = parseInt(this.actor.system[category].value) || 0;
-        
-        // Préparation des données pour le lancer
-        const label = CONFIG.engrenages.config.fields[category] || category;
-        
-        // Lancer de dés
+    static async #onRollCompetence(event, target) {
+        const category = target.dataset.category;
+        if (!category) return;
+
         await EngrenagesRoll.rollCompetence(this.actor, {
             category,
-            label,
-            value
+            label: CONFIG.engrenages.config.fields?.[category] || category,
+            value: parseInt(this.actor.system[category]?.value) || 0
         });
     }
 
     /**
-     * Ajoute une nouvelle capacité au PNJ
-     * @param {Event} event - L'événement de clic
-     * @private
+     * Ajoute une capacité au PNJ.
+     * @this {EngrenagesNpcSheet}
      */
-    async _onAddAbility(event) {
-        event.preventDefault();
-        
-        // Création d'un ID unique pour la nouvelle capacité
-        const id = foundry.utils.randomID(16);
-        
-        // Préparation des données de mise à jour
-        const updateData = {};
-        updateData[`system.abilities.${id}`] = {
-            name: "Nouvelle capacité",
-            description: ""
-        };
-        
-        // Mise à jour de l'acteur
-        await this.actor.update(updateData);
+    static async #onAddAbility() {
+        await this.actor.update({
+            [`system.abilities.${foundry.utils.randomID(16)}`]: { name: "Nouvelle capacité", description: "" }
+        });
     }
 
     /**
-     * Supprime une capacité du PNJ
-     * @param {Event} event - L'événement de clic
-     * @private
+     * Supprime la capacité de la ligne, après confirmation.
+     * @this {EngrenagesNpcSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
      */
-    async _onDeleteAbility(event) {
-        event.preventDefault();
-        
-        // Récupération de l'ID de la capacité à supprimer
-        const abilityItem = event.currentTarget.closest(".ability-item");
-        const abilityId = abilityItem.dataset.abilityId;
-        
-        if (!abilityId) return;
-        
-        // Confirmation de la suppression
-        const confirmDelete = await this._confirm("Supprimer la capacité", 'Êtes-vous sûr de vouloir supprimer cette capacité ?');
-        
-        if (!confirmDelete) return;
-        
-        // Préparation des données de mise à jour
-        const updateData = {};
-        updateData[`system.abilities.${abilityId}`] = _del;
-        
-        // Mise à jour de l'acteur
-        await this.actor.update(updateData);
+    static async #onDeleteAbility(event, target) {
+        const id = target.closest(".ability-item")?.dataset.abilityId;
+        if (!id) return;
+
+        const confirme = await this._confirm("Supprimer la capacité", "Êtes-vous sûr de vouloir supprimer cette capacité ?");
+        if (!confirme) return;
+
+        await this.actor.update({ [`system.abilities.${id}`]: _del });
     }
 }
