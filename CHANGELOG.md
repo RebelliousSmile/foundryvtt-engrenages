@@ -8,6 +8,7 @@
 - Fiche personnage : la première arme et la première armure de l'onglet Équipement sont rappelées dans l'en-tête, visibles depuis tous les onglets.
 - Compétences : chaque catégorie affiche sa jauge à gauche et un bouton « + » à droite, qui ajoute une compétence libre (nom et valeur modifiables, jet par le d6, spécialisations rattachées, suppression avec confirmation), comme en v12. L'ancienne compétence libre unique du mental reste visible tant qu'elle est remplie.
 - Fiche personnage : les étiquettes de l'en-tête ont une largeur fixe par colonne, pour que les champs (Nom, Univers de jeu, Arme ; Joueur, Partie, Armure) commencent au même endroit.
+- Onglet Traits : plus d'espace entre le titre de la liste et le premier trait ; l'info-bulle des étoiles indique la valeur du trait.
 - Fiche personnage : la ligne « Règles optionnelles » quitte l'en-tête pour un cinquième onglet « Informations », qui liste les règles activées avec leur description.
 - Fenêtres du système (fiches, fenêtre de jet) : la barre de titre reprend le fond du thème et un titre clair, au lieu d'un gris translucide où le titre se lisait mal.
 

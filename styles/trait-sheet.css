@@ -42,7 +42,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
+    padding-bottom: 4px;
     border-bottom: 1px solid var(--engrenages-tertiary);
 }
 
