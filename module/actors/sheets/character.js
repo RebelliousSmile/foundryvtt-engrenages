@@ -106,7 +106,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         if (!competence) return;
         
         // Préparation des données pour le lancer
-        const etiquette = CONFIG.engrenages.config[`competences${categorie.charAt(0).toUpperCase() + categorie.slice(1)}s`][nomCompetence] || nomCompetence;
+        const etiquette = CONFIG.engrenages.config[`competences${categorie.charAt(0).toUpperCase() + categorie.slice(1)}s`]?.[nomCompetence] || nomCompetence;
         
         // Détermination du bonus basé sur la formation
         const formationBonus = competence.trained ? 2 : 0;

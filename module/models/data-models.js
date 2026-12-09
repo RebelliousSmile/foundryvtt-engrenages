@@ -168,7 +168,8 @@ function defineCompetencesSchema() {
     }
     
     // Utiliser la configuration ou les valeurs par défaut
-    const config = skillsConfig || defaultConfig;
+    // Un réglage d'une ancienne forme (sans « fields ») est ignoré au profit des valeurs par défaut
+    const config = skillsConfig?.fields ? skillsConfig : defaultConfig;
     
     // Parcourir les champs de compétences
     Object.entries(config.fields || {}).forEach(([fieldName, fieldConfig]) => {

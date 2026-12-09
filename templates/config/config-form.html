@@ -55,7 +55,8 @@
                 <p class="note">Note: Les modifications ne seront appliquées qu'après avoir cliqué sur "Enregistrer".</p>
                 
                 <div class="toml-editor">
-                    <code-mirror name="configToml" value="{{configToml}}" style="height: 500px;"></code-mirror>
+                    {{!-- Le contenu de <code-mirror> est son texte (l'attribut value n'est pas lu) --}}
+                    <code-mirror name="configToml" language="plain" style="height: 500px;">{{configToml}}</code-mirror>
                 </div>
             </div>
         </div>

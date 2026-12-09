@@ -111,7 +111,9 @@ Hooks.once("init", async function() {
         vehicle: "TYPES.Actor.vehicle",
         organization: "TYPES.Actor.organization"
     };
+    // Configuration du système : lue par les fiches (« config » du contexte) et le gestionnaire de traits
     CONFIG.engrenages = CONFIG.engrenages || {};
+    CONFIG.engrenages.config = EngrenagesConfig;
     
     // Enregistrement des feuilles (ApplicationV2) : les fiches cœur v14 sont retirées
     foundry.documents.collections.Actors.unregisterSheet("core", foundry.applications.sheets.ActorSheetV2);

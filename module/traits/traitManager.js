@@ -3,6 +3,8 @@
  * Permet d'appliquer les bonus et malus des traits lors des jets de dés
  */
 
+import { EngrenagesRoll } from "../dice/roll.js";
+
 export class TraitManager {
     /**
      * Initialise le gestionnaire de traits
@@ -116,7 +118,7 @@ export class TraitManager {
                         
                         // Préparer les données pour le jet
                         const competenceData = actor.system[category][competence];
-                        const label = CONFIG.engrenages.config[`competences${category.charAt(0).toUpperCase() + category.slice(1)}s`][competence] || competence;
+                        const label = CONFIG.engrenages.config[`competences${category.charAt(0).toUpperCase() + category.slice(1)}s`]?.[competence] || competence;
                         
                         // Détermination du bonus basé sur la formation
                         const formationBonus = competenceData.trained ? 2 : 0;

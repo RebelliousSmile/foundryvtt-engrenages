@@ -8,6 +8,12 @@
 - Dialogues en DialogV2, helper `engSelected` en remplacement de `{{#select}}`
 - Modèles de données alignés (jauges sur `system.gauges`), `CONFIG.<Document>.dataModels`
 - Contrôle `tests/validate-v14-api.js` en échec strict
+- Correctifs révélés par le test d'exécution sur Foundry 14.371 :
+  - analyseur TOML (`module/lib/toml.js`) tronqué, qui échouait toujours : remplacé par smol-toml 1.9.1 (BSD-3-Clause), donc la configuration par défaut se charge enfin
+  - réglage `skills.config` écrit dans une forme que le schéma d'acteur ne lisait pas (aucune compétence sur les acteurs) ; écriture réservée au MJ et seulement si elle change
+  - `CONFIG.engrenages.config` n'était jamais renseigné (libellés de compétences, dialogue de trait)
+  - import manquant de `EngrenagesRoll` dans `traitManager.js` (le jet depuis un trait échouait sans message)
+  - contenu de l'éditeur TOML passé comme texte de `<code-mirror>` (l'attribut `value` n'était pas lu)
 
 
 ## v1.3.0
