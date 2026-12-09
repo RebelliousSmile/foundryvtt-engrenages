@@ -217,3 +217,18 @@
     resize: vertical;
     box-sizing: border-box;
 }
+
+/* Fiche de trait : une seule page, zones de texte compactes */
+.engrenages.sheet.item.trait .form-group {
+    margin-bottom: 6px;
+}
+
+.engrenages.sheet.item.trait textarea {
+    min-height: 0;
+}
+
+.engrenages.sheet.item.trait .trait-exemples {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+}

@@ -17,60 +17,39 @@
         </div>
     </header>
 
-    {{!-- Sheet Tab Navigation --}}
-    <nav class="sheet-tabs tabs" data-group="primary">
-        <a class="item {{tabs.description.cssClass}}" data-action="tab" data-group="primary" data-tab="description">{{localize "ENGRENAGES.Description"}}</a>
-        <a class="item {{tabs.effects.cssClass}}" data-action="tab" data-group="primary" data-tab="effects">{{localize "ENGRENAGES.Effects"}}</a>
-    </nav>
-
-    {{!-- Sheet Body --}}
-    <section class="sheet-body">
-        {{!-- Description Tab --}}
-        <div class="tab {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
-            <div class="trait-description">
-                <div class="form-group">
-                    <label>{{localize "ENGRENAGES.Description"}}</label>
-                    <textarea name="system.description">{{system.description}}</textarea>
-                </div>
+    {{!-- Une seule page : pas d'onglets --}}
+    <section class="sheet-body trait-body">
+        <div class="form-group">
+            <label>{{localize "ENGRENAGES.Trait.Value"}}</label>
+            <select name="system.value">
+                <option value="1" {{engSelected system.value "1"}}>1 - {{localize "ENGRENAGES.Trait.ValueMinor"}}</option>
+                <option value="2" {{engSelected system.value "2"}}>2 - {{localize "ENGRENAGES.Trait.ValueModerate"}}</option>
+                <option value="3" {{engSelected system.value "3"}}>3 - {{localize "ENGRENAGES.Trait.ValueMajor"}}</option>
+            </select>
+            <p class="notes">{{localize "ENGRENAGES.Trait.ValueHint"}}</p>
+        </div>
+        <div class="form-group">
+            <label>{{localize "ENGRENAGES.Description"}}</label>
+            <textarea name="system.description" rows="3">{{system.description}}</textarea>
+        </div>
+        <div class="form-group">
+            <label>{{localize "ENGRENAGES.Trait.Effect"}}</label>
+            <textarea name="system.effect" rows="2">{{system.effect}}</textarea>
+            <p class="notes">{{localize "ENGRENAGES.Trait.EffectHint"}}</p>
+        </div>
+        <div class="trait-exemples">
+            <div class="form-group">
+                <label>{{localize "ENGRENAGES.Trait.BonusExamples"}}</label>
+                <textarea name="system.bonusExamples" rows="2">{{system.bonusExamples}}</textarea>
+            </div>
+            <div class="form-group">
+                <label>{{localize "ENGRENAGES.Trait.MalusExamples"}}</label>
+                <textarea name="system.malusExamples" rows="2">{{system.malusExamples}}</textarea>
             </div>
         </div>
-
-        {{!-- Effects Tab --}}
-        <div class="tab {{tabs.effects.cssClass}}" data-group="primary" data-tab="effects">
-            <div class="trait-effects">
-                <div class="form-group">
-                    <label>{{localize "ENGRENAGES.Trait.Value"}}</label>
-                    <div class="trait-value-selector">
-                        <select name="system.value">
-                            
-                            <option value="1" {{engSelected system.value "1"}}>1 - {{localize "ENGRENAGES.Trait.ValueMinor"}}</option>
-                            <option value="2" {{engSelected system.value "2"}}>2 - {{localize "ENGRENAGES.Trait.ValueModerate"}}</option>
-                            <option value="3" {{engSelected system.value "3"}}>3 - {{localize "ENGRENAGES.Trait.ValueMajor"}}</option>
-                            
-                        </select>
-                    </div>
-                    <p class="notes">{{localize "ENGRENAGES.Trait.ValueHint"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "ENGRENAGES.Trait.Effect"}}</label>
-                    <textarea name="system.effect">{{system.effect}}</textarea>
-                    <p class="notes">{{localize "ENGRENAGES.Trait.EffectHint"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "ENGRENAGES.Trait.BonusExamples"}}</label>
-                    <textarea name="system.bonusExamples">{{system.bonusExamples}}</textarea>
-                    <p class="notes">{{localize "ENGRENAGES.Trait.BonusExamplesHint"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "ENGRENAGES.Trait.MalusExamples"}}</label>
-                    <textarea name="system.malusExamples">{{system.malusExamples}}</textarea>
-                    <p class="notes">{{localize "ENGRENAGES.Trait.MalusExamplesHint"}}</p>
-                </div>
-                <div class="form-group">
-                    <label>{{localize "ENGRENAGES.Trait.Notes"}}</label>
-                    <textarea name="system.notes">{{system.notes}}</textarea>
-                </div>
-            </div>
+        <div class="form-group">
+            <label>{{localize "ENGRENAGES.Trait.Notes"}}</label>
+            <textarea name="system.notes" rows="2">{{system.notes}}</textarea>
         </div>
     </section>
 </section>
