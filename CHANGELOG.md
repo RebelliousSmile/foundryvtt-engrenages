@@ -9,6 +9,7 @@
 - Modèles de données alignés (jauges sur `system.gauges`), `CONFIG.<Document>.dataModels`
 - Contrôle `tests/validate-v14-api.js` en échec strict
 - Image de la tuile du système : `assets/engrenages-logo.png` (le manifeste pointait vers un fichier inexistant)
+- Référence à `LICENSE.txt` retirée du manifeste (le fichier n'existe pas)
 - Correctifs révélés par le test d'exécution sur Foundry 14.371 :
   - analyseur TOML (`module/lib/toml.js`) tronqué, qui échouait toujours : remplacé par smol-toml 1.9.1 (BSD-3-Clause), donc la configuration par défaut se charge enfin
   - réglage `skills.config` écrit dans une forme que le schéma d'acteur ne lisait pas (aucune compétence sur les acteurs) ; écriture réservée au MJ et seulement si elle change
