@@ -75,8 +75,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    padding-bottom: 1px;
-    border-bottom: 1px solid #000;
 }
 
 .engrenages .regles-optionnelles.vide {
