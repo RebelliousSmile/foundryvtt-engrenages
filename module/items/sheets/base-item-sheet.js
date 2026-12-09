@@ -23,6 +23,9 @@ export class BaseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         return Object.assign(context, {
             item: this.item,
             owner: this.item.isOwner,
+            enrichedNotes: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                this.item.system.notes ?? "", { secrets: this.item.isOwner, relativeTo: this.item }
+            ),
             enrichedDescription: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
                 this.item.system.description ?? "", { secrets: this.item.isOwner, relativeTo: this.item }
             ),

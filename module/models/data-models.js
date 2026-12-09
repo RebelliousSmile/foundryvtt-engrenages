@@ -62,7 +62,7 @@ export class BaseActorDataModel extends foundry.abstract.TypeDataModel {
                 blank: true,
                 initial: ""
             }),
-            notes: new fields.StringField({
+            notes: new fields.HTMLField({
                 required: false,
                 blank: true,
                 initial: ""
@@ -333,7 +333,7 @@ export class NpcDataModel extends BaseActorDataModel {
                 name: new fields.StringField({ initial: "" }),
                 description: new fields.StringField({ initial: "" })
             })),
-            gmNotes: new fields.StringField({ initial: "" })
+            gmNotes: new fields.HTMLField({ initial: "" })
         };
     }
 
@@ -451,7 +451,7 @@ export class BaseItemDataModel extends foundry.abstract.TypeDataModel {
                 blank: true,
                 initial: ""
             }),
-            notes: new fields.StringField({
+            notes: new fields.HTMLField({
                 required: false,
                 blank: true,
                 initial: ""

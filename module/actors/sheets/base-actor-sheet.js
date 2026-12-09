@@ -27,6 +27,12 @@ export class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
             enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
                 this.actor.system.biography ?? "", { secrets: this.actor.isOwner, relativeTo: this.actor }
             ),
+            enrichedNotes: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                this.actor.system.notes ?? "", { secrets: this.actor.isOwner, relativeTo: this.actor }
+            ),
+            enrichedGmNotes: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                this.actor.system.gmNotes ?? "", { secrets: this.actor.isOwner, relativeTo: this.actor }
+            ),
             config: CONFIG.engrenages?.config,
             system: actorData.system,
             flags: actorData.flags,

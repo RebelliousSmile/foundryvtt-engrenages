@@ -182,7 +182,7 @@
         {{#if isGM}}
         <div class="gm-notes-section">
             <h2 class="section-title">{{localize "ENGRENAGES.Background.GmNotes"}}</h2>
-            <textarea class="notes-personnage" name="system.gmNotes" rows="4">{{system.gmNotes}}</textarea>
+            <prose-mirror name="system.gmNotes" value="{{system.gmNotes}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedGmNotes}}}</prose-mirror>
         </div>
         {{/if}}
 
@@ -191,7 +191,7 @@
             <h2 class="section-title">{{localize "ENGRENAGES.Background.Title"}}</h2>
             <prose-mirror name="system.biography" value="{{system.biography}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedBiography}}}</prose-mirror>
             <h2 class="section-title">{{localize "ENGRENAGES.Background.Notes"}}</h2>
-            <textarea class="notes-personnage" name="system.notes" rows="6" placeholder="{{localize "ENGRENAGES.Background.NotesPlaceholder"}}">{{system.notes}}</textarea>
+            <prose-mirror name="system.notes" value="{{system.notes}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedNotes}}}</prose-mirror>
         </div>
     </section>
 </section>

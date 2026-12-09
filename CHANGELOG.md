@@ -7,6 +7,7 @@
 - Fiche personnage : « Nom » et « Joueur » sur une seule ligne (le champ « Traits », redondant avec l'onglet du même nom, est remplacé par « Joueur » ; l'ancien texte n'est plus affiché).
 - Équipement : l'onglet liste désormais de vrais objets (Items `equipment`) reliés au personnage, avec ajout, ouverture de la fiche et suppression ; les anciens emplacements texte non vides s'affichent avec un bouton « Convertir en objets ».
 - Nouvel onglet « Background » (biographie en texte riche et notes) ; biographie et notes ajoutées aux fiches de PNJ, de véhicule et d'organisation ; faction, rôle, menace et notes du MJ ajoutés à la fiche de PNJ ; champ « Notes » ajouté aux fiches d'objet.
+- Notes (acteurs, objets, notes du MJ) : même éditeur de texte riche que le background, au lieu d'un simple champ texte.
 - Éditeurs de texte riche : remplacement de l'ancien éditeur, inopérant dans ApplicationV2, par l'élément `<prose-mirror>` (description des objets comprise).
 
 ## v2.0.5

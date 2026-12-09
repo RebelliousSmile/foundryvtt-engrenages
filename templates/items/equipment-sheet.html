@@ -20,7 +20,7 @@
             <prose-mirror name="system.description" value="{{system.description}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedDescription}}}</prose-mirror>
             <div class="form-group">
                 <label>{{localize "ENGRENAGES.Background.Notes"}}</label>
-                <textarea name="system.notes">{{system.notes}}</textarea>
+                <prose-mirror name="system.notes" value="{{system.notes}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedNotes}}}</prose-mirror>
             </div>
         </div>
 
