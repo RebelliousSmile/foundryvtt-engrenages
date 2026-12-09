@@ -14,6 +14,7 @@
 - Fiche de PNJ : trois onglets (Compétences, Traits, Background) pour que tout reste visible, fenêtre élargie, jauge en badge `x/10` dans le titre de chaque catégorie (clic pour la modifier, comme sur le personnage), occulte en 4ᵉ colonne à droite (les trois autres colonnes reprennent la place quand l'option est désactivée), champs Faction et Rôle plus larges.
 - Fiche de PNJ : les « capacités » (nom et description, sans valeur) sont remplacées par des traits, comme sur le personnage (valeur de 1 à 3, étoiles, fiche de trait, bonus ou malus). Les capacités déjà saisies sont converties en traits de valeur 1 au premier lancement, puis effacées.
 - Fiche personnage : la ligne « Règles optionnelles » quitte l'en-tête pour un cinquième onglet « Informations », qui liste les règles activées avec leur description.
+- Fiche de trait : une seule page, sans onglets ; les zones de texte (description, effet, exemples de bonus et de malus, notes) sont compactes, avec les exemples de bonus et de malus côte à côte.
 - Fenêtres du système (fiches, fenêtre de jet) : la barre de titre reprend le fond du thème et un titre clair, au lieu d'un gris translucide où le titre se lisait mal.
 
 ## v2.0.6
