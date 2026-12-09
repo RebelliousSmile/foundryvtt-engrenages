@@ -121,6 +121,8 @@
       "Save": "Save"
     },
     "Optional": {
+      "ComingSoonTag": "(coming soon)",
+      "ComingSoon": "Not implemented yet: enabling it has no effect in play for now.",
       "Univers": {
         "Name": "Universe",
         "Description": "Choose the game universe"

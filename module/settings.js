@@ -6,6 +6,9 @@ import { EngrenagesConfig } from "./config.js";
 import { localize } from "./engrenages.js";
 import { FormConfigurationEngrenages } from "./applications/config-form.js";
 
+/** Règles optionnelles réellement appliquées par le système (les autres sont à implémenter petit à petit). */
+const REGLES_IMPLEMENTEES = new Set(["vehicles", "organizations"]);
+
 export class EngrenagesSettings {
     /**
      * Enregistre tous les paramètres du système
@@ -120,9 +123,11 @@ export class EngrenagesSettings {
      * @param {Object} module - Configuration du module
      */
     static registerOptionalModule(key, module) {
+        // Règles sans effet en jeu pour l'instant : signalées « à venir » dans les réglages
+        const aVenir = !REGLES_IMPLEMENTEES.has(key);
         game.settings.register("engrenages", `modules.${key}`, {
-            name: localize(module.name),
-            hint: localize(module.description),
+            name: aVenir ? `${localize(module.name)} ${localize("ENGRENAGES.Optional.ComingSoonTag")}` : localize(module.name),
+            hint: aVenir ? `${localize("ENGRENAGES.Optional.ComingSoon")} ${localize(module.description)}` : localize(module.description),
             scope: "world",
             config: true,
             type: Boolean,

@@ -17,6 +17,7 @@
 - Message de chat d'un jet : affiche enfin le libellé de la compétence, la formule, le total et le niveau de résultat (critique, réussite, partielle, échec) ; le gabarit attendait d'autres variables que celles transmises.
 - Fiche personnage : troisième ligne « Règles optionnelles » sous « Univers de jeu », qui liste les règles optionnelles activées dans les réglages du monde.
 - Compétences : le nom n'est plus cliquable ; un picto de dé (d6) placé après la valeur lance le jet, ce qui est plus intuitif. Le jet de la compétence personnalisée fonctionne de nouveau et le message de chat reprend le nom saisi ; les libellés de compétences sont localisés dans le message.
+- Règles optionnelles : celles qui ne sont pas encore implémentées (toutes sauf « véhicules » et « organisations ») sont signalées « à venir » dans les réglages ; elles s'ajouteront petit à petit.
 
 ## v2.0.5
 

@@ -144,6 +144,8 @@
       "Save": "Enregistrer"
     },
     "Optional": {
+      "ComingSoonTag": "(à venir)",
+      "ComingSoon": "Pas encore implémentée : l'activer n'a pas d'effet en jeu pour l'instant.",
       "Univers": {
         "Name": "Univers",
         "Description": "Choisissez l'univers de jeu"
