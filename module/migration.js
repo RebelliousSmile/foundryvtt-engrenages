@@ -89,7 +89,7 @@ export class EngrenajesMigration {
                 }
             }));
             await actor.createEmbeddedDocuments("Item", traits);
-            await actor.update(Object.fromEntries(capacites.map(([id]) => [`system.abilities.-=${id}`, null])));
+            await actor.update(Object.fromEntries(capacites.map(([id]) => [`system.abilities.${id}`, new foundry.data.operators.ForcedDeletion()])));
             console.log(`Engrenages | Capacités converties en traits : ${actor.name}`);
         }
     }
