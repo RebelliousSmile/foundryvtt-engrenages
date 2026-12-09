@@ -222,7 +222,7 @@ export const EngrenagesConfig = {
             id: "confrontations",
             name: "ENGRENAGES.Optional.Confrontations.Name",
             description: "ENGRENAGES.Optional.Confrontations.Description",
-            default: true
+            default: false
         },
         initiative: {
             id: "initiative",

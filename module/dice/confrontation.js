@@ -7,13 +7,24 @@
 const NB_DES = 4;
 
 export class EngrenagesConfrontation {
-    /** @returns {boolean} La règle de Confrontation est-elle active dans ce monde ? */
-    static get actif() {
+    /** Lit une règle optionnelle du monde. */
+    static #regle(cle) {
         try {
-            return game.settings.get("engrenages", "modules.confrontations") === true;
+            return game.settings.get("engrenages", `modules.${cle}`) === true;
         } catch (e) {
             return false;
         }
+    }
+
+    /**
+     * Le jet d'une compétence de cette catégorie passe-t-il par la Confrontation ?
+     * Oui si la règle « Confrontations » est active ; les compétences occultes y passent
+     * aussi avec la règle « Magie et sciences occultes ».
+     * @param {string} categorie - Catégorie de la compétence (physique, mental, social, occulte)
+     * @returns {boolean}
+     */
+    static concerne(categorie) {
+        return this.#regle("confrontations") || (categorie === "occulte" && this.#regle("occultSciences"));
     }
 
     /**

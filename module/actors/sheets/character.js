@@ -180,7 +180,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             flavor: details.length ? `${game.i18n.localize("ENGRENAGES.Trait.RollTitle")} : ${details.join(", ")}` : undefined
         };
         // Confrontation (4d6 répartis entre Accomplissement et Préservation) ou jet simple
-        if (EngrenagesConfrontation.actif) await EngrenagesConfrontation.lancer(this.actor, jet);
+        if (EngrenagesConfrontation.concerne(categorie)) await EngrenagesConfrontation.lancer(this.actor, jet);
         else await EngrenagesRoll.rollCompetence(this.actor, jet);
     }
 
