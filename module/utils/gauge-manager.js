@@ -9,10 +9,10 @@ export class GaugeManager {
    * @type {Object}
    */
   static TYPES_JAUGE = {
-    physical: "physical",
+    physical: "physique",
     social: "social",
     mental: "mental",
-    occult: "occult"
+    occult: "occulte"
   };
   
   /**
@@ -96,14 +96,14 @@ export class GaugeManager {
    * @param {Actor} actor - L'acteur à qui appliquer la récupération
    */
   static applyDailyRecovery(actor) {
-    if (!actor.system.resources) return;
+    if (!actor.system.gauges) return;
     
     const updates = {};
     let hasUpdates = false;
     
     // Parcours toutes les jauges
     Object.values(this.TYPES_JAUGE).forEach(gaugeType => {
-      const gauge = actor.system.resources[gaugeType];
+      const gauge = actor.system.gauges[gaugeType];
       if (!gauge) return;
       
       // Calcul de la nouvelle valeur (max 3 points, sans dépasser le maximum)
@@ -111,7 +111,7 @@ export class GaugeManager {
       
       // Si la valeur a changé, on l'ajoute aux mises à jour
       if (newValue !== gauge.value) {
-        updates[`system.resources.${gaugeType}.value`] = newValue;
+        updates[`system.gauges.${gaugeType}.value`] = newValue;
         hasUpdates = true;
       }
     });
@@ -131,9 +131,9 @@ export class GaugeManager {
    * @returns {Promise} Une promesse résolue après l'application de l'impact
    */
   static async applyImpact(actor, gaugeType, value, options = {}) {
-    if (!actor.system.resources) return null;
+    if (!actor.system.gauges) return null;
     
-    const gauge = actor.system.resources[gaugeType];
+    const gauge = actor.system.gauges[gaugeType];
     if (!gauge) return null;
     
     // Calcul de la nouvelle valeur
@@ -145,7 +145,7 @@ export class GaugeManager {
     
     // Mise à jour de la jauge
     await actor.update({
-      [`system.resources.${gaugeType}.value`]: newValue
+      [`system.gauges.${gaugeType}.value`]: newValue
     });
     
     // Vérification des séquelles si c'est un impact négatif et que la jauge est en dessous de 5
@@ -302,13 +302,13 @@ export class GaugeManager {
    */
   static _applyGaugeMalus(rollData) {
     const actor = rollData.actor;
-    if (!actor || !actor.system.resources) return;
+    if (!actor || !actor.system.gauges) return;
     
     let highestMalus = 0;
     
     // Parcours toutes les jauges pour trouver le malus le plus élevé
     Object.values(this.TYPES_JAUGE).forEach(gaugeType => {
-      const gauge = actor.system.resources[gaugeType];
+      const gauge = actor.system.gauges[gaugeType];
       if (!gauge) return;
       
       let malusValue = 0;

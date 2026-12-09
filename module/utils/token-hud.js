@@ -61,7 +61,7 @@ export class EngrenagesTokenHUD {
    * @private
    */
   static _buildGauge(actor, key, icon) {
-    const resource = actor.system.resources?.[key] ?? { value: 10, max: 10 };
+    const resource = actor.system.gauges?.[GaugeManager.TYPES_JAUGE[key]] ?? { value: 10, max: 10 };
     const value = Number(resource.value) || 0;
     const max = Number(resource.max) || 10;
     const percentage = Math.max(0, Math.min(100, (value / max) * 100));
@@ -135,7 +135,7 @@ export class EngrenagesTokenHUD {
    * @private
    */
   static async _onGaugeClick(actor, resourceKey) {
-    const resource = actor.system.resources[resourceKey];
+    const resource = actor.system.gauges[resourceKey];
 
     // Création du dialogue pour modifier la valeur
     const content = `
@@ -199,8 +199,8 @@ export class EngrenagesTokenHUD {
             const max = Math.max(1, parseInt(form.elements.max.value));
 
             actor.update({
-              [`system.resources.${resourceKey}.value`]: value,
-              [`system.resources.${resourceKey}.max`]: max
+              [`system.gauges.${resourceKey}.value`]: value,
+              [`system.gauges.${resourceKey}.max`]: max
             });
           }
         },
@@ -236,10 +236,10 @@ export class EngrenagesTokenHUD {
    */
   static _getResourceName(resourceKey) {
     const noms = {
-      physical: "Physique",
+      physique: "Physique",
       social: "Social",
       mental: "Mental",
-      occult: "Occulte"
+      occulte: "Occulte"
     };
     
     return noms[resourceKey] || resourceKey;

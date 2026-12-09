@@ -20,10 +20,19 @@
     }
   ],
   "version": "2.0.0",
-  "compatibility": { "minimum": "14", "verified": "14.371" },
-  "esmodules": ["module/engrenages.js"],
-  "scripts": ["module/lib/toml.js"],
-  "styles": ["styles/engrenages.css"],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "esmodules": [
+    "module/engrenages.js"
+  ],
+  "scripts": [
+    "module/lib/toml.js"
+  ],
+  "styles": [
+    "styles/engrenages.css"
+  ],
   "languages": [
     {
       "lang": "en",
@@ -48,6 +57,52 @@
     "type": 1,
     "diagonals": 0
   },
-  "primaryTokenAttribute": "resources.health.value",
-  "secondaryTokenAttribute": "resources.energy.value"
+  "primaryTokenAttribute": "gauges.physique",
+  "secondaryTokenAttribute": "gauges.mental",
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "vehicle": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "organization": {
+        "htmlFields": [
+          "biography"
+        ]
+      }
+    },
+    "Item": {
+      "skill": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "equipment": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gauge": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  }
 }

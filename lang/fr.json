@@ -4,13 +4,13 @@
       "character": "Personnage",
       "npc": "PNJ",
       "vehicle": "Véhicule",
-      "organization": "Organisation",
-      "group": "Groupe"
+      "organization": "Organisation"
     },
     "Item": {
       "equipment": "Équipement",
       "skill": "Compétence",
-      "trait": "Trait"
+      "trait": "Trait",
+      "gauge": "Jauge"
     }
   },
   "ENGRENAGES": {

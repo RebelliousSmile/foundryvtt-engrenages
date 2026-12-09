@@ -8,8 +8,8 @@ import { EngrenagesConfig } from "./config.js";
 import { EngrenagesSettings } from "./settings.js";
 import { EngrenajesMigration } from "./migration.js";
 // Import des modèles de données modernes
-import { CharacterDataModel, NpcDataModel, VehicleDataModel, OrganizationDataModel, GroupDataModel } from "./models/data-models.js";
-import { EquipmentDataModel, SkillDataModel, TraitDataModel } from "./models/data-models.js";
+import { CharacterDataModel, NpcDataModel, VehicleDataModel, OrganizationDataModel } from "./models/data-models.js";
+import { EquipmentDataModel, SkillDataModel, TraitDataModel, GaugeDataModel } from "./models/data-models.js";
 // Import du gestionnaire de configuration TOML
 import { ConfigurationEngrenages } from "./config/config-manager.js";
 // Import du gestionnaire de modules
@@ -50,19 +50,19 @@ export function localize(key) {
 function registerDataModels() {
     try {
         // Enregistrement des modèles de données d'acteurs
-        CONFIG.Actor.systemDataModels = {
+        CONFIG.Actor.dataModels = {
             character: CharacterDataModel,
             npc: NpcDataModel,
             vehicle: VehicleDataModel,
-            organization: OrganizationDataModel,
-            group: GroupDataModel
+            organization: OrganizationDataModel
         };
         
         // Enregistrement des modèles de données d'objets
-        CONFIG.Item.systemDataModels = {
+        CONFIG.Item.dataModels = {
             equipment: EquipmentDataModel,
             skill: SkillDataModel,
-            trait: TraitDataModel
+            trait: TraitDataModel,
+            gauge: GaugeDataModel
         };
         
         console.log("Engrenages: Modèles de données enregistrés avec succès");
@@ -78,6 +78,9 @@ function registerDataModels() {
 Hooks.once("init", async function() {
     console.log("Engrenages | Initialisation du système Engrenages");
     
+    // Paramètres d'abord : les modèles de données (véhicule, organisation) lisent les réglages des modules
+    EngrenagesSettings.registerSettings();
+
     // Enregistrement des modèles de données
     registerDataModels();
     
@@ -159,9 +162,6 @@ Hooks.once("init", async function() {
         types: ["equipment", "skill", "gauge"],
         makeDefault: true 
     });
-    
-    // Enregistrement des paramètres du système
-    EngrenagesSettings.registerSettings();
     
     // Préchargement des templates Handlebars
     preloadHandlebarsTemplates();

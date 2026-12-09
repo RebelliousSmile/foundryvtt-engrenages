@@ -14,8 +14,7 @@ engrenages/
 │   ├── settings.js             # Paramètres et options du système
 │   ├── migration.js            # Système de migration des données
 │   ├── models/                 # Modèles de données
-│   │   ├── actor-types.js      # Types d'acteurs
-│   │   └── item-types.js       # Types d'objets
+│   │   └── data-models.js      # Modèles de données (TypeDataModel)
 │   ├── actors/                 # Classes d'acteurs
 │   │   ├── actor.js            # Classe de base des acteurs
 │   │   └── sheets/            # Feuilles d'acteurs
@@ -71,7 +70,6 @@ engrenages/
 
 ### 2. Système de Modèles de Données
 
-- **models/actor-types.js** et **models/item-types.js** : Définition des structures de données
 - Utilisation des data models de Foundry V10+
 - Validation des données
 

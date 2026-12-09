@@ -259,7 +259,8 @@
     "Item": {
       "equipment": "Equipment",
       "skill": "Skill",
-      "trait": "Trait"
+      "trait": "Trait",
+      "gauge": "Gauge"
     }
   }
 }
