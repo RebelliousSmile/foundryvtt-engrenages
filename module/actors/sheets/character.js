@@ -13,7 +13,6 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         position: { width: 720, height: 680 },
         actions: {
             rollCompetence: EngrenagesCharacterSheet.#onRollCompetence,
-            selectCompetenceValue: EngrenagesCharacterSheet.#onSelectCompetenceValue,
             addSpecialisation: EngrenagesCharacterSheet.#onAddSpecialisation,
             deleteSpecialisation: EngrenagesCharacterSheet.#onDeleteSpecialisation,
             addTrait: EngrenagesCharacterSheet.#onAddTrait,
@@ -36,16 +35,6 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             tabs: [{ id: "competences" }, { id: "traits" }, { id: "equipement" }]
         }
     };
-
-    /** @override */
-    async _onRender(context, options) {
-        await super._onRender(context, options);
-
-        // Appliquer les couleurs de fond à partir des attributs data-color
-        this.element.querySelectorAll(".affichage-niveau-competence").forEach(element => {
-            if (element.dataset.color) element.style.backgroundColor = element.dataset.color;
-        });
-    }
 
     /**
      * Lance les dés pour une compétence.
@@ -75,22 +64,6 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             label: etiquette,
             value: total
         });
-    }
-
-    /**
-     * Choisit la valeur d'une compétence (choix pair/impair).
-     * @this {EngrenagesCharacterSheet}
-     * @param {PointerEvent} event - L'événement de clic
-     * @param {HTMLElement} target - L'élément portant le `data-action`
-     */
-    static async #onSelectCompetenceValue(event, target) {
-        const valeur = Number(target.dataset.value);
-        const champ = target.closest(".valeur-competence")?.querySelector('input[type="hidden"]');
-        const nom = champ?.getAttribute("name");
-        if (!nom || Number.isNaN(valeur)) return;
-
-        // La mise à jour redessine la fiche : l'affichage du niveau suit la donnée
-        await this.actor.update({ [nom]: valeur });
     }
 
     /**

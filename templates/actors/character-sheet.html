@@ -45,19 +45,8 @@
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.athletisme.trained" {{checked system.physique.athletisme.trained}}/>
                         </div>
-                        <div class="valeur-competence selecteur-niveau-competence">
-                            <div class="affichage-niveau-competence" data-color="{{obtenirCouleurNiveauCompetence system.physique.athletisme.value}}">
-                                <span class="nom-niveau-competence">{{obtenirNomNiveauCompetence system.physique.athletisme.value}}</span>
-                                <span class="description-niveau-competence">{{obtenirDescriptionNiveauCompetence system.physique.athletisme.value}}</span>
-                            </div>
-                            <div class="controles-valeur-competence">
-                                {{#each (obtenirPaireValeursNiveauCompetence system.physique.athletisme.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.athletisme.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
-                                        {{valeur}}
-                                    </div>
-                                {{/each}}
-                            </div>
-                            <input type="hidden" name="system.physique.athletisme.value" value="{{system.physique.athletisme.value}}" data-dtype="Number"/>
+                        <div class="competence-value">
+                            <input type="text" name="system.physique.athletisme.value" value="{{system.physique.athletisme.value}}" data-dtype="Number"/>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="athletisme"}}
@@ -68,19 +57,8 @@
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.conduite.trained" {{checked system.physique.conduite.trained}}/>
                         </div>
-                        <div class="valeur-competence selecteur-niveau-competence">
-                            <div class="affichage-niveau-competence" data-color="{{obtenirCouleurNiveauCompetence system.physique.conduite.value}}">
-                                <span class="nom-niveau-competence">{{obtenirNomNiveauCompetence system.physique.conduite.value}}</span>
-                                <span class="description-niveau-competence">{{obtenirDescriptionNiveauCompetence system.physique.conduite.value}}</span>
-                            </div>
-                            <div class="controles-valeur-competence">
-                                {{#each (obtenirPaireValeursNiveauCompetence system.physique.conduite.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.conduite.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
-                                        {{valeur}}
-                                    </div>
-                                {{/each}}
-                            </div>
-                            <input type="hidden" name="system.physique.conduite.value" value="{{system.physique.conduite.value}}" data-dtype="Number"/>
+                        <div class="competence-value">
+                            <input type="text" name="system.physique.conduite.value" value="{{system.physique.conduite.value}}" data-dtype="Number"/>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="conduite"}}
@@ -91,19 +69,8 @@
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.escrime.trained" {{checked system.physique.escrime.trained}}/>
                         </div>
-                        <div class="valeur-competence selecteur-niveau-competence">
-                            <div class="affichage-niveau-competence" data-color="{{obtenirCouleurNiveauCompetence system.physique.escrime.value}}">
-                                <span class="nom-niveau-competence">{{obtenirNomNiveauCompetence system.physique.escrime.value}}</span>
-                                <span class="description-niveau-competence">{{obtenirDescriptionNiveauCompetence system.physique.escrime.value}}</span>
-                            </div>
-                            <div class="controles-valeur-competence">
-                                {{#each (obtenirPaireValeursNiveauCompetence system.physique.escrime.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.escrime.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
-                                        {{valeur}}
-                                    </div>
-                                {{/each}}
-                            </div>
-                            <input type="hidden" name="system.physique.escrime.value" value="{{system.physique.escrime.value}}" data-dtype="Number"/>
+                        <div class="competence-value">
+                            <input type="text" name="system.physique.escrime.value" value="{{system.physique.escrime.value}}" data-dtype="Number"/>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="escrime"}}
@@ -114,19 +81,8 @@
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.pugilat.trained" {{checked system.physique.pugilat.trained}}/>
                         </div>
-                        <div class="valeur-competence selecteur-niveau-competence">
-                            <div class="affichage-niveau-competence" data-color="{{obtenirCouleurNiveauCompetence system.physique.pugilat.value}}">
-                                <span class="nom-niveau-competence">{{obtenirNomNiveauCompetence system.physique.pugilat.value}}</span>
-                                <span class="description-niveau-competence">{{obtenirDescriptionNiveauCompetence system.physique.pugilat.value}}</span>
-                            </div>
-                            <div class="controles-valeur-competence">
-                                {{#each (obtenirPaireValeursNiveauCompetence system.physique.pugilat.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.pugilat.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
-                                        {{valeur}}
-                                    </div>
-                                {{/each}}
-                            </div>
-                            <input type="hidden" name="system.physique.pugilat.value" value="{{system.physique.pugilat.value}}" data-dtype="Number"/>
+                        <div class="competence-value">
+                            <input type="text" name="system.physique.pugilat.value" value="{{system.physique.pugilat.value}}" data-dtype="Number"/>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="pugilat"}}
@@ -137,19 +93,8 @@
                         <div class="formation-competence">
                             <input type="checkbox" name="system.physique.tir.trained" {{checked system.physique.tir.trained}}/>
                         </div>
-                        <div class="valeur-competence selecteur-niveau-competence">
-                            <div class="affichage-niveau-competence" data-color="{{obtenirCouleurNiveauCompetence system.physique.tir.value}}">
-                                <span class="nom-niveau-competence">{{obtenirNomNiveauCompetence system.physique.tir.value}}</span>
-                                <span class="description-niveau-competence">{{obtenirDescriptionNiveauCompetence system.physique.tir.value}}</span>
-                            </div>
-                            <div class="controles-valeur-competence">
-                                {{#each (obtenirPaireValeursNiveauCompetence system.physique.tir.value) as |valeur index|}}
-                                    <div class="option-valeur-competence {{#if (eq ../system.physique.tir.value valeur)}}selected{{/if}}" data-action="selectCompetenceValue" data-value="{{valeur}}">
-                                        {{valeur}}
-                                    </div>
-                                {{/each}}
-                            </div>
-                            <input type="hidden" name="system.physique.tir.value" value="{{system.physique.tir.value}}" data-dtype="Number"/>
+                        <div class="competence-value">
+                            <input type="text" name="system.physique.tir.value" value="{{system.physique.tir.value}}" data-dtype="Number"/>
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="tir"}}
