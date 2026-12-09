@@ -3,7 +3,7 @@
 
 ## v2.0.5
 
-- Onglets des fiches : languettes translucides dont tout le contour est cliquable, le parchemin reste visible.
+- Onglets des fiches : onglets plats et translucides (toute la zone cliquable est teintée, soulignement sur l'onglet actif), sans lignes parasites au-dessus ni en dessous ; trait d'en-tête des fiches d'objet adouci.
 - Fiche de trait (et autres fiches d'objet) : nom non tronqué, champs lisibles (texte sombre sur fond clair), libellés au-dessus des champs, fenêtre plus grande.
 - Traductions : ajout des ~44 clés `ENGRENAGES.*` manquantes (titre « Traits », jets, notifications, réglages, inventaire…) en français et en anglais ; la clé `ENGRENAGES.Roll` devient `ENGRENAGES.Roll.Label`.
 
