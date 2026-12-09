@@ -1,6 +1,12 @@
 
 # Changelog
 
+## v2.0.5
+
+- Onglets des fiches : languettes translucides dont tout le contour est cliquable, le parchemin reste visible.
+- Fiche de trait (et autres fiches d'objet) : nom non tronqué, champs lisibles (texte sombre sur fond clair), libellés au-dessus des champs, fenêtre plus grande.
+- Traductions : ajout des ~44 clés `ENGRENAGES.*` manquantes (titre « Traits », jets, notifications, réglages, inventaire…) en français et en anglais ; la clé `ENGRENAGES.Roll` devient `ENGRENAGES.Roll.Label`.
+
 ## v2.0.4
 
 - Fiche personnage : le domaine Occulte, lorsqu'il est activé, forme une quatrième colonne (la fiche passe à 860 px de large) au lieu de passer sous les trois autres ; désactivé, la section n'est plus affichée.

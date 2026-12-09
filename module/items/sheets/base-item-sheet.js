@@ -9,7 +9,7 @@ export class BaseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
     /** @override */
     static DEFAULT_OPTIONS = {
         classes: ["engrenages", "sheet", "item"],
-        position: { width: 500, height: 450 },
+        position: { width: 540, height: 560 },
         window: { resizable: true },
         form: { submitOnChange: true },
         actions: {}

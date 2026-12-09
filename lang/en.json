@@ -97,7 +97,21 @@
       "UniversCustom": "Custom",
       "RulesLabel": "Optional rules",
       "RulesHint": "Enable or disable optional rules",
-      "RulesCombat": "Advanced combat"
+      "RulesCombat": "Advanced combat",
+      "BaseConfig": {
+        "Name": "Base configuration",
+        "Hint": "TOML configuration file used by the system"
+      },
+      "DefaultDiceFormula": {
+        "Name": "Default dice formula",
+        "Hint": "Formula used for skill rolls"
+      },
+      "SkillsConfig": {
+        "Name": "Skills configuration",
+        "Hint": "Fields and skills enabled in the world"
+      },
+      "Reset": "Reset",
+      "Save": "Save"
     },
     "Optional": {
       "Univers": {
@@ -211,7 +225,14 @@
     },
     "Notifications": {
       "ModuleEnabled": "Module {module} enabled",
-      "ModuleDisabled": "Module {module} disabled"
+      "ModuleDisabled": "Module {module} disabled",
+      "DamageApplied": "{target} takes {amount} damage",
+      "HealingApplied": "{target} recovers {amount} points",
+      "HealthCritical": "Critical health!",
+      "ItemBroken": "{item} is broken",
+      "ItemDamaged": "{item} is damaged",
+      "ItemUsed": "{item} used",
+      "LevelUp": "Level up!"
     },
     "Univers": {
       "Generique": "Generic",
@@ -268,7 +289,48 @@
     "SheetTrait": "Trait Sheet",
     "SheetEquipment": "Equipment Sheet",
     "SheetSkill": "Skill Sheet",
-    "SheetGauge": "Gauge Sheet"
+    "SheetGauge": "Gauge Sheet",
+    "Traits": "Traits",
+    "Attributes": "Attributes",
+    "Edit": "Edit",
+    "Delete": "Delete",
+    "Biography": {
+      "Title": "Biography"
+    },
+    "Competence": {
+      "Select": "Skill"
+    },
+    "Inventory": {
+      "Title": "Inventory",
+      "Add": "Add an item",
+      "Edit": "Edit the item",
+      "Delete": "Delete the item"
+    },
+    "Item": {
+      "AddEffect": "Add an effect",
+      "EditEffect": "Edit the effect",
+      "DeleteEffect": "Delete the effect",
+      "Description": "Description",
+      "Effects": "Effects",
+      "Name": "Name"
+    },
+    "Resources": {
+      "Title": "Resources",
+      "Contacts": "Contacts",
+      "Money": "Money",
+      "Notes": "Notes",
+      "Reputation": "Reputation"
+    },
+    "Roll": {
+      "Label": "Roll",
+      "Result": "Result",
+      "Formula": "Formula",
+      "Total": "Total",
+      "Success": "Success",
+      "Failure": "Failure",
+      "CriticalSuccess": "Critical success",
+      "CriticalFailure": "Critical failure"
+    }
   },
   "TYPES": {
     "Actor": {

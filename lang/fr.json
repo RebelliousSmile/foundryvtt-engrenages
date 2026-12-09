@@ -128,7 +128,21 @@
       },
       "RulesLabel": "Règles optionnelles",
       "RulesHint": "Activer ou désactiver les règles optionnelles",
-      "RulesCombat": "Combat avancé"
+      "RulesCombat": "Combat avancé",
+      "BaseConfig": {
+        "Name": "Configuration de base",
+        "Hint": "Fichier de configuration TOML utilisé par le système"
+      },
+      "DefaultDiceFormula": {
+        "Name": "Formule de dés par défaut",
+        "Hint": "Formule utilisée pour les jets de compétence"
+      },
+      "SkillsConfig": {
+        "Name": "Configuration des compétences",
+        "Hint": "Domaines et compétences actifs dans le monde"
+      },
+      "Reset": "Réinitialiser",
+      "Save": "Enregistrer"
     },
     "Optional": {
       "Univers": {
@@ -245,7 +259,14 @@
       "ModuleDisabled": "Module {module} désactivé",
       "SkillsConfigChanged": "Configuration des compétences modifiée. La page va se recharger.",
       "TomlConfigLoaded": "Configuration TOML chargée avec succès",
-      "TomlConfigError": "Erreur lors du chargement de la configuration TOML"
+      "TomlConfigError": "Erreur lors du chargement de la configuration TOML",
+      "DamageApplied": "{target} subit {amount} dégâts",
+      "HealingApplied": "{target} récupère {amount} points",
+      "HealthCritical": "Santé critique !",
+      "ItemBroken": "{item} est cassé",
+      "ItemDamaged": "{item} est endommagé",
+      "ItemUsed": "{item} utilisé",
+      "LevelUp": "Niveau supérieur !"
     },
     "Univers": {
       "Generique": "Générique",
@@ -308,6 +329,47 @@
     "SheetTrait": "Feuille de Trait",
     "SheetEquipment": "Feuille d’Équipement",
     "SheetSkill": "Feuille de Compétence",
-    "SheetGauge": "Feuille de Jauge"
+    "SheetGauge": "Feuille de Jauge",
+    "Traits": "Traits",
+    "Attributes": "Attributs",
+    "Edit": "Modifier",
+    "Delete": "Supprimer",
+    "Biography": {
+      "Title": "Biographie"
+    },
+    "Competence": {
+      "Select": "Compétence"
+    },
+    "Inventory": {
+      "Title": "Inventaire",
+      "Add": "Ajouter un objet",
+      "Edit": "Modifier l'objet",
+      "Delete": "Supprimer l'objet"
+    },
+    "Item": {
+      "AddEffect": "Ajouter un effet",
+      "EditEffect": "Modifier l'effet",
+      "DeleteEffect": "Supprimer l'effet",
+      "Description": "Description",
+      "Effects": "Effets",
+      "Name": "Nom"
+    },
+    "Resources": {
+      "Title": "Ressources",
+      "Contacts": "Contacts",
+      "Money": "Argent",
+      "Notes": "Notes",
+      "Reputation": "Réputation"
+    },
+    "Roll": {
+      "Label": "Jet",
+      "Result": "Résultat",
+      "Formula": "Formule",
+      "Total": "Total",
+      "Success": "Réussite",
+      "Failure": "Échec",
+      "CriticalSuccess": "Réussite critique",
+      "CriticalFailure": "Échec critique"
+    }
   }
 }

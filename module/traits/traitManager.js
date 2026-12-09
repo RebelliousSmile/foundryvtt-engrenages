@@ -101,7 +101,7 @@ export class TraitManager {
                 {
                     action: "roll",
                     icon: "fas fa-dice",
-                    label: game.i18n.localize("ENGRENAGES.Roll"),
+                    label: game.i18n.localize("ENGRENAGES.Roll.Label"),
                     default: true,
                     callback: async (event, button) => {
                         const competence = button.form.elements.competence.value;
