@@ -3,8 +3,8 @@
  * Permet de charger et gérer des configurations d'univers personnalisés
  */
 
-// Import du module TOML
-import toml from "../lib/toml.js";
+// Le module TOML est chargé comme un script global qui expose window.toml
+// Nous n'avons pas besoin de l'importer explicitement
 import { ConfigValidator } from "./config-validator.js";
 
 export class ConfigurationEngrenages {
@@ -30,11 +30,16 @@ export class ConfigurationEngrenages {
    */
   static async init() {
     try {
+      // Vérifie que le module TOML est bien chargé
+      if (!window.toml || !window.toml.parse) {
+        throw new Error("Le module TOML n'a pas pu être chargé correctement");
+      }
+      
       // Charge la configuration par défaut ou celle enregistrée
       const configData = game.settings.get("engrenages", this.CONFIG_SETTING_KEY);
       
       if (configData && configData.trim() !== "") {
-        this.configuration = toml.parse(configData);
+        this.configuration = window.toml.parse(configData);
         console.log("Engrenages: Configuration TOML chargée depuis les paramètres");
       } else {
         await this.chargerConfigurationDefaut();
@@ -59,7 +64,7 @@ export class ConfigurationEngrenages {
       }
       
       const configText = await response.text();
-      this.configuration = toml.parse(configText);
+      this.configuration = window.toml.parse(configText);
       
       // Valider la configuration
       const validation = ConfigValidator.validerConfiguration(this.configuration);

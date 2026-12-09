@@ -8,11 +8,11 @@ export class GaugeManager {
    * Types de jauges disponibles
    * @type {Object}
    */
-  static GAUGE_TYPES = {
-    HEALTH: "health",
-    WILL: "will",
-    SOCIAL: "social",
-    STAMINA: "stamina"
+  static TYPES_JAUGE = {
+    physical: "physical",
+    social: "social",
+    mental: "mental",
+    occult: "occult"
   };
   
   /**

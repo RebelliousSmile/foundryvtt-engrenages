@@ -4,8 +4,8 @@
  */
 
 import { ConfigurationEngrenages } from "../config/config-manager.js";
-// Import de toml.js
-import toml from "../lib/toml.js";
+// Le module TOML est chargé comme un script global qui expose window.toml
+// Nous n'avons pas besoin de l'importer explicitement
 
 // Import dynamique de CodeMirror
 let CodeMirror;
@@ -101,12 +101,17 @@ export class FormConfigurationEngrenages extends FormApplication {
    */
   async _updateObject(event, formData) {
     try {
+      // Vérifier que le module TOML est bien chargé
+      if (!window.toml || !window.toml.parse) {
+        throw new Error("Le module TOML n'a pas pu être chargé correctement");
+      }
+      
       // Récupérer le contenu TOML depuis CodeMirror si disponible
       const tomlContent = this.editor ? this.editor.getValue() : formData.configToml;
       
       // Valider la configuration
       try {
-        const config = toml.parse(tomlContent);
+        const config = window.toml.parse(tomlContent);
         const validation = ConfigurationEngrenages.validerConfiguration(config);
         
         if (!validation.valide) {

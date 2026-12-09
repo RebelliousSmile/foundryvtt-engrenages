@@ -42,7 +42,7 @@ export class EngrenagesTokenHUD {
   }
   
   /**
-   * Ajoute la jauge de santé
+   * Ajoute la jauge physique
    * @param {jQuery} container - Le conteneur des jauges
    * @param {Actor} actor - L'acteur associé au token
    * @private
@@ -53,33 +53,33 @@ export class EngrenagesTokenHUD {
       actor.system.resources = {};
     }
     
-    if (!actor.system.resources.health) {
-      actor.system.resources.health = { value: 10, max: 10 };
+    if (!actor.system.resources.physical) {
+      actor.system.resources.physical = { value: 10, max: 10 };
     }
     
-    const health = actor.system.resources.health;
-    const percentage = Math.max(0, Math.min(100, (health.value / health.max) * 100));
+    const physical = actor.system.resources.physical;
+    const percentage = Math.max(0, Math.min(100, (physical.value / physical.max) * 100));
     
     // Détermine la classe CSS en fonction de la valeur de la jauge
     let statusClass = "";
     let malusText = "";
     
-    if (health.value < 6 && health.value >= 3) {
+    if (physical.value < 6 && physical.value >= 3) {
       statusClass = "jauge-malus-mineur";
       malusText = "<span class=\"malus-info\">-2</span>";
-    } else if (health.value < 3 && health.value >= 0) {
+    } else if (physical.value < 3 && physical.value >= 0) {
       statusClass = "jauge-malus-majeur";
       malusText = "<span class=\"malus-info\">-4</span>";
-    } else if (health.value <= 0) {
+    } else if (physical.value <= 0) {
       statusClass = "jauge-critique";
       malusText = "<span class=\"malus-info\">KO</span>";
     }
     
     const gauge = $(`
-      <div class="engrenages-gauge health-gauge ${statusClass}" data-resource="health">
+      <div class="engrenages-gauge physical-gauge ${statusClass}" data-resource="physical">
         <div class="gauge-label">
           <i class="fas fa-heart"></i>
-          <span class="gauge-value">${health.value}/${health.max} ${malusText}</span>
+          <span class="gauge-value">${physical.value}/${physical.max} ${malusText}</span>
         </div>
         <div class="gauge-bar">
           <div class="gauge-fill" style="width: ${percentage}%"></div>
@@ -90,17 +90,17 @@ export class EngrenagesTokenHUD {
     // Gestion du clic pour modifier la valeur
     gauge.on('click', ev => {
       ev.preventDefault();
-      this._onGaugeClick(actor, GaugeManager.GAUGE_TYPES.HEALTH);
+      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE.physical);
     });
     
     // Ajoute un tooltip avec les informations sur les malus
-    this._addGaugeTooltip(gauge, health.value);
+    this._addGaugeTooltip(gauge, physical.value);
     
     container.append(gauge);
   }
   
   /**
-   * Ajoute la jauge de volonté (remplace mana)
+   * Ajoute la jauge mentale
    * @param {jQuery} container - Le conteneur des jauges
    * @param {Actor} actor - L'acteur associé au token
    * @private
@@ -111,33 +111,33 @@ export class EngrenagesTokenHUD {
       actor.system.resources = {};
     }
     
-    if (!actor.system.resources.will) {
-      actor.system.resources.will = { value: 10, max: 10 };
+    if (!actor.system.resources.mental) {
+      actor.system.resources.mental = { value: 10, max: 10 };
     }
     
-    const will = actor.system.resources.will;
-    const percentage = Math.max(0, Math.min(100, (will.value / will.max) * 100));
+    const mental = actor.system.resources.mental;
+    const percentage = Math.max(0, Math.min(100, (mental.value / mental.max) * 100));
     
     // Détermine la classe CSS en fonction de la valeur de la jauge
     let statusClass = "";
     let malusText = "";
     
-    if (will.value < 6 && will.value >= 3) {
+    if (mental.value < 6 && mental.value >= 3) {
       statusClass = "jauge-malus-mineur";
       malusText = "<span class=\"malus-info\">-2</span>";
-    } else if (will.value < 3 && will.value >= 0) {
+    } else if (mental.value < 3 && mental.value >= 0) {
       statusClass = "jauge-malus-majeur";
       malusText = "<span class=\"malus-info\">-4</span>";
-    } else if (will.value <= 0) {
+    } else if (mental.value <= 0) {
       statusClass = "jauge-critique";
       malusText = "<span class=\"malus-info\">KO</span>";
     }
     
     const gauge = $(`
-      <div class="engrenages-gauge will-gauge ${statusClass}" data-resource="will">
+      <div class="engrenages-gauge mental-gauge ${statusClass}" data-resource="mental">
         <div class="gauge-label">
           <i class="fas fa-brain"></i>
-          <span class="gauge-value">${will.value}/${will.max} ${malusText}</span>
+          <span class="gauge-value">${mental.value}/${mental.max} ${malusText}</span>
         </div>
         <div class="gauge-bar">
           <div class="gauge-fill" style="width: ${percentage}%"></div>
@@ -148,69 +148,11 @@ export class EngrenagesTokenHUD {
     // Gestion du clic pour modifier la valeur
     gauge.on('click', ev => {
       ev.preventDefault();
-      this._onGaugeClick(actor, GaugeManager.GAUGE_TYPES.WILL);
+      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE.mental);
     });
     
     // Ajoute un tooltip avec les informations sur les malus
-    this._addGaugeTooltip(gauge, will.value);
-    
-    container.append(gauge);
-  }
-  
-  /**
-   * Ajoute la jauge d'endurance
-   * @param {jQuery} container - Le conteneur des jauges
-   * @param {Actor} actor - L'acteur associé au token
-   * @private
-   */
-  static _addStaminaGauge(container, actor) {
-    // Initialisation des ressources si nécessaire
-    if (!actor.system.resources) {
-      actor.system.resources = {};
-    }
-    
-    if (!actor.system.resources.stamina) {
-      actor.system.resources.stamina = { value: 10, max: 10 };
-    }
-    
-    const stamina = actor.system.resources.stamina;
-    const percentage = Math.max(0, Math.min(100, (stamina.value / stamina.max) * 100));
-    
-    // Détermine la classe CSS en fonction de la valeur de la jauge
-    let statusClass = "";
-    let malusText = "";
-    
-    if (stamina.value < 6 && stamina.value >= 3) {
-      statusClass = "jauge-malus-mineur";
-      malusText = "<span class=\"malus-info\">-2</span>";
-    } else if (stamina.value < 3 && stamina.value >= 0) {
-      statusClass = "jauge-malus-majeur";
-      malusText = "<span class=\"malus-info\">-4</span>";
-    } else if (stamina.value <= 0) {
-      statusClass = "jauge-critique";
-      malusText = "<span class=\"malus-info\">KO</span>";
-    }
-    
-    const gauge = $(`
-      <div class="engrenages-gauge stamina-gauge ${statusClass}" data-resource="stamina">
-        <div class="gauge-label">
-          <i class="fas fa-running"></i>
-          <span class="gauge-value">${stamina.value}/${stamina.max} ${malusText}</span>
-        </div>
-        <div class="gauge-bar">
-          <div class="gauge-fill" style="width: ${percentage}%"></div>
-        </div>
-      </div>
-    `);
-    
-    // Gestion du clic pour modifier la valeur
-    gauge.on('click', ev => {
-      ev.preventDefault();
-      this._onGaugeClick(actor, GaugeManager.GAUGE_TYPES.STAMINA);
-    });
-    
-    // Ajoute un tooltip avec les informations sur les malus
-    this._addGaugeTooltip(gauge, stamina.value);
+    this._addGaugeTooltip(gauge, mental.value);
     
     container.append(gauge);
   }
@@ -221,7 +163,7 @@ export class EngrenagesTokenHUD {
    * @param {Actor} actor - L'acteur associé au token
    * @private
    */
-  static _addWillGauge(container, actor) {
+  static _addStaminaGauge(container, actor) {
     // Initialisation des ressources si nécessaire
     if (!actor.system.resources) {
       actor.system.resources = {};
@@ -264,11 +206,69 @@ export class EngrenagesTokenHUD {
     // Gestion du clic pour modifier la valeur
     gauge.on('click', ev => {
       ev.preventDefault();
-      this._onGaugeClick(actor, GaugeManager.GAUGE_TYPES.SOCIAL);
+      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE.social);
     });
     
     // Ajoute un tooltip avec les informations sur les malus
     this._addGaugeTooltip(gauge, social.value);
+    
+    container.append(gauge);
+  }
+  
+  /**
+   * Ajoute la jauge occulte
+   * @param {jQuery} container - Le conteneur des jauges
+   * @param {Actor} actor - L'acteur associé au token
+   * @private
+   */
+  static _addWillGauge(container, actor) {
+    // Initialisation des ressources si nécessaire
+    if (!actor.system.resources) {
+      actor.system.resources = {};
+    }
+    
+    if (!actor.system.resources.occult) {
+      actor.system.resources.occult = { value: 10, max: 10 };
+    }
+    
+    const occult = actor.system.resources.occult;
+    const percentage = Math.max(0, Math.min(100, (occult.value / occult.max) * 100));
+    
+    // Détermine la classe CSS en fonction de la valeur de la jauge
+    let statusClass = "";
+    let malusText = "";
+    
+    if (occult.value < 6 && occult.value >= 3) {
+      statusClass = "jauge-malus-mineur";
+      malusText = "<span class=\"malus-info\">-2</span>";
+    } else if (occult.value < 3 && occult.value >= 0) {
+      statusClass = "jauge-malus-majeur";
+      malusText = "<span class=\"malus-info\">-4</span>";
+    } else if (occult.value <= 0) {
+      statusClass = "jauge-critique";
+      malusText = "<span class=\"malus-info\">KO</span>";
+    }
+    
+    const gauge = $(`
+      <div class="engrenages-gauge occult-gauge ${statusClass}" data-resource="occult">
+        <div class="gauge-label">
+          <i class="fas fa-magic"></i>
+          <span class="gauge-value">${occult.value}/${occult.max} ${malusText}</span>
+        </div>
+        <div class="gauge-bar">
+          <div class="gauge-fill" style="width: ${percentage}%"></div>
+        </div>
+      </div>
+    `);
+    
+    // Gestion du clic pour modifier la valeur
+    gauge.on('click', ev => {
+      ev.preventDefault();
+      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE.occult);
+    });
+    
+    // Ajoute un tooltip avec les informations sur les malus
+    this._addGaugeTooltip(gauge, occult.value);
     
     container.append(gauge);
   }
@@ -400,14 +400,14 @@ export class EngrenagesTokenHUD {
    * @private
    */
   static _getResourceName(resourceKey) {
-    const names = {
-      health: "Santé",
-      will: "Volonté",
-      stamina: "Endurance",
-      social: "Social"
+    const noms = {
+      physical: "Physique",
+      social: "Social",
+      mental: "Mental",
+      occult: "Occulte"
     };
     
-    return names[resourceKey] || resourceKey;
+    return noms[resourceKey] || resourceKey;
   }
   
   /**
@@ -472,19 +472,19 @@ export class EngrenagesTokenHUD {
         transition: width 0.3s ease;
       }
       
-      .health-gauge .gauge-fill {
+      .physical-gauge .gauge-fill {
         background-color: #e74c3c;
       }
       
-      .will-gauge .gauge-fill {
+      .mental-gauge .gauge-fill {
         background-color: #9b59b6;
       }
       
-      .stamina-gauge .gauge-fill {
+      .social-gauge .gauge-fill {
         background-color: #f39c12;
       }
       
-      .social-gauge .gauge-fill {
+      .occult-gauge .gauge-fill {
         background-color: #3498db;
       }
       
