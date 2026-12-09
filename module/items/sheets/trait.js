@@ -5,7 +5,7 @@
 export class EngrenagesTraitSheet extends ItemSheet {
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ["engrenages", "sheet", "item", "trait"],
             template: "systems/engrenages/templates/items/trait-sheet.html",
             width: 500,

@@ -165,7 +165,7 @@ export class EngrenagesHooks {
      */
     static _processRollResult(message) {
         // Récupération du jet
-        const roll = message.roll;
+        const roll = message.rolls?.[0];
         if (!roll) return;
         
         // Récupération du total
@@ -231,7 +231,7 @@ export class EngrenagesHooks {
         if (!target) return;
         
         // Application des dégâts
-        const health = duplicate(target.system.resources.health);
+        const health = foundry.utils.deepClone(target.system.resources.health);
         health.value = Math.max(0, health.value - amount);
         
         // Mise à jour de l'acteur
@@ -260,7 +260,7 @@ export class EngrenagesHooks {
         if (!target) return;
         
         // Application des soins
-        const health = duplicate(target.system.resources.health);
+        const health = foundry.utils.deepClone(target.system.resources.health);
         health.value = Math.min(health.max, health.value + amount);
         
         // Mise à jour de l'acteur

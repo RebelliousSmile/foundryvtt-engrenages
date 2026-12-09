@@ -8,7 +8,7 @@ import { TraitManager } from "../../traits/traitManager.js";
 export class EngrenagesCharacterSheet extends ActorSheet {
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ["engrenages", "sheet", "actor", "character"],
             template: "systems/engrenages/templates/actors/character-sheet.html",
             width: 720,
@@ -292,7 +292,7 @@ export class EngrenagesCharacterSheet extends ActorSheet {
         
         // Préparation des données de mise à jour
         const updateData = {};
-        updateData[`system.specialisations.-=${specialisationId}`] = null;
+        updateData[`system.specialisations.${specialisationId}`] = _del;
         
         // Mise à jour de l'acteur
         await this.actor.update(updateData);

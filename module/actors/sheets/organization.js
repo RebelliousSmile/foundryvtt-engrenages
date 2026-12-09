@@ -5,7 +5,7 @@
 export class EngrenagesOrganizationSheet extends ActorSheet {
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ["engrenages", "sheet", "actor", "organization"],
             template: "systems/engrenages/templates/actors/organization-sheet.html",
             width: 600,
@@ -108,7 +108,7 @@ export class EngrenagesOrganizationSheet extends ActorSheet {
         event.preventDefault();
         
         // Récupération de la liste actuelle des membres
-        const membres = duplicate(this.actor.system.membres || []);
+        const membres = foundry.utils.deepClone(this.actor.system.membres || []);
         
         // Ajout d'un nouveau membre
         membres.push({
@@ -146,7 +146,7 @@ export class EngrenagesOrganizationSheet extends ActorSheet {
         if (!confirmDelete) return;
         
         // Récupération de la liste actuelle des membres
-        const membres = duplicate(this.actor.system.membres || []);
+        const membres = foundry.utils.deepClone(this.actor.system.membres || []);
         
         // Suppression du membre
         membres.splice(index, 1);

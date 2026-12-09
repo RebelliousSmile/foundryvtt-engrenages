@@ -5,7 +5,7 @@
 export class EngrenagesVehicleSheet extends ActorSheet {
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ["engrenages", "sheet", "actor", "vehicle"],
             template: "systems/engrenages/templates/actors/vehicle-sheet.html",
             width: 600,
@@ -142,7 +142,7 @@ export class EngrenagesVehicleSheet extends ActorSheet {
         
         // Préparation des données de mise à jour
         const updateData = {};
-        updateData[`system.equipements.-=${equipementId}`] = null;
+        updateData[`system.equipements.${equipementId}`] = _del;
         
         // Mise à jour de l'acteur
         await this.actor.update(updateData);

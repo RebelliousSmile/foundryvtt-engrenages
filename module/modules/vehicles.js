@@ -24,7 +24,7 @@ export class VehiclesModule extends EngrenagesModule {
     super.onEnable();
     
     // Enregistrer la feuille de véhicule
-    Actors.registerSheet("engrenages", game.engrenages.EngrenagesVehicleSheet, {
+    foundry.documents.collections.Actors.registerSheet("engrenages", game.engrenages.EngrenagesVehicleSheet, {
       types: ["vehicle"],
       makeDefault: true,
       label: "ENGRENAGES.SheetVehicle"

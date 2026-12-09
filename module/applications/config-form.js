@@ -26,7 +26,7 @@ export class FormConfigurationEngrenages extends FormApplication {
   // Référence à l'éditeur CodeMirror
   editor = null;
   static get defaultOptions() {
-    return mergeObject(super.defaultOptions, {
+    return foundry.utils.mergeObject(super.defaultOptions, {
       id: "engrenages-config-form",
       title: "Configuration Engrenages",
       template: "systems/engrenages/templates/config/config-form.html",

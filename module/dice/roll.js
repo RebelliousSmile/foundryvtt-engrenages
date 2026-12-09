@@ -18,7 +18,7 @@ export class EngrenagesRoll {
         const roll = new Roll(formula, data);
         
         // Évaluation du lancer
-        const result = await roll.evaluate({ async: true });
+        const result = await roll.evaluate();
         
         // Retour du résultat
         return result;
@@ -131,6 +131,40 @@ export class EngrenagesRoll {
     }
     
     /**
+     * Effectue un lancer de compétence depuis une fiche (valeur déjà calculée par l'appelant)
+     * @param {Actor} actor - L'acteur qui effectue le lancer
+     * @param {Object} options - Options du lancer
+     * @param {string} [options.category] - Catégorie de la compétence
+     * @param {string} [options.competence] - Clé de la compétence
+     * @param {string} [options.label] - Libellé affiché
+     * @param {number} [options.value=0] - Valeur de la compétence (formation incluse)
+     * @param {number} [options.bonus=0] - Bonus ou malus additionnel (ex. trait)
+     * @param {string} [options.flavor] - Texte additionnel du message
+     * @returns {Promise<Roll>} Le lancer de dés
+     */
+    static async rollCompetence(actor, options = {}) {
+        const value = Number(options.value) || 0;
+        const bonus = Number(options.bonus) || 0;
+        
+        // Formule : dés par défaut + valeur + bonus éventuel
+        let formula = EngrenagesSettings.getSetting("defaultDiceFormula");
+        formula = `${formula} + ${value}`;
+        if (bonus) formula += bonus > 0 ? ` + ${bonus}` : ` - ${Math.abs(bonus)}`;
+        
+        const roll = await this.create(formula, { actor: actor });
+        const resultData = this._getResultData(roll.total);
+        
+        await this._displayRollResult(roll, {
+            actor: actor,
+            label: options.label || options.competence,
+            resultData: resultData,
+            flavor: options.flavor
+        });
+        
+        return roll;
+    }
+    
+    /**
      * Effectue un lancer personnalisé
      * @param {string} formula - Formule de dés
      * @param {Object} data - Données pour la formule
@@ -211,15 +245,14 @@ export class EngrenagesRoll {
         
         // Rendu du template
         const template = "systems/engrenages/templates/dialog/roll-result.html";
-        const content = await renderTemplate(template, templateData);
+        const content = await foundry.applications.handlebars.renderTemplate(template, templateData);
         
         // Création du message de chat
         const chatData = {
             user: game.user.id,
-            type: CONST.CHAT_MESSAGE_TYPES.ROLL,
             content: content,
             sound: CONFIG.sounds.dice,
-            roll: roll
+            rolls: [roll]
         };
         
         // Ajout du locuteur si un acteur est fourni

@@ -140,7 +140,7 @@ export class EngrenagesItem extends Item {
         }
         
         // Réduction du nombre d'utilisations
-        const uses = duplicate(this.system.uses);
+        const uses = foundry.utils.deepClone(this.system.uses);
         uses.value = Math.max(0, uses.value - 1);
         
         // Mise à jour de l'objet
@@ -159,7 +159,7 @@ export class EngrenagesItem extends Item {
         }
         
         // Restauration du nombre d'utilisations
-        const uses = duplicate(this.system.uses);
+        const uses = foundry.utils.deepClone(this.system.uses);
         uses.value = uses.max;
         
         // Mise à jour de l'objet
@@ -179,7 +179,7 @@ export class EngrenagesItem extends Item {
         }
         
         // Restauration de la durabilité
-        const durability = duplicate(this.system.properties.durability);
+        const durability = foundry.utils.deepClone(this.system.properties.durability);
         durability.value = Math.min(durability.max, durability.value + amount);
         
         // Mise à jour de l'objet
@@ -199,7 +199,7 @@ export class EngrenagesItem extends Item {
         }
         
         // Réduction de la durabilité
-        const durability = duplicate(this.system.properties.durability);
+        const durability = foundry.utils.deepClone(this.system.properties.durability);
         durability.value = Math.max(0, durability.value - amount);
         
         // Mise à jour de l'objet

@@ -177,7 +177,7 @@ export class GaugeManager {
     if (gaugeValue >= 5) return null;
     
     // Jet de dé pour déterminer si une séquelle est générée
-    const roll = await new Roll("1d6").evaluate({async: true});
+    const roll = await new Roll("1d6").evaluate();
     
     // Affiche le jet dans le chat
     roll.toMessage({

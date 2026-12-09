@@ -7,7 +7,7 @@ import { EngrenagesRoll } from "../../dice/roll.js";
 export class EngrenagesNpcSheet extends ActorSheet {
     /** @override */
     static get defaultOptions() {
-        return mergeObject(super.defaultOptions, {
+        return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ["engrenages", "sheet", "actor", "npc"],
             template: "systems/engrenages/templates/actors/npc-sheet.html",
             width: 600,
@@ -173,7 +173,7 @@ export class EngrenagesNpcSheet extends ActorSheet {
         
         // Préparation des données de mise à jour
         const updateData = {};
-        updateData[`system.abilities.-=${abilityId}`] = null;
+        updateData[`system.abilities.${abilityId}`] = _del;
         
         // Mise à jour de l'acteur
         await this.actor.update(updateData);

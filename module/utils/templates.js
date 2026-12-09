@@ -37,5 +37,5 @@ export async function preloadHandlebarsTemplates() {
     ];
     
     // Préchargement des templates
-    return loadTemplates(templatePaths);
+    return foundry.applications.handlebars.loadTemplates(templatePaths);
 }

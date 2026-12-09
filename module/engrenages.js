@@ -111,13 +111,13 @@ Hooks.once("init", async function() {
     CONFIG.engrenages.actorTypes = baseActorTypes;
     
     // Enregistrement des feuilles de personnage
-    Actors.unregisterSheet("core", ActorSheet);
-    Actors.registerSheet("engrenages", EngrenagesCharacterSheet, {
+    foundry.documents.collections.Actors.unregisterSheet("core", ActorSheet);
+    foundry.documents.collections.Actors.registerSheet("engrenages", EngrenagesCharacterSheet, {
         types: ["character"],
         makeDefault: true,
         label: "ENGRENAGES.SheetCharacter"
     });
-    Actors.registerSheet("engrenages", EngrenagesNpcSheet, {
+    foundry.documents.collections.Actors.registerSheet("engrenages", EngrenagesNpcSheet, {
         types: ["npc"],
         makeDefault: true,
         label: "ENGRENAGES.SheetNPC"
@@ -129,7 +129,7 @@ Hooks.once("init", async function() {
         // Vérifie si l'option 'vehicles' est activée
         const vehiclesEnabled = game.settings.get("engrenages", "modules.vehicles");
         if (vehiclesEnabled) {
-            Actors.registerSheet("engrenages", EngrenagesVehicleSheet, {
+            foundry.documents.collections.Actors.registerSheet("engrenages", EngrenagesVehicleSheet, {
                 types: ["vehicle"],
                 makeDefault: true,
                 label: "ENGRENAGES.SheetVehicle"
@@ -139,7 +139,7 @@ Hooks.once("init", async function() {
         // Vérifie si l'option 'organizations' est activée
         const organizationsEnabled = game.settings.get("engrenages", "modules.organizations");
         if (organizationsEnabled) {
-            Actors.registerSheet("engrenages", EngrenagesOrganizationSheet, {
+            foundry.documents.collections.Actors.registerSheet("engrenages", EngrenagesOrganizationSheet, {
                 types: ["organization"],
                 makeDefault: true,
                 label: "ENGRENAGES.SheetOrganization"
@@ -151,14 +151,14 @@ Hooks.once("init", async function() {
     Hooks.once("ready", registerConditionalSheets);
     
     // Enregistrement des feuilles d'objets
-    Items.unregisterSheet("core", ItemSheet);
+    foundry.documents.collections.Items.unregisterSheet("core", ItemSheet);
     // Utiliser la feuille de trait pour tous les types d'objets pour l'instant
-    Items.registerSheet("engrenages", EngrenagesTraitSheet, { 
+    foundry.documents.collections.Items.registerSheet("engrenages", EngrenagesTraitSheet, { 
         types: ["trait"], 
         makeDefault: true 
     });
     // Utiliser la feuille par défaut pour les autres types
-    Items.registerSheet("engrenages", ItemSheet, { 
+    foundry.documents.collections.Items.registerSheet("engrenages", ItemSheet, { 
         types: ["equipment", "skill", "gauge"],
         makeDefault: true 
     });
