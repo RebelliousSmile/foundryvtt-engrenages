@@ -10,7 +10,7 @@ export class EngrenagesHooks {
      */
     static init() {
         // Hook pour les messages de chat
-        Hooks.on("renderChatMessage", this._onRenderChatMessage.bind(this));
+        Hooks.on("renderChatMessageHTML", this._onRenderChatMessage.bind(this));
         
         // Hook pour les jets de dés
         Hooks.on("createChatMessage", this._onCreateChatMessage.bind(this));
@@ -28,18 +28,19 @@ export class EngrenagesHooks {
     /**
      * Gère le rendu des messages de chat
      * @param {ChatMessage} message - Le message de chat
-     * @param {jQuery} html - Le contenu HTML du message
-     * @param {Object} data - Les données du message
+     * @param {HTMLElement} html - Le contenu HTML du message
      * @private
      */
-    static _onRenderChatMessage(message, html, data) {
+    static _onRenderChatMessage(message, html) {
         // Ajout de classes CSS selon le type de message
         if (message.isRoll) {
-            html.addClass("engrenages-roll");
+            html.classList.add("engrenages-roll");
         }
         
         // Activation des boutons interactifs
-        html.find(".engrenages-chat-button").click(this._onChatButtonClick.bind(this));
+        html.querySelectorAll(".engrenages-chat-button").forEach(button => {
+            button.addEventListener("click", this._onChatButtonClick.bind(this));
+        });
     }
     
     /**

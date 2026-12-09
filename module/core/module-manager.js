@@ -21,7 +21,6 @@ export class ModuleManager {
     this.initActiveModules();
     
     // Enregistrer les hooks
-    this._registerHooks();
   }
   
   /**
@@ -87,27 +86,6 @@ export class ModuleManager {
    */
   static isModuleEnabled(moduleId) {
     return game.settings.get("engrenages", `modules.${moduleId}`);
-  }
-  
-  /**
-   * Enregistre les hooks
-   */
-  static _registerHooks() {
-    // Hook pour filtrer les types d'acteurs disponibles
-    Hooks.on("renderDialog", (dialog, html, data) => {
-      // Vérifie si c'est le dialogue de création d'acteur
-      if (dialog.data.title === game.i18n.localize("ACTOR.Create")) {
-        // Filtrer les types d'acteurs en fonction des modules activés
-        for (const [id, module] of this.modules.entries()) {
-          if (!this.isModuleEnabled(id)) {
-            // Supprimer les types d'acteurs associés au module désactivé
-            module.actorTypes.forEach(type => {
-              html.find(`option[value="${type}"]`).remove();
-            });
-          }
-        }
-      }
-    });
   }
 }
 

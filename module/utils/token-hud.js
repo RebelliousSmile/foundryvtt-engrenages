@@ -14,274 +14,106 @@ export class EngrenagesTokenHUD {
   }
 
   /**
+   * Définition des quatre jauges affichées dans le HUD
+   * @type {Array<{key: string, icon: string}>}
+   * @private
+   */
+  static GAUGES = [
+    { key: "physical", icon: "fas fa-heart" },
+    { key: "mental", icon: "fas fa-brain" },
+    { key: "social", icon: "fas fa-users" },
+    { key: "occult", icon: "fas fa-magic" }
+  ];
+
+  /**
    * Gestion du rendu du HUD de token
    * @param {TokenHUD} app - L'application TokenHUD
-   * @param {jQuery} html - Le HTML du HUD
-   * @param {Object} data - Les données du token
+   * @param {HTMLElement} html - L'élément racine du HUD (ApplicationV2)
    * @private
    */
-  static _onRenderTokenHUD(app, html, data) {
+  static _onRenderTokenHUD(app, html) {
     // Récupération de l'acteur associé au token
-    const actor = app.object.actor;
+    const actor = app.object?.actor;
     if (!actor) return;
 
-    // Création du conteneur pour les jauges
-    const gaugesContainer = $(`<div class="engrenages-token-gauges"></div>`);
-    
-    // Ajout des 4 jauges
-    this._addHealthGauge(gaugesContainer, actor);
-    this._addManaGauge(gaugesContainer, actor);
-    this._addStaminaGauge(gaugesContainer, actor);
-    this._addWillGauge(gaugesContainer, actor);
-    
-    // Ajout du conteneur au HUD
-    html.find('.col.right').append(gaugesContainer);
-    
-    // Ajout du style CSS
+    const column = html.querySelector(".col.right");
+    if (!column) return;
+
+    // Le HUD peut être rendu plusieurs fois : on ne garde qu'un conteneur
+    column.querySelector(".engrenages-token-gauges")?.remove();
+
+    const gaugesContainer = document.createElement("div");
+    gaugesContainer.className = "engrenages-token-gauges";
+    for (const { key, icon } of this.GAUGES) {
+      gaugesContainer.append(this._buildGauge(actor, key, icon));
+    }
+    column.append(gaugesContainer);
+
     this._addStyles();
   }
-  
+
   /**
-   * Ajoute la jauge physique
-   * @param {jQuery} container - Le conteneur des jauges
+   * Construit l'élément DOM d'une jauge
    * @param {Actor} actor - L'acteur associé au token
+   * @param {string} key - Clé de la ressource (physical, mental, social, occult)
+   * @param {string} icon - Classes Font Awesome de l'icône
+   * @returns {HTMLElement} L'élément de la jauge
    * @private
    */
-  static _addHealthGauge(container, actor) {
-    // Initialisation des ressources si nécessaire
-    if (!actor.system.resources) {
-      actor.system.resources = {};
-    }
-    
-    if (!actor.system.resources.physical) {
-      actor.system.resources.physical = { value: 10, max: 10 };
-    }
-    
-    const physical = actor.system.resources.physical;
-    const percentage = Math.max(0, Math.min(100, (physical.value / physical.max) * 100));
-    
+  static _buildGauge(actor, key, icon) {
+    const resource = actor.system.resources?.[key] ?? { value: 10, max: 10 };
+    const value = Number(resource.value) || 0;
+    const max = Number(resource.max) || 10;
+    const percentage = Math.max(0, Math.min(100, (value / max) * 100));
+
     // Détermine la classe CSS en fonction de la valeur de la jauge
     let statusClass = "";
     let malusText = "";
-    
-    if (physical.value < 6 && physical.value >= 3) {
-      statusClass = "jauge-malus-mineur";
-      malusText = "<span class=\"malus-info\">-2</span>";
-    } else if (physical.value < 3 && physical.value >= 0) {
-      statusClass = "jauge-malus-majeur";
-      malusText = "<span class=\"malus-info\">-4</span>";
-    } else if (physical.value <= 0) {
+    if (value <= 0) {
       statusClass = "jauge-critique";
-      malusText = "<span class=\"malus-info\">KO</span>";
+      malusText = "KO";
+    } else if (value < 3) {
+      statusClass = "jauge-malus-majeur";
+      malusText = "-4";
+    } else if (value < 6) {
+      statusClass = "jauge-malus-mineur";
+      malusText = "-2";
     }
-    
-    const gauge = $(`
-      <div class="engrenages-gauge physical-gauge ${statusClass}" data-resource="physical">
-        <div class="gauge-label">
-          <i class="fas fa-heart"></i>
-          <span class="gauge-value">${physical.value}/${physical.max} ${malusText}</span>
-        </div>
-        <div class="gauge-bar">
-          <div class="gauge-fill" style="width: ${percentage}%"></div>
-        </div>
+
+    const gauge = document.createElement("div");
+    gauge.className = `engrenages-gauge ${key}-gauge ${statusClass}`.trim();
+    gauge.dataset.resource = key;
+    gauge.insertAdjacentHTML("beforeend", `
+      <div class="gauge-label">
+        <i class="${icon}"></i>
+        <span class="gauge-value">${value}/${max} ${malusText ? `<span class="malus-info">${malusText}</span>` : ""}</span>
+      </div>
+      <div class="gauge-bar">
+        <div class="gauge-fill" style="width: ${percentage}%"></div>
       </div>
     `);
-    
+
     // Gestion du clic pour modifier la valeur
-    gauge.on('click', ev => {
+    gauge.addEventListener("click", ev => {
       ev.preventDefault();
-      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE.physical);
+      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE[key]);
     });
-    
+
     // Ajoute un tooltip avec les informations sur les malus
-    this._addGaugeTooltip(gauge, physical.value);
-    
-    container.append(gauge);
+    this._addGaugeTooltip(gauge, value);
+
+    return gauge;
   }
-  
-  /**
-   * Ajoute la jauge mentale
-   * @param {jQuery} container - Le conteneur des jauges
-   * @param {Actor} actor - L'acteur associé au token
-   * @private
-   */
-  static _addManaGauge(container, actor) {
-    // Initialisation des ressources si nécessaire
-    if (!actor.system.resources) {
-      actor.system.resources = {};
-    }
-    
-    if (!actor.system.resources.mental) {
-      actor.system.resources.mental = { value: 10, max: 10 };
-    }
-    
-    const mental = actor.system.resources.mental;
-    const percentage = Math.max(0, Math.min(100, (mental.value / mental.max) * 100));
-    
-    // Détermine la classe CSS en fonction de la valeur de la jauge
-    let statusClass = "";
-    let malusText = "";
-    
-    if (mental.value < 6 && mental.value >= 3) {
-      statusClass = "jauge-malus-mineur";
-      malusText = "<span class=\"malus-info\">-2</span>";
-    } else if (mental.value < 3 && mental.value >= 0) {
-      statusClass = "jauge-malus-majeur";
-      malusText = "<span class=\"malus-info\">-4</span>";
-    } else if (mental.value <= 0) {
-      statusClass = "jauge-critique";
-      malusText = "<span class=\"malus-info\">KO</span>";
-    }
-    
-    const gauge = $(`
-      <div class="engrenages-gauge mental-gauge ${statusClass}" data-resource="mental">
-        <div class="gauge-label">
-          <i class="fas fa-brain"></i>
-          <span class="gauge-value">${mental.value}/${mental.max} ${malusText}</span>
-        </div>
-        <div class="gauge-bar">
-          <div class="gauge-fill" style="width: ${percentage}%"></div>
-        </div>
-      </div>
-    `);
-    
-    // Gestion du clic pour modifier la valeur
-    gauge.on('click', ev => {
-      ev.preventDefault();
-      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE.mental);
-    });
-    
-    // Ajoute un tooltip avec les informations sur les malus
-    this._addGaugeTooltip(gauge, mental.value);
-    
-    container.append(gauge);
-  }
-  
-  /**
-   * Ajoute la jauge sociale
-   * @param {jQuery} container - Le conteneur des jauges
-   * @param {Actor} actor - L'acteur associé au token
-   * @private
-   */
-  static _addStaminaGauge(container, actor) {
-    // Initialisation des ressources si nécessaire
-    if (!actor.system.resources) {
-      actor.system.resources = {};
-    }
-    
-    if (!actor.system.resources.social) {
-      actor.system.resources.social = { value: 10, max: 10 };
-    }
-    
-    const social = actor.system.resources.social;
-    const percentage = Math.max(0, Math.min(100, (social.value / social.max) * 100));
-    
-    // Détermine la classe CSS en fonction de la valeur de la jauge
-    let statusClass = "";
-    let malusText = "";
-    
-    if (social.value < 6 && social.value >= 3) {
-      statusClass = "jauge-malus-mineur";
-      malusText = "<span class=\"malus-info\">-2</span>";
-    } else if (social.value < 3 && social.value >= 0) {
-      statusClass = "jauge-malus-majeur";
-      malusText = "<span class=\"malus-info\">-4</span>";
-    } else if (social.value <= 0) {
-      statusClass = "jauge-critique";
-      malusText = "<span class=\"malus-info\">KO</span>";
-    }
-    
-    const gauge = $(`
-      <div class="engrenages-gauge social-gauge ${statusClass}" data-resource="social">
-        <div class="gauge-label">
-          <i class="fas fa-users"></i>
-          <span class="gauge-value">${social.value}/${social.max} ${malusText}</span>
-        </div>
-        <div class="gauge-bar">
-          <div class="gauge-fill" style="width: ${percentage}%"></div>
-        </div>
-      </div>
-    `);
-    
-    // Gestion du clic pour modifier la valeur
-    gauge.on('click', ev => {
-      ev.preventDefault();
-      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE.social);
-    });
-    
-    // Ajoute un tooltip avec les informations sur les malus
-    this._addGaugeTooltip(gauge, social.value);
-    
-    container.append(gauge);
-  }
-  
-  /**
-   * Ajoute la jauge occulte
-   * @param {jQuery} container - Le conteneur des jauges
-   * @param {Actor} actor - L'acteur associé au token
-   * @private
-   */
-  static _addWillGauge(container, actor) {
-    // Initialisation des ressources si nécessaire
-    if (!actor.system.resources) {
-      actor.system.resources = {};
-    }
-    
-    if (!actor.system.resources.occult) {
-      actor.system.resources.occult = { value: 10, max: 10 };
-    }
-    
-    const occult = actor.system.resources.occult;
-    const percentage = Math.max(0, Math.min(100, (occult.value / occult.max) * 100));
-    
-    // Détermine la classe CSS en fonction de la valeur de la jauge
-    let statusClass = "";
-    let malusText = "";
-    
-    if (occult.value < 6 && occult.value >= 3) {
-      statusClass = "jauge-malus-mineur";
-      malusText = "<span class=\"malus-info\">-2</span>";
-    } else if (occult.value < 3 && occult.value >= 0) {
-      statusClass = "jauge-malus-majeur";
-      malusText = "<span class=\"malus-info\">-4</span>";
-    } else if (occult.value <= 0) {
-      statusClass = "jauge-critique";
-      malusText = "<span class=\"malus-info\">KO</span>";
-    }
-    
-    const gauge = $(`
-      <div class="engrenages-gauge occult-gauge ${statusClass}" data-resource="occult">
-        <div class="gauge-label">
-          <i class="fas fa-magic"></i>
-          <span class="gauge-value">${occult.value}/${occult.max} ${malusText}</span>
-        </div>
-        <div class="gauge-bar">
-          <div class="gauge-fill" style="width: ${percentage}%"></div>
-        </div>
-      </div>
-    `);
-    
-    // Gestion du clic pour modifier la valeur
-    gauge.on('click', ev => {
-      ev.preventDefault();
-      this._onGaugeClick(actor, GaugeManager.TYPES_JAUGE.occult);
-    });
-    
-    // Ajoute un tooltip avec les informations sur les malus
-    this._addGaugeTooltip(gauge, occult.value);
-    
-    container.append(gauge);
-  }
-  
+
   /**
    * Ajoute un tooltip à une jauge avec des informations sur les malus
-   * @param {jQuery} gaugeElement - L'élément de la jauge
+   * @param {HTMLElement} gaugeElement - L'élément de la jauge
    * @param {number} value - La valeur actuelle de la jauge
    * @private
    */
   static _addGaugeTooltip(gaugeElement, value) {
     let tooltipContent = "";
-    
+
     if (value < 6 && value >= 3) {
       tooltipContent = "<strong>Malus mineur (-2)</strong><br>En dessous de 6, une jauge inflige un malus de -2 (non cumulatif) à tous les jets.";
     } else if (value < 3 && value >= 0) {
@@ -289,10 +121,10 @@ export class EngrenagesTokenHUD {
     } else if (value < 5) {
       tooltipContent += "<br><strong>Risque de Séquelle</strong><br>En dessous de 5, chaque nouvelle blessure risque de provoquer une Séquelle.";
     }
-    
+
     if (tooltipContent) {
-      gaugeElement.attr("data-tooltip", tooltipContent);
-      gaugeElement.addClass("has-tooltip");
+      gaugeElement.dataset.tooltip = tooltipContent;
+      gaugeElement.classList.add("has-tooltip");
     }
   }
 
@@ -302,9 +134,9 @@ export class EngrenagesTokenHUD {
    * @param {string} resourceKey - La clé de la ressource
    * @private
    */
-  static _onGaugeClick(actor, resourceKey) {
+  static async _onGaugeClick(actor, resourceKey) {
     const resource = actor.system.resources[resourceKey];
-    
+
     // Création du dialogue pour modifier la valeur
     const content = `
       <form>
@@ -332,67 +164,70 @@ export class EngrenagesTokenHUD {
         </div>
       </form>
     `;
-    
-    const d = new Dialog({
-      title: `Modifier ${this._getResourceName(resourceKey)}`,
+
+    const getForm = (button, dialog) => button.form ?? dialog.element.querySelector("form");
+
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `Modifier ${this._getResourceName(resourceKey)}` },
       content,
-      buttons: {
-        impact: {
+      buttons: [
+        {
+          action: "impact",
           label: "Appliquer Impact",
-          callback: html => {
-            const form = html.find("form")[0];
+          callback: (event, button, dialog) => {
+            const form = getForm(button, dialog);
             const oldValue = resource.value;
-            const newValue = Math.max(0, Math.min(parseInt(form.value.value), parseInt(form.max.value)));
-            const max = Math.max(1, parseInt(form.max.value));
-            const checkSequelae = form.checkSequelae.checked;
-            
+            const newValue = Math.max(0, Math.min(parseInt(form.elements.value.value), parseInt(form.elements.max.value)));
+            const checkSequelae = form.elements.checkSequelae.checked;
+
             // Calcul de l'impact
             const impact = newValue - oldValue;
-            
+
             // Utilisation du GaugeManager pour appliquer l'impact
             game.engrenages.gaugeManager.applyImpact(actor, resourceKey, impact, {
               noSequelae: !checkSequelae
             });
           }
         },
-        update: {
+        {
+          action: "update",
           label: "Mettre à jour",
-          callback: html => {
-            const form = html.find("form")[0];
-            const value = Math.max(0, Math.min(parseInt(form.value.value), parseInt(form.max.value)));
-            const max = Math.max(1, parseInt(form.max.value));
-            
+          default: true,
+          callback: (event, button, dialog) => {
+            const form = getForm(button, dialog);
+            const value = Math.max(0, Math.min(parseInt(form.elements.value.value), parseInt(form.elements.max.value)));
+            const max = Math.max(1, parseInt(form.elements.max.value));
+
             actor.update({
               [`system.resources.${resourceKey}.value`]: value,
               [`system.resources.${resourceKey}.max`]: max
             });
           }
         },
-        cancel: {
+        {
+          action: "cancel",
           label: "Annuler"
         }
-      },
-      default: "update",
-      render: html => {
+      ],
+      render: (event, dialog) => {
+        const root = dialog.element;
         // Gestion des boutons d'impact
-        html.find('.impact-button').click(ev => {
-          ev.preventDefault();
-          const btn = ev.currentTarget;
-          const impactValue = parseInt(btn.dataset.value);
-          const input = html.find('input[name="value"]');
-          const currentValue = parseInt(input.val());
-          const maxValue = parseInt(html.find('input[name="max"]').val());
-          
-          // Calcul de la nouvelle valeur
-          const newValue = Math.max(0, Math.min(currentValue + impactValue, maxValue));
-          input.val(newValue);
+        root.querySelectorAll(".impact-button").forEach(btn => {
+          btn.addEventListener("click", ev => {
+            ev.preventDefault();
+            const impactValue = parseInt(btn.dataset.value);
+            const input = root.querySelector('input[name="value"]');
+            const currentValue = parseInt(input.value);
+            const maxValue = parseInt(root.querySelector('input[name="max"]').value);
+
+            // Calcul de la nouvelle valeur
+            input.value = Math.max(0, Math.min(currentValue + impactValue, maxValue));
+          });
         });
       }
     });
-    
-    d.render(true);
   }
-  
+
   /**
    * Obtient le nom localisé d'une ressource
    * @param {string} resourceKey - La clé de la ressource

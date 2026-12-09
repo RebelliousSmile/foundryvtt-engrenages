@@ -98,17 +98,14 @@ Hooks.once("init", async function() {
     CONFIG.Actor.documentClass = EngrenagesActor;
     CONFIG.Item.documentClass = EngrenagesItem;
     
-    // Initialisation des types d'acteurs de base (personnage et PNJ)
-    // Les véhicules et organisations seront ajoutés conditionnellement dans le hook ready
-    const baseActorTypes = {
-        character: EngrenagesConfig.actorTypes.character,
-        npc: EngrenagesConfig.actorTypes.npc
+    // Libellés des types d'acteurs (clés TYPES.Actor.* de lang/*.json), lus par Actor.createDialog
+    CONFIG.Actor.typeLabels = {
+        character: "TYPES.Actor.character",
+        npc: "TYPES.Actor.npc",
+        vehicle: "TYPES.Actor.vehicle",
+        organization: "TYPES.Actor.organization"
     };
-    
-    // Mettre à jour les types d'acteurs disponibles
-    CONFIG.Actor.types = Object.keys(baseActorTypes);
     CONFIG.engrenages = CONFIG.engrenages || {};
-    CONFIG.engrenages.actorTypes = baseActorTypes;
     
     // Enregistrement des feuilles de personnage
     foundry.documents.collections.Actors.unregisterSheet("core", ActorSheet);
@@ -177,25 +174,6 @@ Hooks.once("init", async function() {
     
     // Initialisation du gestionnaire de traits
     TraitManager.init();
-    
-    // Filtrage des types d'acteurs disponibles en fonction des options activées
-    Hooks.on("renderDialog", (dialog, html, data) => {
-        // Vérifie si c'est le dialogue de création d'acteur
-        if (dialog.data.title === game.i18n.localize("ACTOR.Create")) {
-            const vehiclesEnabled = game.settings.get("engrenages", "modules.vehicles");
-            const organizationsEnabled = game.settings.get("engrenages", "modules.organizations");
-            
-            // Si l'option 'vehicles' n'est pas activée, masquer le type 'vehicle'
-            if (!vehiclesEnabled) {
-                html.find('option[value="vehicle"]').remove();
-            }
-            
-            // Si l'option 'organizations' n'est pas activée, masquer le type 'organization'
-            if (!organizationsEnabled) {
-                html.find('option[value="organization"]').remove();
-            }
-        }
-    });
 });
 
 /**
@@ -216,47 +194,11 @@ Hooks.once("ready", async function() {
     
     // Initialisation du gestionnaire de jauges
     GaugeManager.init();
-    
-    // Vérifier les paramètres des modules optionnels
-    const vehiclesEnabled = game.settings.get("engrenages", "modules.vehicles");
-    const organizationsEnabled = game.settings.get("engrenages", "modules.organizations");
-    
-    // Mettre à jour les types d'acteurs disponibles si nécessaire
-    if (vehiclesEnabled || organizationsEnabled) {
-        // Créer une copie des types d'acteurs de base
-        const updatedActorTypes = { ...CONFIG.engrenages.actorTypes };
-        
-        // Ajouter les types d'acteurs activés
-        if (vehiclesEnabled) {
-            updatedActorTypes.vehicle = EngrenagesConfig.actorTypes.vehicle;
-            CONFIG.Actor.types.push("vehicle");
-        }
-        
-        if (organizationsEnabled) {
-            updatedActorTypes.organization = EngrenagesConfig.actorTypes.organization;
-            CONFIG.Actor.types.push("organization");
-        }
-        
-        // Mettre à jour la configuration
-        CONFIG.engrenages.actorTypes = updatedActorTypes;
-        
-        // Mettre à jour les étiquettes des types d'acteurs
-        game.i18n.translations.ACTOR.TypeCharacter = game.i18n.localize(EngrenagesConfig.actorTypes.character);
-        game.i18n.translations.ACTOR.TypeNpc = game.i18n.localize(EngrenagesConfig.actorTypes.npc);
-        
-        if (vehiclesEnabled) {
-            game.i18n.translations.ACTOR.TypeVehicle = game.i18n.localize(EngrenagesConfig.actorTypes.vehicle);
-        }
-        
-        if (organizationsEnabled) {
-            game.i18n.translations.ACTOR.TypeOrganization = game.i18n.localize(EngrenagesConfig.actorTypes.organization);
-        }
-    }
 });
 
 /**
  * Hook pour les messages de chat
  */
-Hooks.on("renderChatMessage", (app, html, data) => {
-    EngrenagesRoll.activateListeners(app, html, data);
+Hooks.on("renderChatMessageHTML", (message, html) => {
+    EngrenagesRoll.activateListeners(message, html);
 });

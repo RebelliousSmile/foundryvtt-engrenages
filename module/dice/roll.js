@@ -267,12 +267,13 @@ export class EngrenagesRoll {
     /**
      * Active les écouteurs d'événements pour les messages de chat
      * @param {ChatMessage} message - Le message de chat
-     * @param {jQuery} html - Le contenu HTML du message
-     * @param {Object} data - Les données du message
+     * @param {HTMLElement} html - Le contenu HTML du message
      */
-    static activateListeners(message, html, data) {
+    static activateListeners(message, html) {
         // Boutons de relance
-        html.find('.engrenages-roll-button').click(this._onRollButton.bind(this));
+        html.querySelectorAll(".engrenages-roll-button").forEach(button => {
+            button.addEventListener("click", this._onRollButton.bind(this));
+        });
     }
     
     /**

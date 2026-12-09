@@ -4,6 +4,22 @@
  */
 
 export const EngrenagesConfig = {
+    /**
+     * Types d'acteurs proposés à la création, selon les modules optionnels activés.
+     * Source unique du filtrage (voir EngrenagesActor.createDialog).
+     * @returns {string[]} Clés des types d'acteurs disponibles
+     */
+    getAvailableActorTypes() {
+        const isEnabled = id => {
+            const key = `engrenages.modules.${id}`;
+            return game.settings.settings.has(key) && game.settings.get("engrenages", `modules.${id}`);
+        };
+        const types = ["character", "npc"];
+        if (isEnabled("vehicles")) types.push("vehicle");
+        if (isEnabled("organizations")) types.push("organization");
+        return types;
+    },
+    
     // Types d'acteurs
     actorTypes: {
         character: "ENGRENAGES.ActorType.Character",
