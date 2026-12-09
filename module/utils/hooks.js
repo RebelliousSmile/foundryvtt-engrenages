@@ -20,9 +20,6 @@ export class EngrenagesHooks {
         
         // Hook pour la mise à jour des objets
         Hooks.on("updateItem", this._onUpdateItem.bind(this));
-        
-        // Hook pour l'initialisation des modules optionnels
-        Hooks.on("ready", this._initOptionalModules.bind(this));
     }
     
     /**
@@ -120,41 +117,6 @@ export class EngrenagesHooks {
                         item: item.name
                     }));
                 }
-            }
-        }
-    }
-    
-    /**
-     * Initialise les modules optionnels
-     * @private
-     */
-    static _initOptionalModules() {
-        console.log("Engrenages | Initialisation des modules optionnels");
-        
-        // Vérification que la configuration est disponible
-        if (!CONFIG.engrenages || !CONFIG.engrenages.config || !CONFIG.engrenages.config.optionalModules) {
-            console.warn("Engrenages | La configuration des modules optionnels n'est pas disponible");
-            return;
-        }
-        
-        // Parcours des modules optionnels
-        for (const [key, module] of Object.entries(CONFIG.engrenages.config.optionalModules)) {
-            // Vérification si le module est activé
-            if (EngrenagesSettings.isModuleEnabled(key)) {
-                console.log(`Engrenages | Module ${key} activé`);
-                
-                // Chargement dynamique du module
-                import(`../optional/${key}.js`)
-                    .then(module => {
-                        // Initialisation du module
-                        if (module.default && typeof module.default.init === "function") {
-                            module.default.init();
-                            console.log(`Engrenages | Module ${key} initialisé`);
-                        }
-                    })
-                    .catch(error => {
-                        console.error(`Engrenages | Erreur lors du chargement du module ${key}:`, error);
-                    });
             }
         }
     }
