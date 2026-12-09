@@ -7,6 +7,7 @@
         <a class="item {{tabs.traits.cssClass}}" data-action="tab" data-group="primary" data-tab="traits">{{localize "ENGRENAGES.Tabs.Traits"}}</a>
         <a class="item {{tabs.equipement.cssClass}}" data-action="tab" data-group="primary" data-tab="equipement">{{localize "ENGRENAGES.Tabs.Equipement"}}</a>
         <a class="item {{tabs.background.cssClass}}" data-action="tab" data-group="primary" data-tab="background">{{localize "ENGRENAGES.Tabs.Background"}}</a>
+        <a class="item {{tabs.informations.cssClass}}" data-action="tab" data-group="primary" data-tab="informations">{{localize "ENGRENAGES.Tabs.Informations"}}</a>
     </nav>
     
     <section class="sheet-body">
@@ -35,12 +36,6 @@
             </div>
             <div class="info-row">
                 <div class="info-field">
-                    <label class="info-label">Règles optionnelles</label>
-                    <span class="regles-optionnelles{{#unless reglesOptionnelles}} vide{{/unless}}" title="À modifier dans les réglages du système">{{#if reglesOptionnelles}}{{reglesOptionnelles}}{{else}}Aucune{{/if}}</span>
-                </div>
-            </div>
-            <div class="info-row">
-                <div class="info-field">
                     <label class="info-label">Arme</label>
                     <span class="equipement-principal{{#unless armePrincipale}} vide{{/unless}}" title="Première arme de l'onglet Équipement">{{#if armePrincipale}}{{armePrincipale}}{{else}}Aucune{{/if}}</span>
                 </div>
@@ -57,8 +52,9 @@
             {{!-- Compétences Physiques --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <span class="category-name">Physique</span>
                     <a class="gauge-badge" data-action="editGauge" data-gauge="physique" data-label="Physique" title="Jauge physique : cliquer pour modifier">{{system.gauges.physique.value}}/{{system.gauges.physique.max}}</a>
+                    <span class="category-name">Physique</span>
+                    {{#if owner}}<a class="ajouter-competence" data-action="addCompetenceLibre" data-category="physique" title="{{localize "ENGRENAGES.CompetencesLibres.Add"}}"><i class="fas fa-plus"></i></a>{{/if}}
                 </h2>
                 <div class="liste-competences">
                     {{!-- Athlétisme --}}
@@ -110,6 +106,7 @@
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="tir"}}
+                    {{> "systems/engrenages/templates/actors/parts/competences-libres.html" categorie="physique"}}
                 </div>
                 
                 {{!-- Spécialisations Physiques --}}
@@ -119,8 +116,9 @@
             {{!-- Compétences Mentales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <span class="category-name">Mental</span>
                     <a class="gauge-badge" data-action="editGauge" data-gauge="mental" data-label="Mental" title="Jauge mental : cliquer pour modifier">{{system.gauges.mental.value}}/{{system.gauges.mental.max}}</a>
+                    <span class="category-name">Mental</span>
+                    {{#if owner}}<a class="ajouter-competence" data-action="addCompetenceLibre" data-category="mental" title="{{localize "ENGRENAGES.CompetencesLibres.Add"}}"><i class="fas fa-plus"></i></a>{{/if}}
                 </h2>
                 <div class="liste-competences">
                     {{!-- Citadin --}}
@@ -163,7 +161,8 @@
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="traumatologie"}}
                     
-                    {{!-- Compétence personnalisée --}}
+                    {{!-- Ancienne compétence libre unique : affichée tant qu'elle contient quelque chose --}}
+                    {{#if customHeritee}}
                     <div class="competence-item custom-competence">
                         <div class="nom-competence">
                             <input type="text" name="system.mental.custom.name" value="{{system.mental.custom.name}}" placeholder="Autre compétence"/>
@@ -174,6 +173,8 @@
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="custom"}}
+                    {{/if}}
+                    {{> "systems/engrenages/templates/actors/parts/competences-libres.html" categorie="mental"}}
                 </div>
                 
                 {{!-- Spécialisations Mentales --}}
@@ -183,8 +184,9 @@
             {{!-- Compétences Sociales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <span class="category-name">Social</span>
                     <a class="gauge-badge" data-action="editGauge" data-gauge="social" data-label="Social" title="Jauge social : cliquer pour modifier">{{system.gauges.social.value}}/{{system.gauges.social.max}}</a>
+                    <span class="category-name">Social</span>
+                    {{#if owner}}<a class="ajouter-competence" data-action="addCompetenceLibre" data-category="social" title="{{localize "ENGRENAGES.CompetencesLibres.Add"}}"><i class="fas fa-plus"></i></a>{{/if}}
                 </h2>
                 <div class="liste-competences">
                     {{!-- Argutie --}}
@@ -236,6 +238,7 @@
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="representation"}}
+                    {{> "systems/engrenages/templates/actors/parts/competences-libres.html" categorie="social"}}
                 </div>
                 
                 {{!-- Spécialisations Sociales --}}
@@ -246,8 +249,9 @@
             {{#if occulteActif}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    <span class="category-name">{{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}</span>
                     <a class="gauge-badge" data-action="editGauge" data-gauge="occulte" data-label="Occulte" title="Jauge occulte : cliquer pour modifier">{{system.gauges.occulte.value}}/{{system.gauges.occulte.max}}</a>
+                    <span class="category-name">{{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}</span>
+                    {{#if owner}}<a class="ajouter-competence" data-action="addCompetenceLibre" data-category="occulte" title="{{localize "ENGRENAGES.CompetencesLibres.Add"}}"><i class="fas fa-plus"></i></a>{{/if}}
                 </h2>
                 <div class="liste-competences">
                     {{!-- Rituel --}}
@@ -279,6 +283,7 @@
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence="artefact"}}
+                    {{> "systems/engrenages/templates/actors/parts/competences-libres.html" categorie="occulte"}}
                 </div>
                 
                 {{!-- Spécialisations Occultes --}}
@@ -353,6 +358,23 @@
                 <prose-mirror name="system.biography" value="{{system.biography}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedBiography}}}</prose-mirror>
                 <h2 class="section-title">{{localize "ENGRENAGES.Background.Notes"}}</h2>
                 <prose-mirror name="system.notes" value="{{system.notes}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedNotes}}}</prose-mirror>
+            </div>
+        </div>
+
+        {{!-- Section Informations : règles optionnelles du monde --}}
+        <div class="tab {{tabs.informations.cssClass}}" data-group="primary" data-tab="informations">
+            <div class="informations-section">
+                <h2 class="section-title">{{localize "ENGRENAGES.Informations.OptionalTitle"}}</h2>
+                {{#if reglesActives.length}}
+                <ul class="regles-actives">
+                    {{#each reglesActives}}
+                    <li><strong>{{nom}}</strong>{{#if description}} <span class="regle-description">{{description}}</span>{{/if}}</li>
+                    {{/each}}
+                </ul>
+                {{else}}
+                <p class="aucun-equipement">{{localize "ENGRENAGES.Informations.OptionalNone"}}</p>
+                {{/if}}
+                <p class="regles-aide">{{localize "ENGRENAGES.Informations.OptionalHint"}}</p>
             </div>
         </div>
     </section>

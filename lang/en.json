@@ -281,7 +281,8 @@
     "Tabs": {
       "Attributes": "Attributes",
       "Description": "Description",
-      "Background": "Background"
+      "Background": "Background",
+      "Informations": "Information"
     },
     "Description": "Description",
     "Effects": "Effects",
@@ -310,6 +311,17 @@
     "SheetGauge": "Gauge Sheet",
     "Traits": "Traits",
     "Attributes": "Attributes",
+    "Informations": {
+      "OptionalTitle": "Optional rules",
+      "OptionalNone": "No optional rule enabled.",
+      "OptionalHint": "Change them in the system settings."
+    },
+    "CompetencesLibres": {
+      "Add": "Add a skill",
+      "New": "New skill",
+      "Delete": "Delete the skill",
+      "DeleteConfirm": "Do you really want to delete this skill and its specializations?"
+    },
     "Edit": "Edit",
     "Delete": "Delete",
     "Biography": {

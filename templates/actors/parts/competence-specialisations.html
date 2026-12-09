@@ -1,6 +1,6 @@
 {{!-- Spécialisations rattachées à une compétence (catégorie + compétence ; compétence vide = anciennes spécialisations sans compétence) --}}
 <div class="competence-specialisations{{#unless competence}} orphelines{{/unless}}">
-    {{#each system.specialisations as |specialisation id|}}
+    {{#each @root.system.specialisations as |specialisation id|}}
     {{#if (eq specialisation.category ../categorie)}}
     {{#if (eq specialisation.competence ../competence)}}
     <div class="specialisation-item" data-specialisation-id="{{id}}">

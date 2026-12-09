@@ -25,7 +25,8 @@
       "Equipement": "Équipement",
       "Attributes": "Attributs",
       "Description": "Description",
-      "Background": "Background"
+      "Background": "Background",
+      "Informations": "Informations"
     },
     "Fields": {
       "Physique": "Physique",
@@ -344,6 +345,17 @@
     "SheetGauge": "Feuille de Jauge",
     "Traits": "Traits",
     "Attributes": "Attributs",
+    "Informations": {
+      "OptionalTitle": "Règles optionnelles",
+      "OptionalNone": "Aucune règle optionnelle activée.",
+      "OptionalHint": "À modifier dans les réglages du système."
+    },
+    "CompetencesLibres": {
+      "Add": "Ajouter une compétence",
+      "New": "Nouvelle compétence",
+      "Delete": "Supprimer la compétence",
+      "DeleteConfirm": "Voulez-vous vraiment supprimer cette compétence et ses spécialisations ?"
+    },
     "Edit": "Modifier",
     "Delete": "Supprimer",
     "Biography": {

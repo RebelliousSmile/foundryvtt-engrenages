@@ -5,7 +5,9 @@
 
 - Fenêtre de préparation du jet : titre « Jet : <compétence> », fond de parchemin et texte lisible (au lieu du fond prune foncé du thème) ; chaque trait occupe une ligne avec son nom sur toute la largeur et deux boutons « +valeur » / « −valeur » (un seul actif à la fois) à la place de la liste déroulante.
 - Équipement : quatre listes (armes, armures, matériel, possessions) au lieu d'une seule, disposées sur deux colonnes (armes et matériel à gauche, armures et possessions à droite), chacune avec son bouton « + » qui crée un objet du bon type ; chaque ligne affiche directement la valeur, le poids et la quantité (et les dégâts ou la protection pour les armes et armures), sans ouvrir l'objet. Le type « Consommable » devient « Possession ».
-- Fiche personnage : la première arme et la première armure de l'onglet Équipement sont rappelées sous « Règles optionnelles », visibles depuis tous les onglets.
+- Fiche personnage : la première arme et la première armure de l'onglet Équipement sont rappelées dans l'en-tête, visibles depuis tous les onglets.
+- Compétences : chaque catégorie affiche sa jauge à gauche et un bouton « + » à droite, qui ajoute une compétence libre (nom et valeur modifiables, jet par le d6, spécialisations rattachées, suppression avec confirmation), comme en v12. L'ancienne compétence libre unique du mental reste visible tant qu'elle est remplie.
+- Fiche personnage : la ligne « Règles optionnelles » quitte l'en-tête pour un cinquième onglet « Informations », qui liste les règles activées avec leur description.
 - Fenêtres du système (fiches, fenêtre de jet) : la barre de titre reprend le fond du thème et un titre clair, au lieu d'un gris translucide où le titre se lisait mal.
 
 ## v2.0.6

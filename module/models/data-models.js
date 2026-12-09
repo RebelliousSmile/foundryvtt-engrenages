@@ -230,6 +230,12 @@ function defineGaugesSchema() {
 function defineSpecialisationsSchema() {
     return {
         // Indexées par identifiant : suppression par `system.specialisations.<id> = _del`
+        // Compétences libres ajoutées par le joueur dans une catégorie, indexées par identifiant
+        competencesLibres: new fields.TypedObjectField(new fields.SchemaField({
+            name: new fields.StringField({ initial: "" }),
+            category: new fields.StringField({ initial: "" }),
+            value: new fields.NumberField({ initial: 0, min: 0, max: 10 })
+        })),
         specialisations: new fields.TypedObjectField(new fields.SchemaField({
             name: new fields.StringField({ initial: "" }),
             category: new fields.StringField({ initial: "" }),

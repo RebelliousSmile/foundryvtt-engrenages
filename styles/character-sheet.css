@@ -43,7 +43,7 @@
 
 .engrenages .avatar-acteur {
     grid-column: 1;
-    grid-row: 1 / span 6;
+    grid-row: 1 / span 3;
     width: 84px;
     height: 84px;
     margin: 0;
@@ -69,7 +69,6 @@
     font-weight: bold;
 }
 
-.engrenages .regles-optionnelles,
 .engrenages .equipement-principal {
     flex: 1;
     min-width: 0;
@@ -78,7 +77,6 @@
     white-space: nowrap;
 }
 
-.engrenages .regles-optionnelles.vide,
 .engrenages .equipement-principal.vide {
     font-style: italic;
     opacity: 0.7;
@@ -762,8 +760,58 @@
 .engrenages .category-title {
     display: flex;
     align-items: baseline;
-    justify-content: center;
     gap: 10px;
+}
+
+.engrenages .category-title .category-name {
+    flex: 1;
+    text-align: center;
+}
+
+/* Bouton « + » à droite du titre : ajoute une compétence libre à la catégorie */
+.engrenages .category-title .ajouter-competence {
+    color: #555;
+    cursor: pointer;
+}
+
+.engrenages .category-title .ajouter-competence:hover {
+    color: #000;
+}
+
+/* Compétence libre : nom modifiable et bouton de suppression */
+.engrenages .competence-libre .nom-competence input {
+    width: 100%;
+    font-size: 14px;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #000;
+    border-radius: 0;
+}
+
+.engrenages .competence-libre .supprimer-competence {
+    margin-left: 6px;
+    color: #555;
+    cursor: pointer;
+}
+
+.engrenages .competence-libre .supprimer-competence:hover {
+    color: #000;
+}
+
+/* Onglet Informations */
+.engrenages .regles-actives {
+    margin: 0 0 10px;
+    padding-left: 18px;
+}
+
+.engrenages .regle-description {
+    color: #555;
+}
+
+.engrenages .regles-aide {
+    color: #555;
+    font-style: italic;
 }
 
 .engrenages .category-title .gauge-badge {

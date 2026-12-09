@@ -1,0 +1,14 @@
+{{!-- Compétences libres d'une catégorie (paramètre : categorie) --}}
+{{#each (lookup competencesLibres categorie) as |libre|}}
+<div class="element-competence competence-libre" data-libre-id="{{libre.id}}">
+    <div class="nom-competence">
+        <input type="text" class="nom-competence-libre" name="system.competencesLibres.{{libre.id}}.name" value="{{libre.name}}" placeholder="Nom de la compétence"/>
+    </div>
+    <div class="competence-value">
+        <input type="text" name="system.competencesLibres.{{libre.id}}.value" value="{{libre.value}}" data-dtype="Number"/>
+        <a class="lancer-competence" data-action="rollCompetence" title="Lancer les dés" aria-label="Lancer les dés"><i class="fas fa-dice-d6"></i></a>
+    </div>
+    <a class="supprimer-competence" data-action="deleteCompetenceLibre" title="{{localize "ENGRENAGES.CompetencesLibres.Delete"}}"><i class="fas fa-trash"></i></a>
+</div>
+{{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie=libre.categorie competence=libre.cle}}
+{{/each}}

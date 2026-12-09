@@ -27,6 +27,8 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             editGauge: EngrenagesCharacterSheet.#onEditGauge,
             addSpecialisation: EngrenagesCharacterSheet.#onAddSpecialisation,
             deleteSpecialisation: EngrenagesCharacterSheet.#onDeleteSpecialisation,
+            addCompetenceLibre: EngrenagesCharacterSheet.#onAddCompetenceLibre,
+            deleteCompetenceLibre: EngrenagesCharacterSheet.#onDeleteCompetenceLibre,
             addTrait: EngrenagesCharacterSheet.#onAddTrait,
             editTrait: EngrenagesCharacterSheet.#onEditTrait,
             deleteTrait: EngrenagesCharacterSheet.#onDeleteTrait,
@@ -46,7 +48,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
     static TABS = {
         primary: {
             initial: "competences",
-            tabs: [{ id: "competences" }, { id: "traits" }, { id: "equipement" }, { id: "background" }]
+            tabs: [{ id: "competences" }, { id: "traits" }, { id: "equipement" }, { id: "background" }, { id: "informations" }]
         }
     };
 
@@ -55,6 +57,14 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const context = await super._prepareContext(options);
         // Le domaine occulte est une option du monde (réglage « skills.config »)
         context.occulteActif = game.settings.get("engrenages", "skills.config")?.enableOcculte ?? true;
+        // Compétences libres de chaque catégorie, avec la clé qui les relie à leurs spécialisations
+        context.competencesLibres = { physique: [], mental: [], social: [], occulte: [] };
+        for (const [id, libre] of Object.entries(context.system.competencesLibres ?? {})) {
+            context.competencesLibres[libre.category]?.push({ id, cle: `libre-${id}`, categorie: libre.category, name: libre.name, value: libre.value });
+        }
+        // Ancienne compétence libre unique du domaine mental : affichée tant qu'elle contient quelque chose
+        const heritee = context.system.mental?.custom;
+        context.customHeritee = Boolean(heritee?.name || heritee?.value);
         // Valeur d'une spécialisation : celle de sa compétence + bonus fixe
         for (const specialisation of Object.values(context.system.specialisations ?? {})) {
             if (!specialisation.competence) continue;
@@ -86,21 +96,23 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         // Anciens emplacements de texte libre, à convertir en objets
         context.anciensEmplacements = this.#anciensEmplacements();
         // Règles optionnelles retenues pour le monde (réglages du système)
-        context.reglesOptionnelles = this.#reglesOptionnelles();
+        context.reglesActives = this.#reglesOptionnelles();
         return context;
     }
 
     /**
-     * Noms des règles optionnelles activées dans les réglages du monde.
-     * @returns {string} Noms séparés par des virgules, vide si aucune
+     * Règles optionnelles activées dans les réglages du monde.
+     * @returns {Array<{nom: string, description: string}>}
      */
     #reglesOptionnelles() {
         return Object.values(EngrenagesConfig.optionalModules)
             .filter(regle => regle.id !== "univers")
             .filter(regle => game.settings.settings.has(`engrenages.modules.${regle.id}`)
                 && game.settings.get("engrenages", `modules.${regle.id}`))
-            .map(regle => game.i18n.localize(regle.name))
-            .join(", ");
+            .map(regle => ({
+                nom: game.i18n.localize(regle.name),
+                description: regle.description ? game.i18n.localize(regle.description) : ""
+            }));
     }
 
     /**
@@ -120,7 +132,10 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
      * @returns {number}
      */
     #totalCompetence(categorie, competence) {
-        const donnees = this.actor.system[categorie]?.[competence];
+        // Compétence libre : clé « libre-<identifiant> »
+        const donnees = competence.startsWith("libre-")
+            ? this.actor.system.competencesLibres?.[competence.slice(6)]
+            : this.actor.system[categorie]?.[competence];
         return parseInt(donnees?.value) || 0;
     }
 
@@ -136,13 +151,16 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const parties = champ?.getAttribute("name")?.split(".");
         if (!parties || parties.length < 4) return;
 
-        const [, categorie, nomCompetence] = parties;
-        const competence = this.actor.system[categorie]?.[nomCompetence];
+        // Compétence libre : system.competencesLibres.<identifiant>.value
+        const libre = parties[1] === "competencesLibres";
+        const competence = libre ? this.actor.system.competencesLibres?.[parties[2]] : this.actor.system[parties[1]]?.[parties[2]];
         if (!competence) return;
+        const categorie = libre ? competence.category : parties[1];
+        const nomCompetence = libre ? `libre-${parties[2]}` : parties[2];
 
         const groupe = { physique: "Physiques", mental: "Mentales", social: "Sociales", occulte: "Occultes" }[categorie];
         const cleLangue = `ENGRENAGES.Competences${groupe}.${nomCompetence}`;
-        const etiquette = nomCompetence === "custom" && competence.name
+        const etiquette = (libre || nomCompetence === "custom") && competence.name
             ? competence.name
             : (game.i18n.has(cleLangue) ? game.i18n.localize(cleLangue) : nomCompetence);
 
@@ -313,6 +331,53 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         if (!confirme) return;
 
         await this.actor.update({ [`system.specialisations.${id}`]: _del });
+    }
+
+    /**
+     * Ajoute une compétence libre à la catégorie du bouton.
+     * @this {EngrenagesCharacterSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
+     */
+    static async #onAddCompetenceLibre(event, target) {
+        const { category } = target.dataset;
+        if (!category) return;
+
+        const id = foundry.utils.randomID(16);
+        await this.actor.update({
+            [`system.competencesLibres.${id}`]: {
+                name: game.i18n.localize("ENGRENAGES.CompetencesLibres.New"),
+                category,
+                value: 0
+            }
+        });
+
+        // Le nom est sélectionné : il suffit de taper pour le remplacer
+        await this.render();
+        this.element.querySelector(`[name="system.competencesLibres.${id}.name"]`)?.select();
+    }
+
+    /**
+     * Supprime la compétence libre de la ligne et ses spécialisations, après confirmation.
+     * @this {EngrenagesCharacterSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
+     */
+    static async #onDeleteCompetenceLibre(event, target) {
+        const id = target.closest(".competence-libre")?.dataset.libreId;
+        if (!id) return;
+
+        const confirme = await this._confirm(
+            game.i18n.localize("ENGRENAGES.CompetencesLibres.Delete"),
+            game.i18n.localize("ENGRENAGES.CompetencesLibres.DeleteConfirm")
+        );
+        if (!confirme) return;
+
+        const miseAJour = { [`system.competencesLibres.${id}`]: _del };
+        for (const [idSpecialisation, specialisation] of Object.entries(this.actor.system.specialisations ?? {})) {
+            if (specialisation.competence === `libre-${id}`) miseAJour[`system.specialisations.${idSpecialisation}`] = _del;
+        }
+        await this.actor.update(miseAJour);
     }
 
     /**
