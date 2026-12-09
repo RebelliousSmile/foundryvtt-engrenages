@@ -39,6 +39,16 @@
                     <span class="regles-optionnelles{{#unless reglesOptionnelles}} vide{{/unless}}" title="À modifier dans les réglages du système">{{#if reglesOptionnelles}}{{reglesOptionnelles}}{{else}}Aucune{{/if}}</span>
                 </div>
             </div>
+            <div class="info-row">
+                <div class="info-field">
+                    <label class="info-label">Arme</label>
+                    <span class="equipement-principal{{#unless armePrincipale}} vide{{/unless}}" title="Première arme de l'onglet Équipement">{{#if armePrincipale}}{{armePrincipale}}{{else}}Aucune{{/if}}</span>
+                </div>
+                <div class="info-field">
+                    <label class="info-label">Armure</label>
+                    <span class="equipement-principal{{#unless armurePrincipale}} vide{{/unless}}" title="Première armure de l'onglet Équipement">{{#if armurePrincipale}}{{armurePrincipale}}{{else}}Aucune{{/if}}</span>
+                </div>
+            </div>
         </div>
         
         {{!-- Section Compétences --}}
@@ -286,31 +296,41 @@
         {{!-- Section Équipement --}}
         <div class="tab {{tabs.equipement.cssClass}}" data-group="primary" data-tab="equipement">
         <div class="equipment-section">
-            <div class="section-header">
-                <h2>{{localize "ENGRENAGES.Tabs.Equipement"}}</h2>
-                {{#if owner}}
-                <div class="controls">
-                    <a class="ajouter-equipement" data-action="addEquipment" title="{{localize "ENGRENAGES.Equipment.Add"}}"><i class="fas fa-plus"></i></a>
-                </div>
-                {{/if}}
-            </div>
-
-            <div class="liste-equipement">
-                {{#each equipements as |objet|}}
-                <div class="element-equipement" data-item-id="{{objet.id}}">
-                    <div class="nom-equipement">{{objet.name}}{{#if objet.quantite}} <span class="quantite-equipement">×{{objet.quantite}}</span>{{/if}}</div>
-                    <div class="type-equipement">{{objet.typeLibelle}}</div>
+            {{#each groupesEquipement as |groupe|}}
+            <div class="groupe-equipement" data-type="{{groupe.type}}">
+                <div class="section-header">
+                    <h2>{{groupe.titre}}</h2>
                     {{#if ../owner}}
-                    <div class="controles-equipement">
-                        <a data-action="editEquipment" title="{{localize "ENGRENAGES.Edit"}}"><i class="fas fa-edit"></i></a>
-                        <a data-action="deleteEquipment" title="{{localize "ENGRENAGES.Equipment.Delete"}}"><i class="fas fa-trash"></i></a>
+                    <div class="controls">
+                        <a class="ajouter-equipement" data-action="addEquipment" data-type="{{groupe.type}}" title="{{localize "ENGRENAGES.Equipment.Add"}}"><i class="fas fa-plus"></i></a>
                     </div>
                     {{/if}}
                 </div>
-                {{else}}
-                <p class="aucun-equipement">{{localize "ENGRENAGES.Equipment.Empty"}}</p>
-                {{/each}}
+
+                <div class="liste-equipement">
+                    {{#each groupe.objets as |objet|}}
+                    <div class="element-equipement" data-item-id="{{objet.id}}">
+                        <div class="nom-equipement">{{objet.name}}</div>
+                        <div class="stats-equipement">
+                            {{#if groupe.arme}}{{#if objet.degats}}<span class="stat-equipement"><em>{{localize "ENGRENAGES.Equipment.Damage"}}</em> {{objet.degats}}</span>{{/if}}{{/if}}
+                            {{#if groupe.armure}}<span class="stat-equipement"><em>{{localize "ENGRENAGES.Equipment.Protection"}}</em> {{objet.protection}}</span>{{/if}}
+                            <span class="stat-equipement"><em>{{localize "ENGRENAGES.Equipment.Value"}}</em> {{objet.valeur}}</span>
+                            <span class="stat-equipement"><em>{{localize "ENGRENAGES.Equipment.Weight"}}</em> {{objet.poids}}</span>
+                            <span class="stat-equipement"><em>{{localize "ENGRENAGES.Equipment.Quantity"}}</em> {{objet.quantite}}</span>
+                        </div>
+                        {{#if ../../owner}}
+                        <div class="controles-equipement">
+                            <a data-action="editEquipment" title="{{localize "ENGRENAGES.Edit"}}"><i class="fas fa-edit"></i></a>
+                            <a data-action="deleteEquipment" title="{{localize "ENGRENAGES.Equipment.Delete"}}"><i class="fas fa-trash"></i></a>
+                        </div>
+                        {{/if}}
+                    </div>
+                    {{else}}
+                    <p class="aucun-equipement">{{localize "ENGRENAGES.Equipment.Empty"}}</p>
+                    {{/each}}
+                </div>
             </div>
+            {{/each}}
 
             {{#if anciensEmplacements.length}}
             <div class="anciens-emplacements">

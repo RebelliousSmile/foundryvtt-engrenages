@@ -67,11 +67,17 @@
       "Quantity": "Quantity",
       "Damage": "Damage",
       "Protection": "Protection",
+      "Lists": {
+        "Weapon": "Weapons",
+        "Armor": "Armor",
+        "Gear": "Gear",
+        "Consumable": "Possessions"
+      },
       "Types": {
         "Weapon": "Weapon",
         "Armor": "Armor",
         "Gear": "Gear",
-        "Consumable": "Consumable"
+        "Consumable": "Possession"
       },
       "New": "New item",
       "Add": "Add an item",

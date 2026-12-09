@@ -9,6 +9,14 @@ import { BaseActorSheet } from "./base-actor-sheet.js";
 /** Bonus fixe d'une spécialisation appliquée à un jet */
 const SPECIALISATION_BONUS = 2;
 
+/** Types d'équipement, dans l'ordre des listes de l'onglet Équipement (clé de langue de la liste). */
+const TYPES_EQUIPEMENT = [
+    { type: "weapon", cle: "Weapon" },
+    { type: "armor", cle: "Armor" },
+    { type: "gear", cle: "Gear" },
+    { type: "consumable", cle: "Consumable" }
+];
+
 export class EngrenagesCharacterSheet extends BaseActorSheet {
     /** @override */
     static DEFAULT_OPTIONS = {
@@ -52,13 +60,29 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             if (!specialisation.competence) continue;
             specialisation.total = this.#totalCompetence(specialisation.category, specialisation.competence) + SPECIALISATION_BONUS;
         }
-        // Équipement : les objets de type « equipment » portés par le personnage
-        context.equipements = this.actor.items.filter(i => i.type === "equipment").map(objet => ({
-            id: objet.id,
-            name: objet.name,
-            quantite: objet.system.quantity > 1 ? objet.system.quantity : 0,
-            typeLibelle: game.i18n.localize(`ENGRENAGES.Equipment.Types.${(objet.system.equipmentType ?? "gear").capitalize()}`)
+        // Équipement : les objets « equipment » du personnage, en une liste par type
+        const objets = this.actor.items.filter(i => i.type === "equipment");
+        context.groupesEquipement = TYPES_EQUIPEMENT.map(({ type, cle }) => ({
+            type,
+            titre: game.i18n.localize(`ENGRENAGES.Equipment.Lists.${cle}`),
+            arme: type === "weapon",
+            armure: type === "armor",
+            objets: objets.filter(o => (o.system.equipmentType ?? "gear") === type).map(objet => ({
+                id: objet.id,
+                name: objet.name,
+                valeur: objet.system.value,
+                poids: objet.system.weight,
+                quantite: objet.system.quantity,
+                degats: objet.system.damage,
+                protection: objet.system.protection
+            }))
         }));
+        // Première arme et première armure, rappelées en permanence sous l'en-tête
+        const premier = type => objets.find(o => o.system.equipmentType === type);
+        const arme = premier("weapon");
+        const armure = premier("armor");
+        context.armePrincipale = arme ? `${arme.name}${arme.system.damage ? ` (${arme.system.damage})` : ""}` : "";
+        context.armurePrincipale = armure ? `${armure.name}${armure.system.protection ? ` (${armure.system.protection})` : ""}` : "";
         // Anciens emplacements de texte libre, à convertir en objets
         context.anciensEmplacements = this.#anciensEmplacements();
         // Règles optionnelles retenues pour le monde (réglages du système)
@@ -342,13 +366,16 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
     }
 
     /**
-     * Ajoute un objet d'équipement au personnage, puis ouvre sa fiche.
+     * Ajoute un objet d'équipement du type de la liste au personnage, puis ouvre sa fiche.
      * @this {EngrenagesCharacterSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action` (`data-type` : type de la liste)
      */
-    static async #onAddEquipment() {
+    static async #onAddEquipment(event, target) {
         const [objet] = await this.actor.createEmbeddedDocuments("Item", [{
             name: game.i18n.localize("ENGRENAGES.Equipment.New"),
-            type: "equipment"
+            type: "equipment",
+            system: { equipmentType: TYPES_EQUIPEMENT.some(t => t.type === target.dataset.type) ? target.dataset.type : "gear" }
         }]);
         objet?.sheet.render(true);
     }

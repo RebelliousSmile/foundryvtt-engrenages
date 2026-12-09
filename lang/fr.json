@@ -307,11 +307,17 @@
       "Quantity": "Quantité",
       "Damage": "Dégâts",
       "Protection": "Protection",
+      "Lists": {
+        "Weapon": "Armes",
+        "Armor": "Armures",
+        "Gear": "Matériel",
+        "Consumable": "Possessions"
+      },
       "Types": {
         "Weapon": "Arme",
         "Armor": "Armure",
         "Gear": "Matériel",
-        "Consumable": "Consommable"
+        "Consumable": "Possession"
       },
       "New": "Nouvel objet",
       "Add": "Ajouter un objet",
