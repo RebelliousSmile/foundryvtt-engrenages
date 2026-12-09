@@ -4,7 +4,7 @@
 ## v2.0.7
 
 - Fenêtre de préparation du jet : titre « Jet : <compétence> », fond de parchemin et texte lisible (au lieu du fond prune foncé du thème) ; chaque trait occupe une ligne avec son nom sur toute la largeur et deux boutons « +valeur » / « −valeur » (un seul actif à la fois) à la place de la liste déroulante.
-- Équipement : quatre listes (armes, armures, matériel, possessions) au lieu d'une seule, chacune avec son bouton « + » qui crée un objet du bon type ; chaque ligne affiche directement la valeur, le poids et la quantité (et les dégâts ou la protection pour les armes et armures), sans ouvrir l'objet. Le type « Consommable » devient « Possession ».
+- Équipement : quatre listes (armes, armures, matériel, possessions) au lieu d'une seule, disposées sur deux colonnes (armes et matériel à gauche, armures et possessions à droite), chacune avec son bouton « + » qui crée un objet du bon type ; chaque ligne affiche directement la valeur, le poids et la quantité (et les dégâts ou la protection pour les armes et armures), sans ouvrir l'objet. Le type « Consommable » devient « Possession ».
 - Fiche personnage : la première arme et la première armure de l'onglet Équipement sont rappelées sous « Règles optionnelles », visibles depuis tous les onglets.
 
 ## v2.0.6
