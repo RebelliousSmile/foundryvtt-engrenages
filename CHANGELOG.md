@@ -1,6 +1,10 @@
 
 # Changelog
 
+## v2.0.8
+
+- Migration des capacités de PNJ : la suppression des anciennes capacités utilise l'opérateur `ForcedDeletion` de Foundry v14 à la place de la syntaxe `-=`, obsolète (avertissement dans la console, retrait prévu en v16).
+
 ## v2.0.7
 
 - Confrontation (règle du livre, p. 34, centrale dans Écryme) : le jet d'une compétence du personnage lance 4d6, que le joueur répartit en deux dés d'Accomplissement (réaliser l'action) et deux dés de Préservation (jouer de prudence), en cliquant sur les dés pour les échanger ; il indique la difficulté ou l'opposition de chaque colonne. Les marges sont calculées (marge de réussite limitée par la compétence) et publiées dans le chat : effet réalisé, bonus au tour suivant (par tranche de 2) ou impact subi. La règle « Confrontations » est une option du système, désactivée au départ (jet simple 2d6) ; l'option « Magie et sciences occultes » y soumet les seules compétences occultes.
