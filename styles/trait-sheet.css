@@ -148,14 +148,6 @@
     color: var(--engrenages-failure);
 }
 
-.engrenages .appliquer-bonus {
-    color: var(--engrenages-success) !important;
-}
-
-.engrenages .appliquer-malus {
-    color: var(--engrenages-failure) !important;
-}
-
 /* ------------------------------------ */
 /* Fiches d'objet : en-tête et champs   */
 /* ------------------------------------ */

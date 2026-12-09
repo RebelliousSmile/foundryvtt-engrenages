@@ -3,8 +3,8 @@
  * @extends {BaseActorSheet}
  */
 import { EngrenagesRoll } from "../../dice/roll.js";
+import { EngrenagesConfig } from "../../config.js";
 import { BaseActorSheet } from "./base-actor-sheet.js";
-import { TraitManager } from "../../traits/traitManager.js";
 
 /** Bonus fixe d'une spécialisation appliquée à un jet */
 const SPECIALISATION_BONUS = 2;
@@ -25,9 +25,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             addEquipment: EngrenagesCharacterSheet.#onAddEquipment,
             editEquipment: EngrenagesCharacterSheet.#onEditEquipment,
             deleteEquipment: EngrenagesCharacterSheet.#onDeleteEquipment,
-            convertLegacyEquipment: EngrenagesCharacterSheet.#onConvertLegacyEquipment,
-            applyTraitBonus: EngrenagesCharacterSheet.#onApplyTraitBonus,
-            applyTraitMalus: EngrenagesCharacterSheet.#onApplyTraitMalus
+            convertLegacyEquipment: EngrenagesCharacterSheet.#onConvertLegacyEquipment
         }
     };
 
@@ -63,7 +61,22 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         }));
         // Anciens emplacements de texte libre, à convertir en objets
         context.anciensEmplacements = this.#anciensEmplacements();
+        // Règles optionnelles retenues pour le monde (réglages du système)
+        context.reglesOptionnelles = this.#reglesOptionnelles();
         return context;
+    }
+
+    /**
+     * Noms des règles optionnelles activées dans les réglages du monde.
+     * @returns {string} Noms séparés par des virgules, vide si aucune
+     */
+    #reglesOptionnelles() {
+        return Object.values(EngrenagesConfig.optionalModules)
+            .filter(regle => regle.id !== "univers")
+            .filter(regle => game.settings.settings.has(`engrenages.modules.${regle.id}`)
+                && game.settings.get("engrenages", `modules.${regle.id}`))
+            .map(regle => game.i18n.localize(regle.name))
+            .join(", ");
     }
 
     /**
@@ -103,51 +116,88 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const competence = this.actor.system[categorie]?.[nomCompetence];
         if (!competence) return;
 
-        const cleEtiquette = `competences${categorie.charAt(0).toUpperCase() + categorie.slice(1)}s`;
-        const etiquette = CONFIG.engrenages.config[cleEtiquette]?.[nomCompetence] || nomCompetence;
+        const groupe = { physique: "Physiques", mental: "Mentales", social: "Sociales", occulte: "Occultes" }[categorie];
+        const cleLangue = `ENGRENAGES.Competences${groupe}.${nomCompetence}`;
+        const etiquette = game.i18n.has(cleLangue) ? game.i18n.localize(cleLangue) : nomCompetence;
 
         const total = this.#totalCompetence(categorie, nomCompetence);
 
-        // Une spécialisation rattachée à la compétence ajoute un bonus fixe, au choix du joueur
-        const specialisation = await this.#choisirSpecialisation(categorie, nomCompetence);
-        if (specialisation === null) return;
+        // Fenêtre de préparation : spécialisation (+2) et traits en bonus ou en malus
+        const preparation = await this.#preparerJet(categorie, nomCompetence);
+        if (preparation === null) return;
+        const { specialisation, traits } = preparation;
+
+        const modificateurTraits = traits.reduce((somme, t) => somme + t.modificateur, 0);
+        const details = traits.map(t => `${t.trait.name} (${t.modificateur > 0 ? "+" : "−"}${Math.abs(t.modificateur)})`);
 
         await EngrenagesRoll.rollCompetence(this.actor, {
             category: categorie,
             competence: nomCompetence,
             label: specialisation ? `${etiquette} (${specialisation.name})` : etiquette,
             value: total,
-            bonus: specialisation ? SPECIALISATION_BONUS : 0
+            bonus: (specialisation ? SPECIALISATION_BONUS : 0) + modificateurTraits,
+            flavor: details.length ? `${game.i18n.localize("ENGRENAGES.Trait.RollTitle")} : ${details.join(", ")}` : undefined
         });
     }
 
     /**
-     * Propose les spécialisations de la compétence avant un jet.
+     * Fenêtre de préparation d'un jet : spécialisations de la compétence et traits du personnage
+     * à appliquer en bonus (+valeur) ou en malus (−valeur).
      * @param {string} categorie - Catégorie de la compétence
      * @param {string} competence - Clé de la compétence
-     * @returns {Promise<object|undefined|null>} La spécialisation choisie, `undefined` si aucune, `null` si le jet est annulé
+     * @returns {Promise<{specialisation: (object|undefined), traits: Array<{trait: Item, modificateur: number}>}|null>}
+     *          Les choix du joueur, ou `null` si le jet est annulé
      */
-    async #choisirSpecialisation(categorie, competence) {
+    async #preparerJet(categorie, competence) {
         const candidates = Object.values(this.actor.system.specialisations ?? {})
             .filter(s => s.category === categorie && s.competence === competence);
-        if (!candidates.length) return undefined;
+        const traits = this.actor.items.filter(i => i.type === "trait");
+        if (!candidates.length && !traits.length) return { specialisation: undefined, traits: [] };
 
-        const options = candidates.map((s, i) => `
-            <label class="specialisation-choix"><input type="radio" name="specialisation" value="${i}"> ${foundry.utils.escapeHTML(s.name)} (${this.#totalCompetence(categorie, competence) + SPECIALISATION_BONUS})</label>`).join("");
-        const choix = await foundry.applications.api.DialogV2.prompt({
-            window: { title: game.i18n.localize("ENGRENAGES.Specialisations.Title") },
-            content: `<div class="form-group stacked">
+        const base = this.#totalCompetence(categorie, competence);
+        let contenu = "";
+        if (candidates.length) {
+            const options = candidates.map((s, i) => `
+                <label class="specialisation-choix"><input type="radio" name="specialisation" value="${i}"> ${foundry.utils.escapeHTML(s.name)} (${base + SPECIALISATION_BONUS})</label>`).join("");
+            contenu += `<fieldset class="form-group stacked">
+                <legend>${game.i18n.localize("ENGRENAGES.Specialisations.Title")}</legend>
                 <label class="specialisation-choix"><input type="radio" name="specialisation" value="" checked> Sans spécialisation</label>${options}
-            </div>`,
+            </fieldset>`;
+        }
+        if (traits.length) {
+            const lignes = traits.map(t => `
+                <div class="form-group">
+                    <label>${foundry.utils.escapeHTML(t.name)} (${t.system.value})</label>
+                    <select name="trait.${t.id}">
+                        <option value="0" selected>${game.i18n.localize("ENGRENAGES.Trait.RollNone")}</option>
+                        <option value="1">${game.i18n.localize("ENGRENAGES.Trait.RollBonus")} (+${t.system.value})</option>
+                        <option value="-1">${game.i18n.localize("ENGRENAGES.Trait.RollMalus")} (−${t.system.value})</option>
+                    </select>
+                </div>`).join("");
+            contenu += `<fieldset>
+                <legend>${game.i18n.localize("ENGRENAGES.Trait.RollTitle")}</legend>${lignes}
+            </fieldset>`;
+        }
+
+        const choix = await foundry.applications.api.DialogV2.prompt({
+            window: { title: game.i18n.localize("ENGRENAGES.Roll.Label") },
+            content: contenu,
             ok: {
                 label: "Lancer",
-                callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object.specialisation
+                callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
             },
             rejectClose: false,
             modal: true
         });
         if (choix === null || choix === undefined) return null;
-        return choix === "" ? undefined : candidates[Number(choix)];
+
+        const indice = choix.specialisation;
+        return {
+            specialisation: indice === undefined || indice === "" ? undefined : candidates[Number(indice)],
+            traits: traits
+                .map(trait => ({ trait, modificateur: (Number(choix[`trait.${trait.id}`]) || 0) * trait.system.value }))
+                .filter(t => t.modificateur !== 0)
+        };
     }
 
     /**
@@ -324,27 +374,5 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         await this.actor.createEmbeddedDocuments("Item", textes.map(name => ({ name, type: "equipment" })));
         const vides = Object.fromEntries(Object.keys(this.actor.system.equipment).map(cle => [cle, ""]));
         await this.actor.update({ "system.equipment": vides });
-    }
-
-    /**
-     * Applique le bonus du trait au prochain jet.
-     * @this {EngrenagesCharacterSheet}
-     * @param {PointerEvent} event - L'événement de clic
-     * @param {HTMLElement} target - L'élément portant le `data-action`
-     */
-    static async #onApplyTraitBonus(event, target) {
-        const trait = this.actor.items.get(target.closest(".element-trait")?.dataset.itemId);
-        if (trait) await TraitManager.applyTraitForRoll(this.actor, trait, true);
-    }
-
-    /**
-     * Applique le malus du trait au prochain jet.
-     * @this {EngrenagesCharacterSheet}
-     * @param {PointerEvent} event - L'événement de clic
-     * @param {HTMLElement} target - L'élément portant le `data-action`
-     */
-    static async #onApplyTraitMalus(event, target) {
-        const trait = this.actor.items.get(target.closest(".element-trait")?.dataset.itemId);
-        if (trait) await TraitManager.applyTraitForRoll(this.actor, trait, false);
     }
 }

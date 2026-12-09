@@ -33,6 +33,12 @@
                     <input type="text" name="system.details.partie" value="{{system.details.partie}}" placeholder="Scénario ou campagne"/>
                 </div>
             </div>
+            <div class="info-row">
+                <div class="info-field">
+                    <label class="info-label">Règles optionnelles</label>
+                    <span class="regles-optionnelles{{#unless reglesOptionnelles}} vide{{/unless}}" title="À modifier dans les réglages du système">{{#if reglesOptionnelles}}{{reglesOptionnelles}}{{else}}Aucune{{/if}}</span>
+                </div>
+            </div>
         </div>
         
         {{!-- Section Compétences --}}

@@ -13,6 +13,9 @@
 - Valeur des compétences : champ sans bordure, pas plus haut que la ligne de texte.
 - Fiche personnage : deux champs « Univers de jeu » et « Partie » (scénario ou campagne) sous « Nom » et « Joueur ».
 - Suppression de la case « Formé » des compétences : elle ajoutait +2 aux jets en doublon de la spécialisation (le seul bonus de +2 prévu par les règles). Les jets valent maintenant la valeur de la compétence, plus 2 si une spécialisation est choisie.
+- Traits : les boutons « appliquer comme bonus / malus » disparaissent de l'onglet Traits. Le choix se fait à la préparation du jet, dans la fenêtre qui propose déjà la spécialisation : chaque trait du personnage peut y être pris en bonus (+valeur) ou en malus (−valeur) ; les traits retenus sont rappelés dans le message de chat.
+- Message de chat d'un jet : affiche enfin le libellé de la compétence, la formule, le total et le niveau de résultat (critique, réussite, partielle, échec) ; le gabarit attendait d'autres variables que celles transmises.
+- Fiche personnage : troisième ligne « Règles optionnelles » sous « Univers de jeu », qui liste les règles optionnelles activées dans les réglages du monde.
 
 ## v2.0.5
 

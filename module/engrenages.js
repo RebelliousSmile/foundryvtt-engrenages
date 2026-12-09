@@ -28,7 +28,6 @@ import { preloadHandlebarsTemplates } from "./utils/templates.js";
 import { EngrenagesHelpers } from "./utils/helpers.js";
 import { EngrenagesHooks } from "./utils/hooks.js";
 import { EngrenagesRoll } from "./dice/roll.js";
-import { TraitManager } from "./traits/traitManager.js";
 import { EngrenagesTokenHUD } from "./utils/token-hud.js";
 import { GaugeManager } from "./utils/gauge-manager.js";
 
@@ -147,9 +146,6 @@ Hooks.once("init", async function() {
     
     // Initialisation des hooks
     EngrenagesHooks.init();
-    
-    // Initialisation du gestionnaire de traits
-    TraitManager.init();
 });
 
 /**
