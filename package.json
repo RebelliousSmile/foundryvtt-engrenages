@@ -7,7 +7,8 @@
     "build": "sass src/scss/engrenages.scss css/engrenages.css --style=expanded --no-source-map",
     "watch": "sass src/scss/engrenages.scss css/engrenages.css --style=expanded --source-map --watch",
     "generate": "node src/generate-engrenages-system.mjs",
-    "test": "node tests/run-all-tests.js"
+    "test": "node tests/run-all-tests.js",
+    "test:v14": "node tests/validate-v14-api.js"
   },
   "browserslist": [
     "last 3 versions"

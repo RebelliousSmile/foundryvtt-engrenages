@@ -17,7 +17,9 @@ const rootDir = path.resolve(__dirname, '..');
 const testScripts = [
     'validate-models.js',
     'validate-templates.js',
-    'validate-translations.js'
+    'validate-translations.js',
+    // Rapport seul jusqu'à la phase 6 de la migration v14, puis échec strict (retirer --report)
+    'validate-v14-api.js --report'
 ];
 
 // Fonction pour exécuter un script
@@ -26,9 +28,10 @@ function runScript(scriptPath) {
         console.log(`\n=== Exécution de ${scriptPath} ===\n`);
         
         // Obtenir le chemin complet du script
-        const fullPath = path.join(__dirname, scriptPath);
+        const [scriptFile, ...scriptArgs] = scriptPath.split(' ');
+        const fullPath = path.join(__dirname, scriptFile);
         
-        exec(`node "${fullPath}"`, (error, stdout, stderr) => {
+        exec(`node "${fullPath}" ${scriptArgs.join(' ')}`, (error, stdout, stderr) => {
             console.log(stdout);
             if (stderr) console.error(stderr);
             
