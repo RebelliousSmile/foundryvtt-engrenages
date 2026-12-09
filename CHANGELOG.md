@@ -11,6 +11,7 @@
 - Onglet Traits : plus d'espace entre le titre de la liste et le premier trait ; l'info-bulle des étoiles indique la valeur du trait.
 - Fiche de PNJ : champs de l'en-tête alignés, zones de texte (description, capacités) lisibles au lieu du fond foncé du thème, d6 après chaque valeur pour lancer (au lieu du clic sur le nom), catégorie correctement nommée dans le message de chat.
 - Fiche de PNJ : trois onglets (Compétences, Capacités, Background) pour que tout reste visible, fenêtre élargie, jauge en badge `x/10` dans le titre de chaque catégorie (clic pour la modifier, comme sur le personnage), occulte en 4ᵉ colonne à droite (les trois autres colonnes reprennent la place quand l'option est désactivée), champs Faction et Rôle plus larges.
+- Fiche de PNJ, onglet Capacités : « + » à droite du titre (comme les catégories de compétences), poubelle à droite du nom, plus de bouton isolé en bas ; titre et libellés localisés.
 - Fiche personnage : la ligne « Règles optionnelles » quitte l'en-tête pour un cinquième onglet « Informations », qui liste les règles activées avec leur description.
 - Fenêtres du système (fiches, fenêtre de jet) : la barre de titre reprend le fond du thème et un titre clair, au lieu d'un gris translucide où le titre se lisait mal.
 

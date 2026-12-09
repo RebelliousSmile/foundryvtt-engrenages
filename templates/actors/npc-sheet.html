@@ -126,8 +126,9 @@
         {{!-- Section Capacités --}}
         <div class="tab {{tabs.capacites.cssClass}}" data-group="primary" data-tab="capacites">
         <div class="abilities-section">
-            <h2 class="section-title">
-                Capacités
+            <h2 class="section-title abilities-title">
+                <span>{{localize "ENGRENAGES.Tabs.Capacites"}}</span>
+                {{#if owner}}<a class="ajouter-capacite" data-action="addAbility" title="{{localize "ENGRENAGES.Abilities.Add"}}"><i class="fas fa-plus"></i></a>{{/if}}
             </h2>
             <div class="abilities-list">
                 {{#each system.abilities}}
@@ -141,9 +142,6 @@
                     </div>
                 </div>
                 {{/each}}
-                <div class="ability-controls">
-                    <button type="button" class="add-ability" data-action="addAbility"><i class="fas fa-plus"></i> Ajouter une capacité</button>
-                </div>
             </div>
         </div>
 
