@@ -40,6 +40,28 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         }
     };
 
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
+        // Valeur d'une spécialisation : celle de sa compétence (formation comprise) + bonus fixe
+        for (const specialisation of Object.values(context.system.specialisations ?? {})) {
+            if (!specialisation.competence) continue;
+            specialisation.total = this.#totalCompetence(specialisation.category, specialisation.competence) + SPECIALISATION_BONUS;
+        }
+        return context;
+    }
+
+    /**
+     * Valeur d'une compétence aux jets : sa valeur, plus 2 si elle est formée.
+     * @param {string} categorie - Catégorie de la compétence
+     * @param {string} competence - Clé de la compétence
+     * @returns {number}
+     */
+    #totalCompetence(categorie, competence) {
+        const donnees = this.actor.system[categorie]?.[competence];
+        return (parseInt(donnees?.value) || 0) + (donnees?.trained ? 2 : 0);
+    }
+
     /**
      * Lance les dés pour une compétence.
      * @this {EngrenagesCharacterSheet}
@@ -60,7 +82,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const etiquette = CONFIG.engrenages.config[cleEtiquette]?.[nomCompetence] || nomCompetence;
 
         // Le bonus de formation s'ajoute à la valeur
-        const total = (parseInt(competence.value) || 0) + (competence.trained ? 2 : 0);
+        const total = this.#totalCompetence(categorie, nomCompetence);
 
         // Une spécialisation rattachée à la compétence ajoute un bonus fixe, au choix du joueur
         const specialisation = await this.#choisirSpecialisation(categorie, nomCompetence);
@@ -87,7 +109,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         if (!candidates.length) return undefined;
 
         const options = candidates.map((s, i) => `
-            <label class="specialisation-choix"><input type="radio" name="specialisation" value="${i}"> ${foundry.utils.escapeHTML(s.name)} (+${SPECIALISATION_BONUS})</label>`).join("");
+            <label class="specialisation-choix"><input type="radio" name="specialisation" value="${i}"> ${foundry.utils.escapeHTML(s.name)} (${this.#totalCompetence(categorie, competence) + SPECIALISATION_BONUS})</label>`).join("");
         const choix = await foundry.applications.api.DialogV2.prompt({
             window: { title: game.i18n.localize("ENGRENAGES.Specialisations.Title") },
             content: `<div class="form-group stacked">

@@ -127,7 +127,7 @@ Le système Engrenages comprend quatre types d'acteurs, chacun avec ses propres 
 ### 1. Personnages Joueurs (character)
 
 - Compétences : 0 à 10
-- Spécialisations : +2 automatique au jet (liées aux compétences)
+- Spécialisations : valeur de la compétence + 2 (liées aux compétences)
 - Traits : 0 à 3
 - Jauges : 0 à 10
 

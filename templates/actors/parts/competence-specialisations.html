@@ -5,7 +5,7 @@
     {{#if (eq specialisation.competence ../competence)}}
     <div class="specialisation-item" data-specialisation-id="{{id}}">
         <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}" placeholder="Nom de la spécialisation"/>
-        <span class="specialisation-bonus" title="Une spécialisation donne +2 au jet quand elle s'applique">+2</span>
+        {{#if specialisation.competence}}<span class="specialisation-bonus" title="Valeur de la compétence + 2">{{specialisation.total}}</span>{{/if}}
         <a class="specialisation-delete" data-action="deleteSpecialisation" title="{{localize "ENGRENAGES.Specialisations.Delete"}}"><i class="fas fa-trash"></i></a>
     </div>
     {{/if}}

@@ -3,7 +3,7 @@
 
 ## v2.0.3
 - Fiches : tous les anciens gestionnaires d'événements sont convertis en actions ApplicationV2 (`data-action`) : jets, spécialisations, traits, capacités des PNJ, membres des organisations, équipements des véhicules
-- Spécialisations : rattachées à leur compétence et affichées en dessous ; le nom est sélectionné à l'ajout ; valeur fixe de +2 au jet, choisie dans une fenêtre quand la compétence en possède
+- Spécialisations : rattachées à leur compétence et affichées en dessous ; le nom est sélectionné à l'ajout ; valeur affichée = celle de la compétence + 2, appliquée au jet via une fenêtre de choix quand la compétence en possède
 - Jauges : badge « valeur/maximum » dans le titre de chaque colonne, un clic ouvre la modification de la valeur actuelle et du maximum
 - Colonne Physique en champ numérique comme Mental et Social ; case « formé » lisible, avec infobulle (+2 aux jets)
 - Pictogrammes roue dentée et titre « Engrenages » retirés des fiches
