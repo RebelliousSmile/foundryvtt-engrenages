@@ -6,26 +6,21 @@
         <a class="item {{tabs.competences.cssClass}}" data-action="tab" data-group="primary" data-tab="competences">{{localize "ENGRENAGES.Tabs.Competences"}}</a>
         <a class="item {{tabs.traits.cssClass}}" data-action="tab" data-group="primary" data-tab="traits">{{localize "ENGRENAGES.Tabs.Traits"}}</a>
         <a class="item {{tabs.equipement.cssClass}}" data-action="tab" data-group="primary" data-tab="equipement">{{localize "ENGRENAGES.Tabs.Equipement"}}</a>
+        <a class="item {{tabs.background.cssClass}}" data-action="tab" data-group="primary" data-tab="background">{{localize "ENGRENAGES.Tabs.Background"}}</a>
     </nav>
     
     <section class="sheet-body">
         {{!-- Section Informations --}}
-        <div class="section info-section">
+        <div class="section info-section avec-avatar">
+            <img class="profile-img avatar-acteur" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
             <div class="info-row">
                 <div class="info-field">
-                    <label class="info-label">
-                        Nom
-                    </label>
+                    <label class="info-label">Nom</label>
                     <input type="text" name="system.details.nom" value="{{system.details.nom}}" placeholder="Nom du personnage"/>
                 </div>
-            </div>
-            
-            <div class="info-row">
                 <div class="info-field">
-                    <label class="info-label">
-                        Traits
-                    </label>
-                    <input type="text" name="system.details.traits" value="{{system.details.traits}}" placeholder="Traits du personnage"/>
+                    <label class="info-label">Joueur</label>
+                    <input type="text" name="system.details.joueur" value="{{system.details.joueur}}" placeholder="Nom du joueur"/>
                 </div>
             </div>
         </div>
@@ -311,48 +306,54 @@
         {{!-- Section Équipement --}}
         <div class="tab {{tabs.equipement.cssClass}}" data-group="primary" data-tab="equipement">
         <div class="equipment-section">
-            <h2 class="section-title">
-                Équipement
-            </h2>
-            <div class="equipment-grid">
-                <div class="equipment-item">
-                    <label class="equipment-number">1</label>
-                    <input type="text" name="system.equipment.slot1" value="{{system.equipment.slot1}}" placeholder="Équipement 1"/>
+            <div class="section-header">
+                <h2>{{localize "ENGRENAGES.Tabs.Equipement"}}</h2>
+                {{#if owner}}
+                <div class="controls">
+                    <a class="ajouter-equipement" data-action="addEquipment" title="{{localize "ENGRENAGES.Equipment.Add"}}"><i class="fas fa-plus"></i></a>
                 </div>
-                <div class="equipment-item">
-                    <label class="equipment-number">2</label>
-                    <input type="text" name="system.equipment.slot2" value="{{system.equipment.slot2}}" placeholder="Équipement 2"/>
-                </div>
-                <div class="equipment-item">
-                    <label class="equipment-number">3</label>
-                    <input type="text" name="system.equipment.slot3" value="{{system.equipment.slot3}}" placeholder="Équipement 3"/>
-                </div>
-                <div class="equipment-item">
-                    <label class="equipment-number">4</label>
-                    <input type="text" name="system.equipment.slot4" value="{{system.equipment.slot4}}" placeholder="Équipement 4"/>
-                </div>
-                <div class="equipment-item">
-                    <label class="equipment-number">5</label>
-                    <input type="text" name="system.equipment.slot5" value="{{system.equipment.slot5}}" placeholder="Équipement 5"/>
-                </div>
-                <div class="equipment-item">
-                    <label class="equipment-number">6</label>
-                    <input type="text" name="system.equipment.slot6" value="{{system.equipment.slot6}}" placeholder="Équipement 6"/>
-                </div>
-                <div class="equipment-item">
-                    <label class="equipment-number">7</label>
-                    <input type="text" name="system.equipment.slot7" value="{{system.equipment.slot7}}" placeholder="Équipement 7"/>
-                </div>
-                <div class="equipment-item">
-                    <label class="equipment-number">8</label>
-                    <input type="text" name="system.equipment.slot8" value="{{system.equipment.slot8}}" placeholder="Équipement 8"/>
-                </div>
-                <div class="equipment-item">
-                    <label class="equipment-number">9</label>
-                    <input type="text" name="system.equipment.slot9" value="{{system.equipment.slot9}}" placeholder="Équipement 9"/>
-                </div>
+                {{/if}}
             </div>
+
+            <div class="liste-equipement">
+                {{#each equipements as |objet|}}
+                <div class="element-equipement" data-item-id="{{objet.id}}">
+                    <div class="nom-equipement">{{objet.name}}{{#if objet.quantite}} <span class="quantite-equipement">×{{objet.quantite}}</span>{{/if}}</div>
+                    <div class="type-equipement">{{objet.typeLibelle}}</div>
+                    {{#if ../owner}}
+                    <div class="controles-equipement">
+                        <a data-action="editEquipment" title="{{localize "ENGRENAGES.Edit"}}"><i class="fas fa-edit"></i></a>
+                        <a data-action="deleteEquipment" title="{{localize "ENGRENAGES.Equipment.Delete"}}"><i class="fas fa-trash"></i></a>
+                    </div>
+                    {{/if}}
+                </div>
+                {{else}}
+                <p class="aucun-equipement">{{localize "ENGRENAGES.Equipment.Empty"}}</p>
+                {{/each}}
+            </div>
+
+            {{#if anciensEmplacements.length}}
+            <div class="anciens-emplacements">
+                <h3>{{localize "ENGRENAGES.Equipment.LegacyTitle"}}</h3>
+                <ul>
+                    {{#each anciensEmplacements}}<li>{{this}}</li>{{/each}}
+                </ul>
+                {{#if owner}}
+                <button type="button" data-action="convertLegacyEquipment"><i class="fas fa-exchange-alt"></i> {{localize "ENGRENAGES.Equipment.LegacyConvert"}}</button>
+                {{/if}}
+            </div>
+            {{/if}}
         </div>
+        </div>
+
+        {{!-- Section Background et notes --}}
+        <div class="tab {{tabs.background.cssClass}}" data-group="primary" data-tab="background">
+            <div class="background-section">
+                <h2 class="section-title">{{localize "ENGRENAGES.Background.Title"}}</h2>
+                <prose-mirror name="system.biography" value="{{system.biography}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedBiography}}}</prose-mirror>
+                <h2 class="section-title">{{localize "ENGRENAGES.Background.Notes"}}</h2>
+                <textarea class="notes-personnage" name="system.notes" rows="8" placeholder="{{localize "ENGRENAGES.Background.NotesPlaceholder"}}">{{system.notes}}</textarea>
+            </div>
         </div>
     </section>
 </section>

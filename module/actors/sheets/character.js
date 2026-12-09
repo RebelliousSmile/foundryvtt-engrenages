@@ -22,6 +22,10 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             addTrait: EngrenagesCharacterSheet.#onAddTrait,
             editTrait: EngrenagesCharacterSheet.#onEditTrait,
             deleteTrait: EngrenagesCharacterSheet.#onDeleteTrait,
+            addEquipment: EngrenagesCharacterSheet.#onAddEquipment,
+            editEquipment: EngrenagesCharacterSheet.#onEditEquipment,
+            deleteEquipment: EngrenagesCharacterSheet.#onDeleteEquipment,
+            convertLegacyEquipment: EngrenagesCharacterSheet.#onConvertLegacyEquipment,
             applyTraitBonus: EngrenagesCharacterSheet.#onApplyTraitBonus,
             applyTraitMalus: EngrenagesCharacterSheet.#onApplyTraitMalus
         }
@@ -36,7 +40,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
     static TABS = {
         primary: {
             initial: "competences",
-            tabs: [{ id: "competences" }, { id: "traits" }, { id: "equipement" }]
+            tabs: [{ id: "competences" }, { id: "traits" }, { id: "equipement" }, { id: "background" }]
         }
     };
 
@@ -50,7 +54,26 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
             if (!specialisation.competence) continue;
             specialisation.total = this.#totalCompetence(specialisation.category, specialisation.competence) + SPECIALISATION_BONUS;
         }
+        // Équipement : les objets de type « equipment » portés par le personnage
+        context.equipements = this.actor.items.filter(i => i.type === "equipment").map(objet => ({
+            id: objet.id,
+            name: objet.name,
+            quantite: objet.system.quantity > 1 ? objet.system.quantity : 0,
+            typeLibelle: game.i18n.localize(`ENGRENAGES.Equipment.Types.${(objet.system.equipmentType ?? "gear").capitalize()}`)
+        }));
+        // Anciens emplacements de texte libre, à convertir en objets
+        context.anciensEmplacements = this.#anciensEmplacements();
         return context;
+    }
+
+    /**
+     * Textes non vides des anciens emplacements d'équipement (`system.equipment.slot1..9`).
+     * @returns {string[]}
+     */
+    #anciensEmplacements() {
+        return Object.values(this.actor.system.equipment ?? {})
+            .map(texte => String(texte ?? "").trim())
+            .filter(Boolean);
     }
 
     /**
@@ -251,6 +274,57 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         if (!confirme) return;
 
         await this.actor.deleteEmbeddedDocuments("Item", [traitId]);
+    }
+
+    /**
+     * Ajoute un objet d'équipement au personnage, puis ouvre sa fiche.
+     * @this {EngrenagesCharacterSheet}
+     */
+    static async #onAddEquipment() {
+        const [objet] = await this.actor.createEmbeddedDocuments("Item", [{
+            name: game.i18n.localize("ENGRENAGES.Equipment.New"),
+            type: "equipment"
+        }]);
+        objet?.sheet.render(true);
+    }
+
+    /**
+     * Ouvre la fiche de l'objet d'équipement.
+     * @this {EngrenagesCharacterSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
+     */
+    static async #onEditEquipment(event, target) {
+        this.actor.items.get(target.closest(".element-equipement")?.dataset.itemId)?.sheet.render(true);
+    }
+
+    /**
+     * Supprime l'objet d'équipement, après confirmation.
+     * @this {EngrenagesCharacterSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
+     */
+    static async #onDeleteEquipment(event, target) {
+        const id = target.closest(".element-equipement")?.dataset.itemId;
+        if (!id) return;
+        const confirme = await this._confirm(
+            game.i18n.localize("ENGRENAGES.Equipment.Delete"),
+            game.i18n.localize("ENGRENAGES.Equipment.DeleteConfirm")
+        );
+        if (!confirme) return;
+        await this.actor.deleteEmbeddedDocuments("Item", [id]);
+    }
+
+    /**
+     * Convertit les anciens emplacements de texte en objets d'équipement, puis les vide.
+     * @this {EngrenagesCharacterSheet}
+     */
+    static async #onConvertLegacyEquipment() {
+        const textes = this.#anciensEmplacements();
+        if (!textes.length) return;
+        await this.actor.createEmbeddedDocuments("Item", textes.map(name => ({ name, type: "equipment" })));
+        const vides = Object.fromEntries(Object.keys(this.actor.system.equipment).map(cle => [cle, ""]));
+        await this.actor.update({ "system.equipment": vides });
     }
 
     /**

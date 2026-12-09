@@ -3,7 +3,8 @@
     
     <section class="sheet-body">
         {{!-- Section Informations --}}
-        <div class="section info-section">
+        <div class="section info-section avec-avatar">
+            <img class="profile-img avatar-acteur" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}"/>
             <div class="info-row">
                 <div class="info-field">
                     <label class="info-label">
@@ -22,6 +23,21 @@
                 </div>
             </div>
             
+            <div class="info-row">
+                <div class="info-field">
+                    <label class="info-label">Faction</label>
+                    <input type="text" name="system.details.faction" value="{{system.details.faction}}"/>
+                </div>
+                <div class="info-field">
+                    <label class="info-label">Rôle</label>
+                    <input type="text" name="system.details.role" value="{{system.details.role}}"/>
+                </div>
+                <div class="info-field">
+                    <label class="info-label">Menace</label>
+                    <input type="number" name="system.details.threat" value="{{system.details.threat}}" min="1" max="10" data-dtype="Number"/>
+                </div>
+            </div>
+
             <div class="info-row">
                 <div class="info-field">
                     <label class="info-label">
@@ -160,6 +176,22 @@
                     <button type="button" class="add-ability" data-action="addAbility"><i class="fas fa-plus"></i> Ajouter une capacité</button>
                 </div>
             </div>
+        </div>
+
+        {{!-- Notes du MJ --}}
+        {{#if isGM}}
+        <div class="gm-notes-section">
+            <h2 class="section-title">{{localize "ENGRENAGES.Background.GmNotes"}}</h2>
+            <textarea class="notes-personnage" name="system.gmNotes" rows="4">{{system.gmNotes}}</textarea>
+        </div>
+        {{/if}}
+
+        {{!-- Background et notes --}}
+        <div class="background-section">
+            <h2 class="section-title">{{localize "ENGRENAGES.Background.Title"}}</h2>
+            <prose-mirror name="system.biography" value="{{system.biography}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedBiography}}}</prose-mirror>
+            <h2 class="section-title">{{localize "ENGRENAGES.Background.Notes"}}</h2>
+            <textarea class="notes-personnage" name="system.notes" rows="6" placeholder="{{localize "ENGRENAGES.Background.NotesPlaceholder"}}">{{system.notes}}</textarea>
         </div>
     </section>
 </section>

@@ -277,7 +277,7 @@ export class CharacterDataModel extends BaseActorDataModel {
             ...defineTraitsSchema(),
             details: new fields.SchemaField({
                 nom: new fields.StringField({ initial: "" }),
-                traits: new fields.StringField({ initial: "" })
+                joueur: new fields.StringField({ initial: "" })
             }),
             equipment: new fields.SchemaField({
                 slot1: new fields.StringField({ initial: "" }),

@@ -24,7 +24,8 @@
       "Traits": "Traits",
       "Equipement": "Équipement",
       "Attributes": "Attributs",
-      "Description": "Description"
+      "Description": "Description",
+      "Background": "Background"
     },
     "Fields": {
       "Physique": "Physique",
@@ -312,7 +313,14 @@
         "Armor": "Armure",
         "Gear": "Matériel",
         "Consumable": "Consommable"
-      }
+      },
+      "New": "Nouvel objet",
+      "Add": "Ajouter un objet",
+      "Delete": "Supprimer l'objet",
+      "DeleteConfirm": "Voulez-vous vraiment supprimer cet objet ?",
+      "Empty": "Aucun objet pour l'instant.",
+      "LegacyTitle": "Anciens emplacements",
+      "LegacyConvert": "Convertir en objets"
     },
     "Skill": {
       "Name": "Nom de la compétence",
@@ -370,6 +378,12 @@
       "Failure": "Échec",
       "CriticalSuccess": "Réussite critique",
       "CriticalFailure": "Échec critique"
+    },
+    "Background": {
+      "Title": "Background",
+      "Notes": "Notes",
+      "NotesPlaceholder": "Notes libres sur le personnage, la partie…",
+      "GmNotes": "Notes du MJ"
     }
   }
 }

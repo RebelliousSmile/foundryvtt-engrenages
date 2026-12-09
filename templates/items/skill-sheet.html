@@ -17,7 +17,11 @@
     <section class="sheet-body">
         {{!-- Onglet Description --}}
         <div class="tab {{tabs.description.cssClass}}" data-group="primary" data-tab="description">
-            {{editor system.description target="system.description" button=true owner=owner editable=editable}}
+            <prose-mirror name="system.description" value="{{system.description}}" toggled {{#unless owner}}disabled{{/unless}}>{{{enrichedDescription}}}</prose-mirror>
+            <div class="form-group">
+                <label>{{localize "ENGRENAGES.Background.Notes"}}</label>
+                <textarea name="system.notes">{{system.notes}}</textarea>
+            </div>
         </div>
 
         {{!-- Onglet Attributs --}}

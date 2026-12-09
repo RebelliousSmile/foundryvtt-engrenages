@@ -1,6 +1,14 @@
 
 # Changelog
 
+## v2.0.6
+
+- Fiches d'acteur : l'avatar est de nouveau modifiable (portrait cliquable à gauche du nom, sur les quatre types de fiche).
+- Fiche personnage : « Nom » et « Joueur » sur une seule ligne (le champ « Traits », redondant avec l'onglet du même nom, est remplacé par « Joueur » ; l'ancien texte n'est plus affiché).
+- Équipement : l'onglet liste désormais de vrais objets (Items `equipment`) reliés au personnage, avec ajout, ouverture de la fiche et suppression ; les anciens emplacements texte non vides s'affichent avec un bouton « Convertir en objets ».
+- Nouvel onglet « Background » (biographie en texte riche et notes) ; biographie et notes ajoutées aux fiches de PNJ, de véhicule et d'organisation ; faction, rôle, menace et notes du MJ ajoutés à la fiche de PNJ ; champ « Notes » ajouté aux fiches d'objet.
+- Éditeurs de texte riche : remplacement de l'ancien éditeur, inopérant dans ApplicationV2, par l'élément `<prose-mirror>` (description des objets comprise).
+
 ## v2.0.5
 
 - Onglets des fiches : onglets plats et translucides (toute la zone cliquable est teintée, soulignement sur l'onglet actif), sans lignes parasites au-dessus ni en dessous ; trait d'en-tête des fiches d'objet adouci.

@@ -23,6 +23,10 @@ export class BaseActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         return Object.assign(context, {
             actor: this.actor,
             owner: this.actor.isOwner,
+            isGM: game.user.isGM,
+            enrichedBiography: await foundry.applications.ux.TextEditor.implementation.enrichHTML(
+                this.actor.system.biography ?? "", { secrets: this.actor.isOwner, relativeTo: this.actor }
+            ),
             config: CONFIG.engrenages?.config,
             system: actorData.system,
             flags: actorData.flags,

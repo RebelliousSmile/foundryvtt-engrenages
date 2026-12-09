@@ -72,7 +72,14 @@
         "Armor": "Armor",
         "Gear": "Gear",
         "Consumable": "Consumable"
-      }
+      },
+      "New": "New item",
+      "Add": "Add an item",
+      "Delete": "Delete item",
+      "DeleteConfirm": "Do you really want to delete this item?",
+      "Empty": "No items yet.",
+      "LegacyTitle": "Old slots",
+      "LegacyConvert": "Convert to items"
     },
     "Abilities": {
       "Title": "Abilities",
@@ -265,7 +272,8 @@
     },
     "Tabs": {
       "Attributes": "Attributes",
-      "Description": "Description"
+      "Description": "Description",
+      "Background": "Background"
     },
     "Description": "Description",
     "Effects": "Effects",
@@ -330,6 +338,12 @@
       "Failure": "Failure",
       "CriticalSuccess": "Critical success",
       "CriticalFailure": "Critical failure"
+    },
+    "Background": {
+      "Title": "Background",
+      "Notes": "Notes",
+      "NotesPlaceholder": "Free notes about the character, the game…",
+      "GmNotes": "GM notes"
     }
   },
   "TYPES": {
