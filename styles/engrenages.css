@@ -377,3 +377,8 @@
     margin-bottom: 10px;
   }
 }
+
+/* ApplicationV2 : seuls les onglets actifs sont affichés */
+.engrenages .tab:not(.active) {
+  display: none;
+}

@@ -20,6 +20,11 @@ export class EngrenagesHelpers {
             return a === b;
         });
         
+        // Remplace l'ancien bloc {{#select}} (retiré de Foundry) : marque l'option courante
+        Handlebars.registerHelper("engSelected", function(current, value) {
+            return String(current) === String(value) ? "selected" : "";
+        });
+
         Handlebars.registerHelper("neq", function(a, b) {
             return a !== b;
         });

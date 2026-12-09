@@ -59,7 +59,7 @@ function checkRequiredModelKeys(translations) {
         'TYPES.Actor.npc',
         'TYPES.Actor.vehicle',
         'TYPES.Actor.organization',
-        'TYPES.Actor.group',
+        'TYPES.Item.gauge',
         'TYPES.Item.equipment',
         'TYPES.Item.skill',
         'TYPES.Item.trait'

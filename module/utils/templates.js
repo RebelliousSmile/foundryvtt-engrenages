@@ -25,6 +25,7 @@ export async function preloadHandlebarsTemplates() {
         "systems/engrenages/templates/items/equipment-sheet.html",
         "systems/engrenages/templates/items/skill-sheet.html",
         "systems/engrenages/templates/items/trait-sheet.html",
+        "systems/engrenages/templates/items/gauge-sheet.html",
         
         // Parties communes des feuilles d'objet
         "systems/engrenages/templates/items/parts/item-header.html",

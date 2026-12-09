@@ -1,12 +1,12 @@
-<form class="{{cssClass}}" autocomplete="off">
-    <nav class="tabs" data-group="primary-tabs">
-        <a class="item" data-tab="general"><i class="fas fa-cogs"></i> Général</a>
-        <a class="item" data-tab="editeur"><i class="fas fa-edit"></i> Éditeur TOML</a>
+<section class="engrenages-config">
+    <nav class="tabs" data-group="primary">
+        <a class="item {{tabs.general.cssClass}}" data-action="tab" data-group="primary" data-tab="general"><i class="fas fa-cogs"></i> Général</a>
+        <a class="item {{tabs.editeur.cssClass}}" data-action="tab" data-group="primary" data-tab="editeur"><i class="fas fa-edit"></i> Éditeur TOML</a>
     </nav>
 
     <section class="tab-content">
         <!-- Onglet Général -->
-        <div class="tab" data-tab="general">
+        <div class="tab {{tabs.general.cssClass}}" data-group="primary" data-tab="general">
             <div class="form-group">
                 <h2>Configuration du Système Engrenages</h2>
                 <p>Cette page vous permet de configurer le système Engrenages selon vos besoins.</p>
@@ -40,22 +40,22 @@
                 </div>
                 
                 <div class="form-actions">
-                    <button type="button" class="importer-config"><i class="fas fa-file-import"></i> Importer</button>
-                    <button type="button" class="exporter-config"><i class="fas fa-file-export"></i> Exporter</button>
-                    <button type="button" class="reinitialiser-config"><i class="fas fa-undo"></i> Réinitialiser</button>
+                    <button type="button" data-action="importer"><i class="fas fa-file-import"></i> Importer</button>
+                    <button type="button" data-action="exporter"><i class="fas fa-file-export"></i> Exporter</button>
+                    <button type="button" data-action="reinitialiser"><i class="fas fa-undo"></i> Réinitialiser</button>
                 </div>
             </div>
         </div>
         
         <!-- Onglet Éditeur TOML -->
-        <div class="tab" data-tab="editeur">
+        <div class="tab {{tabs.editeur.cssClass}}" data-group="primary" data-tab="editeur">
             <div class="form-group">
                 <h2>Éditeur de Configuration TOML</h2>
                 <p>Modifiez directement la configuration TOML ci-dessous.</p>
                 <p class="note">Note: Les modifications ne seront appliquées qu'après avoir cliqué sur "Enregistrer".</p>
                 
                 <div class="toml-editor">
-                    <textarea name="configToml" rows="30">{{configToml}}</textarea>
+                    <code-mirror name="configToml" value="{{configToml}}" style="height: 500px;"></code-mirror>
                 </div>
             </div>
         </div>
@@ -64,4 +64,4 @@
     <footer class="sheet-footer">
         <button type="submit"><i class="fas fa-save"></i> Enregistrer</button>
     </footer>
-</form>
+</section>

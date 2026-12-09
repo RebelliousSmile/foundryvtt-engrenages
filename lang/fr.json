@@ -19,20 +19,19 @@
     "SheetNPC": "Feuille de PNJ",
     "SheetVehicle": "Feuille de Véhicule",
     "SheetOrganization": "Feuille d'Organisation",
-    
     "Tabs": {
       "Competences": "Compétences",
       "Traits": "Traits",
-      "Equipement": "Équipement"
+      "Equipement": "Équipement",
+      "Attributes": "Attributs",
+      "Description": "Description"
     },
-
     "Fields": {
       "Physique": "Physique",
       "Mental": "Mental",
       "Social": "Social",
       "Occulte": "Occulte"
     },
-
     "CompetencesPhysiques": {
       "athletisme": "Athlétisme",
       "conduite": "Conduite",
@@ -40,7 +39,6 @@
       "pugilat": "Pugilat",
       "tir": "Tir"
     },
-
     "CompetencesMentales": {
       "citadin": "Citadin",
       "milieuRural": "Milieu rural",
@@ -48,7 +46,6 @@
       "traumatologie": "Traumatologie",
       "custom": "Autre"
     },
-
     "CompetencesSociales": {
       "argutie": "Argutie",
       "creativite": "Créativité",
@@ -56,13 +53,11 @@
       "maraude": "Maraude",
       "representation": "Représentation"
     },
-
     "CompetencesOccultes": {
       "rituel": "Rituel",
       "mystere": "Mystère",
       "artefact": "Artefact"
     },
-
     "Specialisations": {
       "Title": "Spécialisations",
       "Add": "Ajouter",
@@ -72,7 +67,6 @@
       "Name": "Nom",
       "Category": "Catégorie"
     },
-    
     "Trait": {
       "New": "Nouveau trait",
       "Value": "Valeur",
@@ -105,24 +99,22 @@
         "Physical": "Physique",
         "Social": "Social",
         "Flaw": "Défaut",
-        "Bond": "Lien"
+        "Bond": "Lien",
+        "Goal": "Objectif"
       }
     },
-
     "Gauges": {
       "Physique": "Jauge Physique",
       "Mental": "Jauge Mentale",
       "Social": "Jauge Sociale",
       "Occulte": "Jauge Occulte"
     },
-
     "Details": {
       "Nom": "Nom",
       "Traits": "Traits",
       "Type": "Type",
       "Description": "Description"
     },
-
     "Settings": {
       "Title": "Paramètres d'Engrenages",
       "UniversLabel": "Univers",
@@ -138,7 +130,6 @@
       "RulesHint": "Activer ou désactiver les règles optionnelles",
       "RulesCombat": "Combat avancé"
     },
-
     "Optional": {
       "Univers": {
         "Name": "Univers",
@@ -249,7 +240,6 @@
         "Description": "Jauge accordant des bonus"
       }
     },
-
     "Notifications": {
       "ModuleEnabled": "Module {module} activé",
       "ModuleDisabled": "Module {module} désactivé",
@@ -257,14 +247,12 @@
       "TomlConfigLoaded": "Configuration TOML chargée avec succès",
       "TomlConfigError": "Erreur lors du chargement de la configuration TOML"
     },
-
     "Univers": {
       "Generique": "Générique",
       "Steampunk": "Steampunk",
       "Cyberpunk": "Cyberpunk",
       "Fantasy": "Fantasy"
     },
-    
     "CompetenceLevel": {
       "Incompetent": "Incompétent",
       "Novice": "Novice",
@@ -273,7 +261,6 @@
       "Specialist": "Spécialiste",
       "Authority": "Sommité"
     },
-    
     "CompetenceDescription": {
       "Lamentable": "Lamentable",
       "Poor": "Piètre",
@@ -282,13 +269,45 @@
       "Remarkable": "Remarquable",
       "Exceptional": "Exceptionnel"
     },
-    
     "CompetenceRenown": {
       "Unknown": "Illustre inconnu",
       "Rumors": "Quelques ouï-dire",
       "Lodge": "Membre de Loge ou renégat",
       "City": "Connu dans la cité",
       "Beyond": "Connu au-delà de la cité"
-    }
+    },
+    "Description": "Description",
+    "Effects": "Effets",
+    "Equipment": {
+      "Name": "Nom de l'équipement",
+      "Type": "Type",
+      "Value": "Valeur",
+      "Weight": "Poids",
+      "Quantity": "Quantité",
+      "Damage": "Dégâts",
+      "Protection": "Protection",
+      "Types": {
+        "Weapon": "Arme",
+        "Armor": "Armure",
+        "Gear": "Matériel",
+        "Consumable": "Consommable"
+      }
+    },
+    "Skill": {
+      "Name": "Nom de la compétence",
+      "Category": "Catégorie",
+      "Value": "Valeur",
+      "Trained": "Formée",
+      "Specializations": "Spécialisations",
+      "AddSpecialization": "Ajouter une spécialisation"
+    },
+    "Gauge": {
+      "Value": "Valeur",
+      "Max": "Maximum"
+    },
+    "SheetTrait": "Feuille de Trait",
+    "SheetEquipment": "Feuille d’Équipement",
+    "SheetSkill": "Feuille de Compétence",
+    "SheetGauge": "Feuille de Jauge"
   }
 }

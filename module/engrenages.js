@@ -21,6 +21,9 @@ import { EngrenagesNpcSheet } from "./actors/sheets/npc.js";
 import { EngrenagesVehicleSheet } from "./actors/sheets/vehicle.js";
 import { EngrenagesOrganizationSheet } from "./actors/sheets/organization.js";
 import { EngrenagesTraitSheet } from "./items/sheets/trait.js";
+import { EngrenagesEquipmentSheet } from "./items/sheets/equipment.js";
+import { EngrenagesSkillSheet } from "./items/sheets/skill.js";
+import { EngrenagesGaugeSheet } from "./items/sheets/gauge.js";
 import { preloadHandlebarsTemplates } from "./utils/templates.js";
 import { EngrenagesHelpers } from "./utils/helpers.js";
 import { EngrenagesHooks } from "./utils/hooks.js";
@@ -110,59 +113,30 @@ Hooks.once("init", async function() {
     };
     CONFIG.engrenages = CONFIG.engrenages || {};
     
-    // Enregistrement des feuilles de personnage
-    foundry.documents.collections.Actors.unregisterSheet("core", ActorSheet);
-    foundry.documents.collections.Actors.registerSheet("engrenages", EngrenagesCharacterSheet, {
-        types: ["character"],
-        makeDefault: true,
-        label: "ENGRENAGES.SheetCharacter"
-    });
-    foundry.documents.collections.Actors.registerSheet("engrenages", EngrenagesNpcSheet, {
-        types: ["npc"],
-        makeDefault: true,
-        label: "ENGRENAGES.SheetNPC"
-    });
-    
-    // Enregistrement conditionnel des feuilles de véhicule et d'organisation
-    // Ces feuilles ne sont disponibles que si les options correspondantes sont activées
-    const registerConditionalSheets = () => {
-        // Vérifie si l'option 'vehicles' est activée
-        const vehiclesEnabled = game.settings.get("engrenages", "modules.vehicles");
-        if (vehiclesEnabled) {
-            foundry.documents.collections.Actors.registerSheet("engrenages", EngrenagesVehicleSheet, {
-                types: ["vehicle"],
-                makeDefault: true,
-                label: "ENGRENAGES.SheetVehicle"
-            });
-        }
-        
-        // Vérifie si l'option 'organizations' est activée
-        const organizationsEnabled = game.settings.get("engrenages", "modules.organizations");
-        if (organizationsEnabled) {
-            foundry.documents.collections.Actors.registerSheet("engrenages", EngrenagesOrganizationSheet, {
-                types: ["organization"],
-                makeDefault: true,
-                label: "ENGRENAGES.SheetOrganization"
-            });
-        }
-    };
-    
-    // On attend que les paramètres soient chargés avant d'enregistrer les feuilles conditionnelles
-    Hooks.once("ready", registerConditionalSheets);
-    
-    // Enregistrement des feuilles d'objets
-    foundry.documents.collections.Items.unregisterSheet("core", ItemSheet);
-    // Utiliser la feuille de trait pour tous les types d'objets pour l'instant
-    foundry.documents.collections.Items.registerSheet("engrenages", EngrenagesTraitSheet, { 
-        types: ["trait"], 
-        makeDefault: true 
-    });
-    // Utiliser la feuille par défaut pour les autres types
-    foundry.documents.collections.Items.registerSheet("engrenages", ItemSheet, { 
-        types: ["equipment", "skill", "gauge"],
-        makeDefault: true 
-    });
-    
+    // Enregistrement des feuilles (ApplicationV2) : les fiches cœur v14 sont retirées
+    foundry.documents.collections.Actors.unregisterSheet("core", foundry.applications.sheets.ActorSheetV2);
+    foundry.documents.collections.Items.unregisterSheet("core", foundry.applications.sheets.ItemSheetV2);
+
+    const fichesActeur = [
+        [EngrenagesCharacterSheet, "character", "ENGRENAGES.SheetCharacter"],
+        [EngrenagesNpcSheet, "npc", "ENGRENAGES.SheetNPC"],
+        [EngrenagesVehicleSheet, "vehicle", "ENGRENAGES.SheetVehicle"],
+        [EngrenagesOrganizationSheet, "organization", "ENGRENAGES.SheetOrganization"]
+    ];
+    for (const [classe, type, label] of fichesActeur) {
+        foundry.documents.collections.Actors.registerSheet("engrenages", classe, { types: [type], makeDefault: true, label });
+    }
+
+    const fichesObjet = [
+        [EngrenagesTraitSheet, "trait", "ENGRENAGES.SheetTrait"],
+        [EngrenagesEquipmentSheet, "equipment", "ENGRENAGES.SheetEquipment"],
+        [EngrenagesSkillSheet, "skill", "ENGRENAGES.SheetSkill"],
+        [EngrenagesGaugeSheet, "gauge", "ENGRENAGES.SheetGauge"]
+    ];
+    for (const [classe, type, label] of fichesObjet) {
+        foundry.documents.collections.Items.registerSheet("engrenages", classe, { types: [type], makeDefault: true, label });
+    }
+
     // Préchargement des templates Handlebars
     preloadHandlebarsTemplates();
     

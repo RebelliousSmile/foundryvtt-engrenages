@@ -18,8 +18,7 @@ const testScripts = [
     'validate-models.js',
     'validate-templates.js',
     'validate-translations.js',
-    // Rapport seul jusqu'à la phase 6 de la migration v14, puis échec strict (retirer --report)
-    'validate-v14-api.js --report'
+    'validate-v14-api.js'
 ];
 
 // Fonction pour exécuter un script

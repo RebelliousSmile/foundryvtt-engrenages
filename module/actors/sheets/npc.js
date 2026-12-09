@@ -1,36 +1,26 @@
 /**
  * Feuille de PNJ pour Engrenages
- * @extends {ActorSheet}
+ * @extends {BaseActorSheet}
  */
 import { EngrenagesRoll } from "../../dice/roll.js";
+import { BaseActorSheet } from "./base-actor-sheet.js";
 
-export class EngrenagesNpcSheet extends ActorSheet {
+export class EngrenagesNpcSheet extends BaseActorSheet {
     /** @override */
-    static get defaultOptions() {
-        return foundry.utils.mergeObject(super.defaultOptions, {
-            classes: ["engrenages", "sheet", "actor", "npc"],
-            template: "systems/engrenages/templates/actors/npc-sheet.html",
-            width: 600,
-            height: 600,
-            tabs: [{ navSelector: ".sheet-tabs", contentSelector: ".sheet-body", initial: "competences" }]
-        });
-    }
+    static DEFAULT_OPTIONS = {
+        classes: ["engrenages", "sheet", "actor", "npc"],
+        position: { width: 600, height: 600 }
+    };
 
     /** @override */
-    getData() {
-        const context = super.getData();
-        const actorData = this.actor.toObject(false);
-        
-        // Ajout des données de configuration
-        context.config = CONFIG.engrenages.config;
-        
-        // Ajout des données de l'acteur
-        context.system = actorData.system;
-        context.flags = actorData.flags;
-        
-        // Préparation des données pour l'affichage
+    static PARTS = {
+        body: { template: "systems/engrenages/templates/actors/npc-sheet.html" }
+    };
+
+    /** @override */
+    async _prepareContext(options) {
+        const context = await super._prepareContext(options);
         this._prepareNpcData(context);
-        
         return context;
     }
 
@@ -50,24 +40,19 @@ export class EngrenagesNpcSheet extends ActorSheet {
     }
 
     /** @override */
-    activateListeners(html) {
-        super.activateListeners(html);
+    async _onRender(context, options) {
+        await super._onRender(context, options);
 
-        // Tout ce qui suit nécessite que la feuille ne soit pas en mode édition verrouillée
+        // Tout ce qui suit nécessite que la feuille soit modifiable
         if (!this.isEditable) return;
 
-        // Gestion des clics sur les compétences pour lancer les dés
-        html.find('.competence-value input').click(this._onRollCompetence.bind(this));
-        
-        // Gestion des clics sur les jauges pour les modifier
-        html.find('.gauge-box input').change(this._onGaugeChange.bind(this));
-        
-        // Gestion du clic sur le nom pour éditer les détails
-        html.find('.info-field input').change(this._onInfoChange.bind(this));
-        
-        // Gestion des capacités
-        html.find('.add-ability').click(this._onAddAbility.bind(this));
-        html.find('.ability-delete').click(this._onDeleteAbility.bind(this));
+        const lier = (selecteur, type, gestionnaire) => {
+            this.element.querySelectorAll(selecteur).forEach(el => el.addEventListener(type, gestionnaire.bind(this)));
+        };
+
+        lier('.competence-value input', 'click', this._onRollCompetence);
+        lier('.add-ability', 'click', this._onAddAbility);
+        lier('.ability-delete', 'click', this._onDeleteAbility);
     }
 
     /**
@@ -102,26 +87,6 @@ export class EngrenagesNpcSheet extends ActorSheet {
             label,
             value
         });
-    }
-
-    /**
-     * Gère le changement de valeur d'une jauge
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onGaugeChange(event) {
-        event.preventDefault();
-        // Logique de mise à jour des jauges si nécessaire
-    }
-
-    /**
-     * Gère le changement des informations du PNJ
-     * @param {Event} event - L'événement de changement
-     * @private
-     */
-    _onInfoChange(event) {
-        event.preventDefault();
-        // Logique de mise à jour des informations si nécessaire
     }
 
     /**
@@ -161,13 +126,7 @@ export class EngrenagesNpcSheet extends ActorSheet {
         if (!abilityId) return;
         
         // Confirmation de la suppression
-        const confirmDelete = await Dialog.confirm({
-            title: "Supprimer la capacité",
-            content: "<p>Êtes-vous sûr de vouloir supprimer cette capacité ?</p>",
-            yes: () => true,
-            no: () => false,
-            defaultYes: false
-        });
+        const confirmDelete = await this._confirm("Supprimer la capacité", 'Êtes-vous sûr de vouloir supprimer cette capacité ?');
         
         if (!confirmDelete) return;
         

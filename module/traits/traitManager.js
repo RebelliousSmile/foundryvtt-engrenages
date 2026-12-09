@@ -91,15 +91,18 @@ export class TraitManager {
             </form>
         `;
         
-        new Dialog({
-            title,
+        foundry.applications.api.DialogV2.wait({
+            window: { title },
             content,
-            buttons: {
-                roll: {
-                    icon: '<i class="fas fa-dice"></i>',
+            rejectClose: false,
+            buttons: [
+                {
+                    action: "roll",
+                    icon: "fas fa-dice",
                     label: game.i18n.localize("ENGRENAGES.Roll"),
-                    callback: async (html) => {
-                        const competence = html.find("[name=competence]").val();
+                    default: true,
+                    callback: async (event, button) => {
+                        const competence = button.form.elements.competence.value;
                         if (!competence) return;
                         
                         // Déterminer la catégorie de la compétence
@@ -134,12 +137,12 @@ export class TraitManager {
                         });
                     }
                 },
-                cancel: {
-                    icon: '<i class="fas fa-times"></i>',
+                {
+                    action: "cancel",
+                    icon: "fas fa-times",
                     label: game.i18n.localize("Cancel")
                 }
-            },
-            default: "roll"
-        }).render(true);
+            ]
+        });
     }
 }
