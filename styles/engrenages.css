@@ -383,3 +383,110 @@
 .engrenages .tab:not(.active) {
   display: none;
 }
+
+/* ------------------------------------ */
+/* Fenêtre de préparation d'un jet      */
+/* ------------------------------------ */
+
+.engrenages-jet .window-content {
+    background: url("../assets/images/layout/sheet_background.webp") center / cover no-repeat;
+    color: var(--engrenages-dark);
+    min-width: 340px;
+}
+
+.engrenages-jet fieldset {
+    border: 1px solid var(--engrenages-tertiary);
+    border-radius: var(--engrenages-border-radius);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.engrenages-jet legend {
+    padding: 0 6px;
+    font-weight: bold;
+    color: var(--engrenages-primary);
+}
+
+.engrenages-jet .specialisation-choix {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+    background: none;
+    color: var(--engrenages-dark);
+}
+
+.engrenages-jet .trait-choix {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+}
+
+.engrenages-jet .trait-nom {
+    flex: 1;
+    min-width: 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.engrenages-jet .trait-signe {
+    flex: none;
+    cursor: pointer;
+}
+
+.engrenages-jet .trait-signe input {
+    display: none;
+}
+
+.engrenages-jet .trait-signe span {
+    display: inline-block;
+    min-width: 34px;
+    padding: 2px 8px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--engrenages-dark);
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--engrenages-tertiary);
+    border-radius: var(--engrenages-border-radius);
+}
+
+.engrenages-jet .trait-signe:hover span {
+    border-color: var(--engrenages-secondary);
+}
+
+.engrenages-jet .trait-signe.bonus input:checked + span {
+    color: #fff;
+    background: var(--engrenages-success);
+    border-color: var(--engrenages-success);
+}
+
+.engrenages-jet .trait-signe.malus input:checked + span {
+    color: #fff;
+    background: var(--engrenages-failure);
+    border-color: var(--engrenages-failure);
+}
+
+.engrenages-jet .window-header {
+    background: var(--engrenages-primary);
+    color: var(--engrenages-light);
+}
+
+.engrenages-jet .window-title {
+    margin: 0;
+    border: none;
+    color: var(--engrenages-light);
+}
+
+.engrenages-jet input[type="radio"] {
+    accent-color: var(--engrenages-secondary);
+}
+
+.engrenages-jet .form-footer button {
+    color: var(--engrenages-light);
+    background: var(--engrenages-primary);
+    border: 1px solid var(--engrenages-secondary);
+}
+
+.engrenages-jet .form-footer button:hover {
+    background: var(--engrenages-secondary);
+}

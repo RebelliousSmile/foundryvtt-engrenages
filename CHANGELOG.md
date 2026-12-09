@@ -1,6 +1,10 @@
 
 # Changelog
 
+## v2.0.7
+
+- Fenêtre de préparation du jet : titre « Jet : <compétence> », fond de parchemin et texte lisible (au lieu du fond prune foncé du thème) ; chaque trait occupe une ligne avec son nom sur toute la largeur et deux boutons « +valeur » / « −valeur » (un seul actif à la fois) à la place de la liste déroulante.
+
 ## v2.0.6
 
 - Fiches d'acteur : l'avatar est de nouveau modifiable (portrait cliquable à gauche du nom, sur les quatre types de fiche).

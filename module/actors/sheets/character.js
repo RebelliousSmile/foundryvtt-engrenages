@@ -125,7 +125,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         const total = this.#totalCompetence(categorie, nomCompetence);
 
         // Fenêtre de préparation : spécialisation (+2) et traits en bonus ou en malus
-        const preparation = await this.#preparerJet(categorie, nomCompetence);
+        const preparation = await this.#preparerJet(categorie, nomCompetence, etiquette);
         if (preparation === null) return;
         const { specialisation, traits } = preparation;
 
@@ -147,10 +147,11 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
      * à appliquer en bonus (+valeur) ou en malus (−valeur).
      * @param {string} categorie - Catégorie de la compétence
      * @param {string} competence - Clé de la compétence
+     * @param {string} etiquette - Libellé de la compétence, repris dans le titre de la fenêtre
      * @returns {Promise<{specialisation: (object|undefined), traits: Array<{trait: Item, modificateur: number}>}|null>}
      *          Les choix du joueur, ou `null` si le jet est annulé
      */
-    async #preparerJet(categorie, competence) {
+    async #preparerJet(categorie, competence, etiquette) {
         const candidates = Object.values(this.actor.system.specialisations ?? {})
             .filter(s => s.category === categorie && s.competence === competence);
         const traits = this.actor.items.filter(i => i.type === "trait");
@@ -168,13 +169,14 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         }
         if (traits.length) {
             const lignes = traits.map(t => `
-                <div class="form-group">
-                    <label>${foundry.utils.escapeHTML(t.name)} (${t.system.value})</label>
-                    <select name="trait.${t.id}">
-                        <option value="0" selected>${game.i18n.localize("ENGRENAGES.Trait.RollNone")}</option>
-                        <option value="1">${game.i18n.localize("ENGRENAGES.Trait.RollBonus")} (+${t.system.value})</option>
-                        <option value="-1">${game.i18n.localize("ENGRENAGES.Trait.RollMalus")} (−${t.system.value})</option>
-                    </select>
+                <div class="trait-choix">
+                    <span class="trait-nom">${foundry.utils.escapeHTML(t.name)}</span>
+                    <label class="trait-signe bonus" title="${game.i18n.localize("ENGRENAGES.Trait.RollBonus")}">
+                        <input type="checkbox" name="plus.${t.id}"><span>+${t.system.value}</span>
+                    </label>
+                    <label class="trait-signe malus" title="${game.i18n.localize("ENGRENAGES.Trait.RollMalus")}">
+                        <input type="checkbox" name="moins.${t.id}"><span>−${t.system.value}</span>
+                    </label>
                 </div>`).join("");
             contenu += `<fieldset>
                 <legend>${game.i18n.localize("ENGRENAGES.Trait.RollTitle")}</legend>${lignes}
@@ -182,11 +184,23 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         }
 
         const choix = await foundry.applications.api.DialogV2.prompt({
-            window: { title: game.i18n.localize("ENGRENAGES.Roll.Label") },
+            window: { title: `${game.i18n.localize("ENGRENAGES.Roll.Label")} : ${etiquette}` },
+            classes: ["engrenages", "engrenages-jet"],
             content: contenu,
             ok: {
                 label: "Lancer",
                 callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
+            },
+            // Un trait est soit en bonus, soit en malus : cocher l'un décoche l'autre
+            render: (event, dialog) => {
+                dialog.element.querySelectorAll(".trait-choix input").forEach(coche => {
+                    coche.addEventListener("change", () => {
+                        if (!coche.checked) return;
+                        const autre = coche.name.startsWith("plus.") ? "moins." : "plus.";
+                        const frere = dialog.element.querySelector(`input[name="${autre}${coche.name.split(".")[1]}"]`);
+                        if (frere) frere.checked = false;
+                    });
+                });
             },
             rejectClose: false,
             modal: true
@@ -197,7 +211,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         return {
             specialisation: indice === undefined || indice === "" ? undefined : candidates[Number(indice)],
             traits: traits
-                .map(trait => ({ trait, modificateur: (Number(choix[`trait.${trait.id}`]) || 0) * trait.system.value }))
+                .map(trait => ({ trait, modificateur: ((choix[`plus.${trait.id}`] ? 1 : 0) - (choix[`moins.${trait.id}`] ? 1 : 0)) * trait.system.value }))
                 .filter(t => t.modificateur !== 0)
         };
     }

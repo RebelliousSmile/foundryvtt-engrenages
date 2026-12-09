@@ -292,7 +292,6 @@
     },
     "Trait": {
       "RollTitle": "Traits in play",
-      "RollNone": "No effect",
       "RollBonus": "Bonus",
       "RollMalus": "Malus",
       "Type": {
