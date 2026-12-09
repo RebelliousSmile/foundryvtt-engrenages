@@ -94,20 +94,21 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
     }
 
     /**
-     * Ajoute une spécialisation dans la catégorie du bouton.
+     * Ajoute une spécialisation rattachée à la compétence du bouton.
      * @this {EngrenagesCharacterSheet}
      * @param {PointerEvent} event - L'événement de clic
      * @param {HTMLElement} target - L'élément portant le `data-action`
      */
     static async #onAddSpecialisation(event, target) {
-        const category = target.dataset.category;
-        if (!category) return;
+        const { category, competence } = target.dataset;
+        if (!category || !competence) return;
 
         const id = foundry.utils.randomID(16);
         await this.actor.update({
             [`system.specialisations.${id}`]: {
                 name: game.i18n.localize("ENGRENAGES.Specialisations.New"),
                 category,
+                competence,
                 value: 1
             }
         });

@@ -536,24 +536,34 @@
     outline: none;
 }
 
-.engrenages .specialisation-controls {
-    display: flex;
-    justify-content: center;
+/* Spécialisations rattachées à une compétence : en retrait, juste sous la ligne de la compétence */
+.engrenages .competence-specialisations {
+    margin: 0 0 4px 14px;
+    padding-left: 6px;
+    border-left: 2px solid #b5a67a;
 }
 
-.engrenages button.add-specialisation {
-    width: 100%;
-    padding: 4px 8px;
-    font-size: 12px;
-    color: #fff;
-    background: #8a7d55;
-    border: 1px solid #6b6040;
-    border-radius: 3px;
+.engrenages .competence-specialisations:not(:has(*)) {
+    display: none;
+}
+
+.engrenages .competence-specialisations .specialisation-item {
+    margin-top: 2px;
+}
+
+.engrenages a.add-specialisation {
+    display: inline-block;
+    padding: 0 4px;
+    font-size: 11px;
+    color: #6b6040;
+    background: transparent;
+    border: 0;
     cursor: pointer;
 }
 
-.engrenages button.add-specialisation:hover {
-    background: #6b6040;
+.engrenages a.add-specialisation:hover {
+    color: #2b2b2b;
+    text-decoration: underline;
 }
 
 .engrenages .equipement-name input,

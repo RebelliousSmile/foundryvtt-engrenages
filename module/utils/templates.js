@@ -18,6 +18,7 @@ export async function preloadHandlebarsTemplates() {
         "systems/engrenages/templates/actors/parts/actor-skills.html",
         "systems/engrenages/templates/actors/parts/actor-inventory.html",
         "systems/engrenages/templates/actors/parts/actor-traits.html",
+        "systems/engrenages/templates/actors/parts/competence-specialisations.html",
         "systems/engrenages/templates/actors/parts/actor-biography.html",
         "systems/engrenages/templates/actors/parts/actor-resources.html",
         

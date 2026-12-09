@@ -60,6 +60,7 @@
                             <input type="hidden" name="system.physique.athletisme.value" value="{{system.physique.athletisme.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="athletisme"}}
                     
                     {{!-- Conduite --}}
                     <div class="element-competence">
@@ -82,6 +83,7 @@
                             <input type="hidden" name="system.physique.conduite.value" value="{{system.physique.conduite.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="conduite"}}
                     
                     {{!-- Escrime --}}
                     <div class="element-competence">
@@ -104,6 +106,7 @@
                             <input type="hidden" name="system.physique.escrime.value" value="{{system.physique.escrime.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="escrime"}}
                     
                     {{!-- Pugilat --}}
                     <div class="element-competence">
@@ -126,6 +129,7 @@
                             <input type="hidden" name="system.physique.pugilat.value" value="{{system.physique.pugilat.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="pugilat"}}
                     
                     {{!-- Tir --}}
                     <div class="element-competence">
@@ -148,6 +152,7 @@
                             <input type="hidden" name="system.physique.tir.value" value="{{system.physique.tir.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="tir"}}
                 </div>
                 
                 {{!-- Jauge Physique --}}
@@ -161,27 +166,7 @@
                 </div>
                 
                 {{!-- Spécialisations Physiques --}}
-                <div class="specialisations-container">
-                    <h3 class="specialisations-title">{{localize "ENGRENAGES.Specialisations.Title"}}</h3>
-                    <div class="specialisations-list">
-                        {{#each system.specialisations as |specialisation id|}}
-                            {{#if (eq specialisation.category "physique")}}
-                            <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <input type="text" class="specialisation-name" placeholder="Nom de la spécialisation" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
-                                <div class="specialisation-value">
-                                    <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
-                                </div>
-                                <a class="specialisation-delete" data-action="deleteSpecialisation"><i class="fas fa-trash"></i></a>
-                            </div>
-                            {{/if}}
-                        {{/each}}
-                        <div class="specialisation-controls">
-                            <button type="button" class="add-specialisation" data-action="addSpecialisation" data-category="physique">
-                                <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Specialisations.Add"}}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence=""}}
             </div>
             
             {{!-- Compétences Mentales --}}
@@ -200,6 +185,7 @@
                             <input type="text" name="system.mental.citadin.value" value="{{system.mental.citadin.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="citadin"}}
                     
                     {{!-- Milieu rural --}}
                     <div class="element-competence">
@@ -211,6 +197,7 @@
                             <input type="text" name="system.mental.milieuRural.value" value="{{system.mental.milieuRural.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="milieuRural"}}
                     
                     {{!-- Sciences --}}
                     <div class="element-competence">
@@ -222,6 +209,7 @@
                             <input type="text" name="system.mental.sciences.value" value="{{system.mental.sciences.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="sciences"}}
                     
                     {{!-- Traumatologie --}}
                     <div class="element-competence">
@@ -233,6 +221,7 @@
                             <input type="text" name="system.mental.traumatologie.value" value="{{system.mental.traumatologie.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="traumatologie"}}
                     
                     {{!-- Compétence personnalisée --}}
                     <div class="competence-item custom-competence">
@@ -246,6 +235,7 @@
                             <input type="text" name="system.mental.custom.value" value="{{system.mental.custom.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="custom"}}
                 </div>
                 
                 {{!-- Jauge Mentale --}}
@@ -259,27 +249,7 @@
                 </div>
                 
                 {{!-- Spécialisations Mentales --}}
-                <div class="specialisations-container">
-                    <h3 class="specialisations-title">{{localize "ENGRENAGES.Specialisations.Title"}}</h3>
-                    <div class="specialisations-list">
-                        {{#each system.specialisations as |specialisation id|}}
-                            {{#if (eq specialisation.category "mental")}}
-                            <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <input type="text" class="specialisation-name" placeholder="Nom de la spécialisation" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
-                                <div class="specialisation-value">
-                                    <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
-                                </div>
-                                <a class="specialisation-delete" data-action="deleteSpecialisation"><i class="fas fa-trash"></i></a>
-                            </div>
-                            {{/if}}
-                        {{/each}}
-                        <div class="specialisation-controls">
-                            <button type="button" class="add-specialisation" data-action="addSpecialisation" data-category="mental">
-                                <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Specialisations.Add"}}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence=""}}
             </div>
             
             {{!-- Compétences Sociales --}}
@@ -298,6 +268,7 @@
                             <input type="text" name="system.social.argutie.value" value="{{system.social.argutie.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="argutie"}}
                     
                     {{!-- Créativité --}}
                     <div class="element-competence">
@@ -309,6 +280,7 @@
                             <input type="text" name="system.social.creativite.value" value="{{system.social.creativite.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="creativite"}}
                     
                     {{!-- Faconde --}}
                     <div class="element-competence">
@@ -320,6 +292,7 @@
                             <input type="text" name="system.social.faconde.value" value="{{system.social.faconde.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="faconde"}}
                     
                     {{!-- Maraude --}}
                     <div class="element-competence">
@@ -331,6 +304,7 @@
                             <input type="text" name="system.social.maraude.value" value="{{system.social.maraude.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="maraude"}}
                     
                     {{!-- Représentation --}}
                     <div class="element-competence">
@@ -342,6 +316,7 @@
                             <input type="text" name="system.social.representation.value" value="{{system.social.representation.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="representation"}}
                 </div>
                 
                 {{!-- Jauge Sociale --}}
@@ -355,27 +330,7 @@
                 </div>
                 
                 {{!-- Spécialisations Sociales --}}
-                <div class="specialisations-container">
-                    <h3 class="specialisations-title">{{localize "ENGRENAGES.Specialisations.Title"}}</h3>
-                    <div class="specialisations-list">
-                        {{#each system.specialisations as |specialisation id|}}
-                            {{#if (eq specialisation.category "social")}}
-                            <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <input type="text" class="specialisation-name" placeholder="Nom de la spécialisation" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
-                                <div class="specialisation-value">
-                                    <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
-                                </div>
-                                <a class="specialisation-delete" data-action="deleteSpecialisation"><i class="fas fa-trash"></i></a>
-                            </div>
-                            {{/if}}
-                        {{/each}}
-                        <div class="specialisation-controls">
-                            <button type="button" class="add-specialisation" data-action="addSpecialisation" data-category="social">
-                                <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Specialisations.Add"}}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence=""}}
             </div>
             
             {{!-- Compétences Occultes --}}
@@ -394,6 +349,7 @@
                             <input type="text" name="system.occulte.rituel.value" value="{{system.occulte.rituel.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence="rituel"}}
                     
                     {{!-- Mystère --}}
                     <div class="element-competence">
@@ -405,6 +361,7 @@
                             <input type="text" name="system.occulte.mystere.value" value="{{system.occulte.mystere.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence="mystere"}}
                     
                     {{!-- Artefact --}}
                     <div class="element-competence">
@@ -416,6 +373,7 @@
                             <input type="text" name="system.occulte.artefact.value" value="{{system.occulte.artefact.value}}" data-dtype="Number"/>
                         </div>
                     </div>
+                    {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence="artefact"}}
                 </div>
                 
                 {{!-- Jauge Occulte --}}
@@ -429,27 +387,7 @@
                 </div>
                 
                 {{!-- Spécialisations Occultes --}}
-                <div class="specialisations-container">
-                    <h3 class="specialisations-title">{{localize "ENGRENAGES.Specialisations.Title"}}</h3>
-                    <div class="specialisations-list">
-                        {{#each system.specialisations as |specialisation id|}}
-                            {{#if (eq specialisation.category "occulte")}}
-                            <div class="specialisation-item" data-specialisation-id="{{id}}">
-                                <input type="text" class="specialisation-name" placeholder="Nom de la spécialisation" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}"/>
-                                <div class="specialisation-value">
-                                    <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
-                                </div>
-                                <a class="specialisation-delete" data-action="deleteSpecialisation"><i class="fas fa-trash"></i></a>
-                            </div>
-                            {{/if}}
-                        {{/each}}
-                        <div class="specialisation-controls">
-                            <button type="button" class="add-specialisation" data-action="addSpecialisation" data-category="occulte">
-                                <i class="fas fa-plus"></i> {{localize "ENGRENAGES.Specialisations.Add"}}
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence=""}}
             </div>
         </div>
         </div>

@@ -1,0 +1,21 @@
+{{!-- Spécialisations rattachées à une compétence (catégorie + compétence ; compétence vide = anciennes spécialisations sans compétence) --}}
+<div class="competence-specialisations{{#unless competence}} orphelines{{/unless}}">
+    {{#each system.specialisations as |specialisation id|}}
+    {{#if (eq specialisation.category ../categorie)}}
+    {{#if (eq specialisation.competence ../competence)}}
+    <div class="specialisation-item" data-specialisation-id="{{id}}">
+        <input type="text" class="specialisation-name" name="system.specialisations.{{id}}.name" value="{{specialisation.name}}" placeholder="Nom de la spécialisation"/>
+        <div class="specialisation-value">
+            <input type="number" name="system.specialisations.{{id}}.value" value="{{specialisation.value}}" min="0" max="10" data-dtype="Number"/>
+        </div>
+        <a class="specialisation-delete" data-action="deleteSpecialisation" title="{{localize "ENGRENAGES.Specialisations.Delete"}}"><i class="fas fa-trash"></i></a>
+    </div>
+    {{/if}}
+    {{/if}}
+    {{/each}}
+    {{#if competence}}
+    <a class="add-specialisation" data-action="addSpecialisation" data-category="{{categorie}}" data-competence="{{competence}}">
+        <i class="fas fa-plus"></i> spécialisation
+    </a>
+    {{/if}}
+</div>

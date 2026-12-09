@@ -234,6 +234,8 @@ function defineSpecialisationsSchema() {
         specialisations: new fields.TypedObjectField(new fields.SchemaField({
             name: new fields.StringField({ initial: "" }),
             category: new fields.StringField({ initial: "" }),
+            // Clé de la compétence à laquelle la spécialisation se rattache (vide : ancienne donnée sans rattachement)
+            competence: new fields.StringField({ initial: "" }),
             value: new fields.NumberField({ initial: 1, min: 0, max: 10 })
         }))
     };
