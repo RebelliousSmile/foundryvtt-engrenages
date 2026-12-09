@@ -36,13 +36,14 @@
             {{!-- Compétences Physiques --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    Physique
+                    <span class="category-name">Physique</span>
+                    <a class="gauge-badge" data-action="editGauge" data-gauge="physique" data-label="Physique" title="Jauge physique : cliquer pour modifier">{{system.gauges.physique.value}}/{{system.gauges.physique.max}}</a>
                 </h2>
                 <div class="liste-competences">
                     {{!-- Athlétisme --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Athlétisme</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.physique.athletisme.trained" {{checked system.physique.athletisme.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -54,7 +55,7 @@
                     {{!-- Conduite --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Conduite</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.physique.conduite.trained" {{checked system.physique.conduite.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -66,7 +67,7 @@
                     {{!-- Escrime --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Escrime</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.physique.escrime.trained" {{checked system.physique.escrime.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -78,7 +79,7 @@
                     {{!-- Pugilat --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Pugilat</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.physique.pugilat.trained" {{checked system.physique.pugilat.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -90,7 +91,7 @@
                     {{!-- Tir --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Tir</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.physique.tir.trained" {{checked system.physique.tir.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -100,16 +101,6 @@
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence="tir"}}
                 </div>
                 
-                {{!-- Jauge Physique --}}
-                <div class="gauge-container">
-                    <div class="gauge-label">Jauge</div>
-                    <div class="gauge-box">
-                        <input type="number" name="system.gauges.physique.value" value="{{system.gauges.physique.value}}" min="0" max="{{system.gauges.physique.max}}"/>
-                        <span class="gauge-separator">/</span>
-                        <input type="number" name="system.gauges.physique.max" value="{{system.gauges.physique.max}}" min="0"/>
-                    </div>
-                </div>
-                
                 {{!-- Spécialisations Physiques --}}
                 {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="physique" competence=""}}
             </div>
@@ -117,13 +108,14 @@
             {{!-- Compétences Mentales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    Mental
+                    <span class="category-name">Mental</span>
+                    <a class="gauge-badge" data-action="editGauge" data-gauge="mental" data-label="Mental" title="Jauge mental : cliquer pour modifier">{{system.gauges.mental.value}}/{{system.gauges.mental.max}}</a>
                 </h2>
                 <div class="liste-competences">
                     {{!-- Citadin --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Citadin</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.mental.citadin.trained" {{checked system.mental.citadin.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -135,7 +127,7 @@
                     {{!-- Milieu rural --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Milieu rural</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.mental.milieuRural.trained" {{checked system.mental.milieuRural.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -147,7 +139,7 @@
                     {{!-- Sciences --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Sciences</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.mental.sciences.trained" {{checked system.mental.sciences.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -159,7 +151,7 @@
                     {{!-- Traumatologie --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Traumatologie</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.mental.traumatologie.trained" {{checked system.mental.traumatologie.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -173,7 +165,7 @@
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">
                             <input type="text" name="system.mental.custom.name" value="{{system.mental.custom.name}}" placeholder="Autre compétence"/>
                         </div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.mental.custom.trained" {{checked system.mental.custom.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -183,16 +175,6 @@
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence="custom"}}
                 </div>
                 
-                {{!-- Jauge Mentale --}}
-                <div class="gauge-container">
-                    <div class="gauge-label">Jauge</div>
-                    <div class="gauge-box">
-                        <input type="number" name="system.gauges.mental.value" value="{{system.gauges.mental.value}}" min="0" max="{{system.gauges.mental.max}}"/>
-                        <span class="gauge-separator">/</span>
-                        <input type="number" name="system.gauges.mental.max" value="{{system.gauges.mental.max}}" min="0"/>
-                    </div>
-                </div>
-                
                 {{!-- Spécialisations Mentales --}}
                 {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="mental" competence=""}}
             </div>
@@ -200,13 +182,14 @@
             {{!-- Compétences Sociales --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    Social
+                    <span class="category-name">Social</span>
+                    <a class="gauge-badge" data-action="editGauge" data-gauge="social" data-label="Social" title="Jauge social : cliquer pour modifier">{{system.gauges.social.value}}/{{system.gauges.social.max}}</a>
                 </h2>
                 <div class="liste-competences">
                     {{!-- Argutie --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Argutie</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.social.argutie.trained" {{checked system.social.argutie.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -218,7 +201,7 @@
                     {{!-- Créativité --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Créativité</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.social.creativite.trained" {{checked system.social.creativite.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -230,7 +213,7 @@
                     {{!-- Faconde --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Faconde</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.social.faconde.trained" {{checked system.social.faconde.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -242,7 +225,7 @@
                     {{!-- Maraude --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Maraude</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.social.maraude.trained" {{checked system.social.maraude.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -254,7 +237,7 @@
                     {{!-- Représentation --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Représentation</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.social.representation.trained" {{checked system.social.representation.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -264,16 +247,6 @@
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence="representation"}}
                 </div>
                 
-                {{!-- Jauge Sociale --}}
-                <div class="gauge-container">
-                    <div class="gauge-label">Jauge</div>
-                    <div class="gauge-box">
-                        <input type="number" name="system.gauges.social.value" value="{{system.gauges.social.value}}" min="0" max="{{system.gauges.social.max}}"/>
-                        <span class="gauge-separator">/</span>
-                        <input type="number" name="system.gauges.social.max" value="{{system.gauges.social.max}}" min="0"/>
-                    </div>
-                </div>
-                
                 {{!-- Spécialisations Sociales --}}
                 {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="social" competence=""}}
             </div>
@@ -281,13 +254,14 @@
             {{!-- Compétences Occultes --}}
             <div class="competence-category">
                 <h2 class="category-title">
-                    {{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}
+                    <span class="category-name">{{#if system.occulte.nom}}{{system.occulte.nom}}{{else}}Occulte{{/if}}</span>
+                    <a class="gauge-badge" data-action="editGauge" data-gauge="occulte" data-label="Occulte" title="Jauge occulte : cliquer pour modifier">{{system.gauges.occulte.value}}/{{system.gauges.occulte.max}}</a>
                 </h2>
                 <div class="liste-competences">
                     {{!-- Rituel --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Rituel</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.occulte.rituel.trained" {{checked system.occulte.rituel.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -299,7 +273,7 @@
                     {{!-- Mystère --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Mystère</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.occulte.mystere.trained" {{checked system.occulte.mystere.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -311,7 +285,7 @@
                     {{!-- Artefact --}}
                     <div class="element-competence">
                         <div class="nom-competence" data-action="rollCompetence" title="Lancer les dés">Artefact</div>
-                        <div class="formation-competence">
+                        <div class="formation-competence" title="Formé : +2 aux jets de cette compétence">
                             <input type="checkbox" name="system.occulte.artefact.trained" {{checked system.occulte.artefact.trained}}/>
                         </div>
                         <div class="competence-value">
@@ -319,16 +293,6 @@
                         </div>
                     </div>
                     {{> "systems/engrenages/templates/actors/parts/competence-specialisations.html" categorie="occulte" competence="artefact"}}
-                </div>
-                
-                {{!-- Jauge Occulte --}}
-                <div class="gauge-container">
-                    <div class="gauge-label">Jauge</div>
-                    <div class="gauge-box">
-                        <input type="number" name="system.gauges.occulte.value" value="{{system.gauges.occulte.value}}" min="0" max="{{system.gauges.occulte.max}}"/>
-                        <span class="gauge-separator">/</span>
-                        <input type="number" name="system.gauges.occulte.max" value="{{system.gauges.occulte.max}}" min="0"/>
-                    </div>
                 </div>
                 
                 {{!-- Spécialisations Occultes --}}

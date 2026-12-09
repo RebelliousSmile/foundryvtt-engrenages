@@ -571,3 +571,58 @@
     width: 100%;
     box-sizing: border-box;
 }
+
+/* Valeur fixe d'une spécialisation : +2 automatique, non modifiable */
+.engrenages .specialisation-bonus {
+    flex: 0 0 auto;
+    padding: 0 4px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #6b6040;
+}
+
+/* Jauge : badge dans le titre de la colonne, un clic ouvre la modification */
+.engrenages .category-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+}
+
+.engrenages .category-title .gauge-badge {
+    padding: 0 8px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #222;
+    border: 1px solid #6b6040;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+}
+
+.engrenages .category-title .gauge-badge:hover {
+    background: #fff;
+    border-color: #000;
+}
+
+/* Case « formé » : visible sur le parchemin */
+.engrenages .formation-competence input[type="checkbox"] {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid #6b6040;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+}
+
+.engrenages .formation-competence input[type="checkbox"]:checked {
+    background: #6b6040 radial-gradient(circle, #fff 0 30%, transparent 35%);
+}
+
+/* Le thème de Foundry dessine sa propre case par-dessus : on masque la sienne */
+.engrenages .formation-competence input[type="checkbox"]::before,
+.engrenages .formation-competence input[type="checkbox"]::after {
+    display: none;
+}

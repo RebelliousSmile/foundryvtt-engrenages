@@ -6,6 +6,9 @@ import { EngrenagesRoll } from "../../dice/roll.js";
 import { BaseActorSheet } from "./base-actor-sheet.js";
 import { TraitManager } from "../../traits/traitManager.js";
 
+/** Bonus fixe d'une spécialisation appliquée à un jet */
+const SPECIALISATION_BONUS = 2;
+
 export class EngrenagesCharacterSheet extends BaseActorSheet {
     /** @override */
     static DEFAULT_OPTIONS = {
@@ -13,6 +16,7 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         position: { width: 720, height: 680 },
         actions: {
             rollCompetence: EngrenagesCharacterSheet.#onRollCompetence,
+            editGauge: EngrenagesCharacterSheet.#onEditGauge,
             addSpecialisation: EngrenagesCharacterSheet.#onAddSpecialisation,
             deleteSpecialisation: EngrenagesCharacterSheet.#onDeleteSpecialisation,
             addTrait: EngrenagesCharacterSheet.#onAddTrait,
@@ -58,12 +62,77 @@ export class EngrenagesCharacterSheet extends BaseActorSheet {
         // Le bonus de formation s'ajoute à la valeur
         const total = (parseInt(competence.value) || 0) + (competence.trained ? 2 : 0);
 
+        // Une spécialisation rattachée à la compétence ajoute un bonus fixe, au choix du joueur
+        const specialisation = await this.#choisirSpecialisation(categorie, nomCompetence);
+        if (specialisation === null) return;
+
         await EngrenagesRoll.rollCompetence(this.actor, {
             category: categorie,
             competence: nomCompetence,
-            label: etiquette,
-            value: total
+            label: specialisation ? `${etiquette} (${specialisation.name})` : etiquette,
+            value: total,
+            bonus: specialisation ? SPECIALISATION_BONUS : 0
         });
+    }
+
+    /**
+     * Propose les spécialisations de la compétence avant un jet.
+     * @param {string} categorie - Catégorie de la compétence
+     * @param {string} competence - Clé de la compétence
+     * @returns {Promise<object|undefined|null>} La spécialisation choisie, `undefined` si aucune, `null` si le jet est annulé
+     */
+    async #choisirSpecialisation(categorie, competence) {
+        const candidates = Object.values(this.actor.system.specialisations ?? {})
+            .filter(s => s.category === categorie && s.competence === competence);
+        if (!candidates.length) return undefined;
+
+        const options = candidates.map((s, i) => `
+            <label class="specialisation-choix"><input type="radio" name="specialisation" value="${i}"> ${foundry.utils.escapeHTML(s.name)} (+${SPECIALISATION_BONUS})</label>`).join("");
+        const choix = await foundry.applications.api.DialogV2.prompt({
+            window: { title: game.i18n.localize("ENGRENAGES.Specialisations.Title") },
+            content: `<div class="form-group stacked">
+                <label class="specialisation-choix"><input type="radio" name="specialisation" value="" checked> Sans spécialisation</label>${options}
+            </div>`,
+            ok: {
+                label: "Lancer",
+                callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object.specialisation
+            },
+            rejectClose: false,
+            modal: true
+        });
+        if (choix === null || choix === undefined) return null;
+        return choix === "" ? undefined : candidates[Number(choix)];
+    }
+
+    /**
+     * Modifie la jauge d'une catégorie (valeur actuelle et maximum).
+     * @this {EngrenagesCharacterSheet}
+     * @param {PointerEvent} event - L'événement de clic
+     * @param {HTMLElement} target - L'élément portant le `data-action`
+     */
+    static async #onEditGauge(event, target) {
+        const { gauge, label } = target.dataset;
+        const jauge = this.actor.system.gauges?.[gauge];
+        if (!jauge) return;
+
+        const resultat = await foundry.applications.api.DialogV2.prompt({
+            window: { title: `Jauge ${label}` },
+            content: `<div class="form-group"><label>Valeur actuelle</label>
+                    <input type="number" name="value" value="${jauge.value}" min="0" autofocus></div>
+                <div class="form-group"><label>Maximum</label>
+                    <input type="number" name="max" value="${jauge.max}" min="0"></div>`,
+            ok: {
+                label: "Valider",
+                callback: (event, button) => new foundry.applications.ux.FormDataExtended(button.form).object
+            },
+            rejectClose: false,
+            modal: true
+        });
+        if (!resultat) return;
+
+        const max = Math.max(0, Math.trunc(Number(resultat.max)) || 0);
+        const value = Math.min(max, Math.max(0, Math.trunc(Number(resultat.value)) || 0));
+        await this.actor.update({ [`system.gauges.${gauge}`]: { value, max } });
     }
 
     /**

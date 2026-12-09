@@ -50,7 +50,7 @@
                     {{#each system.specializations as |specialization id|}}
                     <div class="specialization-item" data-specialization-id="{{id}}">
                         <input type="text" name="system.specializations.{{id}}.name" value="{{specialization.name}}"/>
-                        <input type="number" name="system.specializations.{{id}}.value" value="{{specialization.value}}" data-dtype="Number"/>
+                        <span class="specialisation-bonus" title="Une spécialisation donne +2 au jet quand elle s'applique">+2</span>
                         <a class="specialization-delete" data-action="deleteSpecialization"><i class="fas fa-trash"></i></a>
                     </div>
                     {{/each}}
