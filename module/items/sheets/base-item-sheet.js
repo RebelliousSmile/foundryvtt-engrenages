@@ -2,6 +2,8 @@
  * Fiche d'objet de base pour Engrenages (ApplicationV2).
  * Toutes les fiches d'objet héritent de cette classe.
  */
+import { enregistrerEditeurRiche } from "../../utils/editeur-riche.js";
+
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
@@ -14,6 +16,12 @@ export class BaseItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
         form: { submitOnChange: true },
         actions: {}
     };
+
+    /** @override */
+    async _onChangeForm(formConfig, event) {
+        if (await enregistrerEditeurRiche(this, event)) return;
+        return super._onChangeForm(formConfig, event);
+    }
 
     /** @override */
     async _prepareContext(options) {

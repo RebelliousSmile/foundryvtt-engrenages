@@ -9,6 +9,8 @@
 - Nouvel onglet « Background » (biographie en texte riche et notes) ; biographie et notes ajoutées aux fiches de PNJ, de véhicule et d'organisation ; faction, rôle, menace et notes du MJ ajoutés à la fiche de PNJ ; champ « Notes » ajouté aux fiches d'objet.
 - Notes (acteurs, objets, notes du MJ) : même éditeur de texte riche que le background, au lieu d'un simple champ texte.
 - Éditeurs de texte riche : remplacement de l'ancien éditeur, inopérant dans ApplicationV2, par l'élément `<prose-mirror>` (description des objets comprise).
+- Enregistrer un éditeur de texte riche ne referme plus les autres éditeurs ouverts de la fiche (background et notes, description et notes d'un objet).
+- Valeur des compétences : champ sans bordure, pas plus haut que la ligne de texte.
 
 ## v2.0.5
 

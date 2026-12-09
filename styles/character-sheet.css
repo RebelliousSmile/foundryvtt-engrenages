@@ -545,6 +545,24 @@
     text-align: center;
 }
 
+/* Valeur d'une compétence : sans bordure, pas plus haute que la ligne de texte */
+.engrenages .competence-value input[type="text"],
+.engrenages .competence-value input[type="number"] {
+    box-sizing: border-box;
+    height: 20px;
+    padding: 0 4px;
+    line-height: 20px;
+    border: 0;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.engrenages .competence-value input[type="text"]:focus,
+.engrenages .competence-value input[type="number"]:focus {
+    background: rgba(255, 255, 255, 0.8);
+    outline: none;
+}
+
 .engrenages input[type="checkbox"] {
     accent-color: #4b4a44;
     background: #fff;
