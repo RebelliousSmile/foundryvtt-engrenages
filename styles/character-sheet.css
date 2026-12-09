@@ -69,6 +69,15 @@
     font-weight: bold;
 }
 
+/* Étiquettes de largeur fixe par colonne : les champs commencent au même endroit sur chaque ligne */
+.engrenages .info-field:first-child .info-label {
+    width: 7.5em;
+}
+
+.engrenages .info-field:last-child .info-label {
+    width: 4.5em;
+}
+
 .engrenages .equipement-principal {
     flex: 1;
     min-width: 0;
